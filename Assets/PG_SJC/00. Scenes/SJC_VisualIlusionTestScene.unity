@@ -1098,6 +1098,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   trigger: {fileID: 47363155}
   controllerCallback: {fileID: 191866580}
+  questController: {fileID: 0}
+  popUpCanvas: {fileID: 0}
   nearNPC: {fileID: 0}
 --- !u!114 &191866584
 MonoBehaviour:
@@ -2602,6 +2604,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
+  grabDistance: 0
   grabbedFrame: {fileID: 356727997}
   originFrame: {fileID: 1671062816}
   meshRenderer: {fileID: 356727999}
@@ -4350,12 +4353,6 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 931398239}
   m_PrefabAsset: {fileID: 0}
---- !u!143 &931398244 stripped
-CharacterController:
-  m_CorrespondingSourceObject: {fileID: 6232745470614056090, guid: f6336ac4ac8b4d34bc5072418cdc62a0,
-    type: 3}
-  m_PrefabInstance: {fileID: 931398239}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &931398245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4456,11 +4453,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c6e478796d07084781874fe065d78c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  screenCapture: {fileID: 931398245}
-  captureDisplay: {fileID: 1599459176}
-  controller: {fileID: 931398244}
-  moveSpeed: 5
-  mouseSensitivity: 10
 --- !u!1001 &950538307
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6183,7 +6175,7 @@ PrefabInstance:
     - target: {fileID: 6598815579406187037, guid: 18ddb545287c546e19cc77dc9fbb2189,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
