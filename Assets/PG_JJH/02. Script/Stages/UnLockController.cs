@@ -34,7 +34,7 @@ namespace JJH
 
                 }
 
-                if(i==0)
+                if(i==0) // 아 이게 정렬 할 때 0 번 인덱스만 열리도록 해놔서 door ID가 겹치는 부분이 있으면 이거 안열림. 
                 {
                     isUnlocked = true;
                     ChapterManager.Instance.runtimeStageData.stageUnlockStatus[i] = true;
@@ -49,6 +49,7 @@ namespace JJH
             }
         }
 
+        // interaction layer 를 바꿔줘서 더이상 select 하지 못하도록 만든다. 
         public void SaveStageData()
         {
             for (int i = 0; i < doors.Length; i++)
@@ -57,6 +58,7 @@ namespace JJH
             }
         }
 
+        // bool 변수를 true로 만들어서 해방시킨다. 
         public void UnlockStage(int stageIndex)
         {
             if (stageIndex >= 0 && stageIndex < ChapterManager.Instance.runtimeStageData.stageUnlockStatus.Count)
