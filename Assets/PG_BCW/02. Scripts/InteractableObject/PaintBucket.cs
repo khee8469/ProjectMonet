@@ -34,7 +34,7 @@ public class PaintBucket : InteractObject
 
     protected override void OnEnable() // 자신이 켜 졌을 때 
     {
-
+        base.OnEnable();
         if(paintTypeManager !=null)
         {
             myColor = paintTypeManager.GetColorByType(color);
