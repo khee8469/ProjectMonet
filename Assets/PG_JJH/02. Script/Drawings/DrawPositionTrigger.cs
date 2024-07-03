@@ -4,6 +4,7 @@ using UnityEngine;
 using JJH;
 using Jc;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets;
 
 namespace JJH
 {
@@ -12,58 +13,92 @@ namespace JJH
     public class DrawPositionTrigger : InteractObject , IActivatable
     {
         [SerializeField] private Transform playerMovePos;
-        [SerializeField] private LayerMask playerLayer; 
+        [SerializeField] private LayerMask playerLayer;
 
+        [SerializeField] private bool drawOn = false;
         // 여기도 결국 트리거 키로 진입을 해야 하기 때문에... 트리거 되서 진입해야함.
 
-        GameObject player;
+        [SerializeField] private GameObject player;
+        private CharacterController characterController; // 플레이어의 캐릭터 컨트롤러. 
 
+        private bool isTrigger = false;
 
-        private void Start()
+        [Tooltip("플레이어의 이동을 방지해줄 move provider")]
+        [SerializeField] private DynamicMoveProvider move;
+
+        [Tooltip("player의 moveSpeed를 저장해줄 변수")]
+        private float originalSpeed;
+
+        public void Activate()
         {
+
+            if(player != null)
+            {
+                Debug.Log("Activate 발동");
+                // 캐릭터 컨트롤러를 잠시 끄고 위치를 이동시킨다.
+
+                Debug.Log($"player 이름 ->{player.gameObject.name}");
+
+                characterController = player.GetComponentInParent<CharacterController>();
+                characterController.enabled = false;
+                move = player.GetComponentInChildren<DynamicMoveProvider>();
+
+                if(move !=null)
+                {
+                    if (isTrigger == false)
+                    {
+                        isTrigger = true;
+                        originalSpeed = move.moveSpeed;
+                        move.moveSpeed = 0;
+                        player.transform.rotation = playerMovePos.rotation;
+                        Debug.Log(player.transform.rotation + "플레이어의 로테이션");
+                        player.transform.position = playerMovePos.position; // 정해진 위치로 플레이어 이동
+                    }
+                    else
+                    {
+                        isTrigger = false;
+                        move.enabled = true;
+                        move.moveSpeed = originalSpeed;
+                        player.transform.position = playerMovePos.position; // 정해진 위치로 플레이어 이동
+                    }
+                }
+                characterController.enabled = true;
+            }
+            // 추가로 bool 변수에 따라 그림 그리기 진입 한 상태 / 진입 안 한 상태 구분해서 조작 중지를 나눠준다. 
+        }
+        public void ResetColliderPosition()
+        {
+
+        }
+
+        // 플레이어가 들어오면 --> pos 로 이동시키고 강제 고정 
+        private void OnTriggerEnter(Collider other)
+        {
+            /*if (Extension.Contain(playerLayer, other.gameObject.layer))
+            {
+                player = other.gameObject; // player 참조 시작. 
+            }*/
+            if (other.gameObject.CompareTag("Player"))
+            {
+                player = other.gameObject;
+                Debug.Log("플레이어");
+            }
+            // 이거 그냥 태그로 하자. 
+
+        }
+        protected override void OnSelectEntered(SelectEnterEventArgs args)
+        {
+            base.OnSelectEntered(args);
+        }
+
+        protected override void OnSelectEntering(SelectEnterEventArgs args)
+        {
+            return;
             
         }
 
 
 
-        // 플레이어가 들어오면 --> pos 로 이동시키고 강제 고정 
-        private void OnTriggerEnter(Collider other)
-        {
-            if(Extension.Contain(playerLayer , other.gameObject.layer))
-            {
-                player = other.gameObject; // player 참조 시작. 
-            }
-
-        }
-
-        // exit 했을 때 굳이 참조를 잃어버릴 필요는 없을 것 같은데... 
-
-        public bool Activate()
-        {
-            return false;
-        }
-
-        // 여기서 상호작용한 플레이어의 트리거 키를 
-        private void EnterDrawing()
-        {            
-            //  player가 참조 되면 이제 바로 앞으로 이동 시키고 고정 시키기. 
-            if(player != null)
-            {
-                Debug.Log("엔터 드로잉");
-            }
-        }
-
-
-        protected override void OnActivated(ActivateEventArgs args)
-        {
-            base.OnActivated(args);
-            EnterDrawing();
-        }
-
-        public void ResetColliderPosition()
-        {
-
-        }
     }
 
 }

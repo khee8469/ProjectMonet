@@ -18,6 +18,9 @@ namespace Jc
         private PlayerControllerCallback controllerCallback;
 
         [SerializeField]
+        private RayInteractor oppositeInteractor;
+
+        [SerializeField]
         private bool isLeftController = false;
 
         [SerializeField]
@@ -31,8 +34,10 @@ namespace Jc
         private Transform aimTransform;
 
         [Header("밸런싱")]
+        [SerializeField]
         private bool isGrab = false;
 
+        [SerializeField]
         private InteractObject currentGrabObject { get; set; }   // 현재 잡고있는 오브젝트
 
         private Camera cam;                         // 메인 카메라
@@ -88,35 +93,13 @@ namespace Jc
         }
         private void Update()
         {
-            // 에임이 잡힌 상태 (Hover 상태)
-            if (isAimming)
-                Aimming();  // 에이밍
-
-            // update 부분 최적화 필요 
-            // 잡고 있는 상황에서 인벤토리가 켜져있다면. --> 잡고 있는 오브젝트의 스케일을 조정해준다. 
-            if (isGrab && Manager.Inventory.isEnable)
-            {
-                InventoryItem current = currentGrabObject.GetComponent<InventoryItem>();
-
-                if (current != null)
-                {
-                    current.AdjustScale();
-                    FindSlot(); // 일단 update에서 돌리는 거로 실험해보기. 
-                }
-            }
-            else if (isGrab && Manager.Inventory.isEnable == false)
-            {
-                InventoryItem current = currentGrabObject.GetComponent<InventoryItem>();
-
-                if (current != null)
-                {
-                    current.RestoreScale();
-                }
-            }
+            // 오브젝트를 잡고있는 상태에서 슬롯찾기
+            if (/*isGrab &&*/ Manager.Inventory.isEnable)
+                FindSlot();
         }
 
         #region 컨트롤러 콜백
-        //인벤토리에서 아이템 < 꺼낼 > 때 체크해줘야하는 Enter 함수 
+        //인벤토리에서 아이템 ----< 꺼낼 > 때 체크해줘야하는 Enter 함수 
         // 스택형 아이템은 destroy했기 때문에 생성한 다음에 손에 붙여줘야 한다는 것 잊지 말기. 
         public void OnSlotTriggerEnter(InputAction.CallbackContext context)
         {
@@ -126,36 +109,36 @@ namespace Jc
             {
                 return;
             }
-
             if (Manager.Inventory.isEnable == false)
             {
                 return;
             }
-            if (isGrab == true)
+
+            /*if (isGrab == true) // 잡고 있을 때도 빼는 상황 진입해야 하지 않나? 생각해보기. 
             {
                 return;
-            }
-
+            }*/
             InventorySlot slotItem = curSlot.GetComponent<InventorySlot>();
-            if (slotItem == null) return;
-            //if (currentGrabObject == null) return;
-            if (curSlot.interactablesSelected.Count <= 0) return; // 슬롯에 아이템이 하나도 없는 경우. 
+            Debug.Log("현재 슬롯 아이템의 이름 "+slotItem.name);
 
-            IXRSelectInteractable xrGrab = curSlot.interactablesSelected[0];
+            //--> 현재 여기가 오류가 뜨고 있다. 0이 없는상황임. --> 이 부분만 해결하면 바로바로 다시 꺼내기 가능해짐.
+            //Debug.Log(slotItem.interactablesSelected[0]); 
+            if (slotItem == null || slotItem.interactablesSelected.Count <= 0) return;
 
+            IXRSelectInteractable xrGrab = slotItem.interactablesSelected[0];
             if (!(xrGrab is InteractObject objects))
             {
                 Debug.Log("상호작용이 불가능한 이벤트용 아이템 --> 빼기 불가능");
                 return;
             }
-
             // 슬롯에서 hover 시 아이템 입 출입 무한 반복 방지 
-            curSlot.SetRayHovering(true);
+            slotItem.SetRayHovering(true);
 
             InventoryItem item = null;
-            if (curSlot.interactablesSelected.Count > 0) // 일단 있어야 꺼낼 수 있다는 것. 
+
+            if (slotItem.interactablesSelected.Count > 0) // 일단 있어야 꺼낼 수 있다는 것. 
             {
-                IXRSelectInteractable xRSelectInteractable = curSlot.interactablesSelected[0];
+                IXRSelectInteractable xRSelectInteractable = slotItem.interactablesSelected[0];
 
                 if (xRSelectInteractable is InventoryItem inventoryItem)
                 {
@@ -209,6 +192,7 @@ namespace Jc
                     }
                     else if (item.itemData.stackType == StackTypeItem.Non_Stack) // 꺼내려는 아이템이 일반 아이템 이라면. 
                     {
+                        Debug.Log("인벤토리 아이템 난 스택 꺼내기");
                         curSlot.interactionManager.SelectEnter(this as IXRSelectInteractor, slotItem.interactablesSelected[0] as IXRSelectInteractable);
                         curSlot.SetRayHovering(false);
                     }
@@ -222,7 +206,7 @@ namespace Jc
             yield return new WaitForSeconds(0.7f);
         }
 
-        // 인벤토리에 아이템을 < 추가 > 할 때 체크할 Exit 함수 
+        // 인벤토리에 아이템을 ----< 추가 > 할 때 체크할 Exit 함수 
         public void OnSlotTriggerExit(InputAction.CallbackContext context)
         {
             InventorySlot curSlot = FindSlot();
@@ -356,7 +340,15 @@ namespace Jc
         public override bool CanHover(IXRHoverInteractable interactable)
         {
             InteractObject itrObject = interactable as InteractObject;
-     
+
+            // 버튼 과의 상호작용을 위한 if문 추가 
+            CustomButton button = interactable as CustomButton;
+            if(button != null)
+            {
+                return base.CanHover(interactable);
+
+            }
+
             if (itrObject == null)
                 return false;
 
@@ -369,6 +361,13 @@ namespace Jc
         {
             InteractObject itrObject = interactable as InteractObject;
 
+            // XrPushButton과의 상호작용을 위한 if문 추가 
+            CustomButton button = interactable as CustomButton;
+            if (button != null)
+            {
+                return base.CanSelect(interactable);
+
+            }
             if (itrObject == null)
                 return false;
 
@@ -384,21 +383,20 @@ namespace Jc
         {
             base.OnHoverEntered(args);
 
-
-
-            isAimming = true;
-            aimTransform.gameObject.SetActive(isAimming);
+            //isAimming = true;
+            //aimTransform.gameObject.SetActive(isAimming);
         }
         protected override void OnHoverExited(HoverExitEventArgs args)
         {
             base.OnHoverExited(args);
 
-            isAimming = false;
-            aimTransform.gameObject.SetActive(isAimming);
+            //isAimming = false;
+           // aimTransform.gameObject.SetActive(isAimming);
         }
 
         protected override void OnSelectEntering(SelectEnterEventArgs args)
         {
+            // 오브젝트 활성화
             if (args.interactableObject is IActivatable)
             {
                 IActivatable active = args.interactableObject as IActivatable;
@@ -414,20 +412,23 @@ namespace Jc
         // 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
-            /*if (currentGrabObject is IActivatable)
-            {
-                IActivatable active = currentGrabObject as IActivatable;
-                Debug.Log("entered 에서 리턴함"); // 여기 안들어가지는데?? 
-                return;
-            }*/
-
             base.OnSelectEntered(args);
 
             currentGrabObject = args.interactableObject as InteractObject; // 현재 플레이어가 쥐고 있는 아이템. 
             grabbedTr = args.interactableObject.transform;
             isGrab = true;
-        }
 
+            // 착시 오브젝트의 경우 무조건 한 손으로만 상호작용 해야함.
+            // 반대 인터렉터의 오브젝트 강제로 놓기
+            if(oppositeInteractor.isGrab 
+                && oppositeInteractor.currentGrabObject != null
+                && (currentGrabObject is ResizingObject 
+                || currentGrabObject is PhotoFrame))
+            {
+                Debug.Log("Opposite interactor select exit");
+                oppositeInteractor.interactionManager.SelectExit(oppositeInteractor as IXRSelectInteractor, oppositeInteractor.currentGrabObject as IXRSelectInteractable);
+            }
+        }
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
             base.OnSelectExited(args);
@@ -455,12 +456,6 @@ namespace Jc
             }
 
             return true;
-        }
-
-        // 에임 포지셔닝
-        private void Aimming()
-        {
-            aimTransform.position = rayEndPoint - transform.forward;
         }
 
 

@@ -16,11 +16,14 @@ namespace Jc
         [SerializeField]
         public CinemachineVirtualCamera actionVC;
 
+        [SerializeField]
+        public PuzzleManager puzzleManager;
+
         // PhotoFrame 만 상호작용
         public override bool CanHover(IXRHoverInteractable interactable)
         {
             if (interactable is not PhotoFrame) return false;
-
+            if ((interactable.transform.position - attachTransform.position).sqrMagnitude > 0.3f) return false;
             return base.CanHover(interactable);
         }
         public override bool CanSelect(IXRSelectInteractable interactable)
@@ -37,10 +40,14 @@ namespace Jc
             PhotoFrame targetFrame = args.interactableObject as PhotoFrame;
             if (targetFrame == null) return;
 
+            targetFrame.gameObject.transform.position = attachTransform.position;
             targetFrame.gameObject.transform.rotation = attachTransform.rotation;
 
             base.OnSelectEntered(args);
+            targetFrame.IsActive = true;
             StartCoroutine(CameraActionRoutine(targetFrame));
+            // 퍼즐 클리어
+            puzzleManager.OnClearPuzzle();
         }
 
         IEnumerator CameraActionRoutine(PhotoFrame photoFrame)

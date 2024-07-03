@@ -102,7 +102,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lineRenderers: []
   drawBoardNumber: 0
-  instanceID: 0
+  DrawID: 3
   boardColorTypeList: []
   myColor: {r: 1, g: 1, b: 1, a: 0}
   spriteRenderer: {fileID: 0}
@@ -116,6 +116,8 @@ MonoBehaviour:
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
   currentPaintType: 4
   drawingCompleteManager: {fileID: 0}
+  pen: {fileID: 0}
+  myColliderArray: []
 --- !u!65 &8059384152284996098
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -131,12 +133,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 12.5, y: 3.6640193, z: 0.2000001}
-  m_Center: {x: 0.0000018032719, y: 2.8398726, z: -0.0000019455367}
+  m_Size: {x: 12.5, y: 3.6640193, z: 0.05}
+  m_Center: {x: 0.0000018032719, y: 2.8398726, z: 0}
 --- !u!65 &4354041940226470681
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -152,12 +154,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.0979452, y: 9.343751, z: 0.2000001}
-  m_Center: {x: 1.8248576, y: -0.000003857638, z: 0.0000041963035}
+  m_Size: {x: 3.0979452, y: 9.343751, z: 0.05}
+  m_Center: {x: 1.8248576, y: -0.000003857638, z: 0}
 --- !u!65 &4635638241042764062
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -173,12 +175,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.8620467, y: 5.3517413, z: 0.2000001}
-  m_Center: {x: 4.819052, y: 1.9960088, z: 0.0000085525135}
+  m_Size: {x: 2.8620467, y: 5.3517413, z: 0.05}
+  m_Center: {x: 4.819052, y: 1.9960088, z: 0}
 --- !u!1 &1533135822798477437
 GameObject:
   m_ObjectHideFlags: 0
@@ -282,7 +284,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lineRenderers: []
   drawBoardNumber: 0
-  instanceID: 0
+  DrawID: 0
   boardColorTypeList: []
   myColor: {r: 1, g: 1, b: 1, a: 0}
   spriteRenderer: {fileID: 0}
@@ -296,6 +298,8 @@ MonoBehaviour:
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
   currentPaintType: 7
   drawingCompleteManager: {fileID: 0}
+  pen: {fileID: 0}
+  myColliderArray: []
 --- !u!65 &82009370255941455
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -311,12 +315,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.4763176, y: 1.6886276, z: 0.2000001}
-  m_Center: {x: -4.371243, y: -3.4994617, z: 0.0000021745884}
+  m_Size: {x: 3.4763176, y: 1.6886276, z: 0.05}
+  m_Center: {x: -4.371243, y: -3.4994617, z: 0}
 --- !u!65 &7453348250923402212
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -332,12 +336,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.8654908, y: 4.063797, z: 0.2000001}
-  m_Center: {x: 5.176687, y: -1.5731077, z: 0.00001546785}
+  m_Size: {x: 1.8654908, y: 4.063797, z: 0.05}
+  m_Center: {x: 5.176687, y: -1.5731077, z: 0}
 --- !u!65 &6148662825442390904
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -353,12 +357,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 6, y: 2.9293969, z: 0.2000001}
-  m_Center: {x: -1.13, y: 1.160648, z: 0.00000051970045}
+  m_Size: {x: 6, y: 2.9293969, z: 0.05}
+  m_Center: {x: -1.13, y: 1.160648, z: 0}
 --- !u!65 &2211604273534804532
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -374,12 +378,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.5348213, y: 2.6274073, z: 0.2000001}
-  m_Center: {x: 4.342026, y: 3.0300581, z: 0.000008443508}
+  m_Size: {x: 3.5348213, y: 2.6274073, z: 0.05}
+  m_Center: {x: 4.342026, y: 3.0300581, z: 0}
 --- !u!1 &2557022790448891104
 GameObject:
   m_ObjectHideFlags: 0
@@ -481,7 +485,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lineRenderers: []
   drawBoardNumber: 0
-  instanceID: 0
+  DrawID: 1
   boardColorTypeList: []
   myColor: {r: 1, g: 1, b: 1, a: 0}
   spriteRenderer: {fileID: 0}
@@ -495,6 +499,8 @@ MonoBehaviour:
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
   currentPaintType: 2
   drawingCompleteManager: {fileID: 0}
+  pen: {fileID: 0}
+  myColliderArray: []
 --- !u!65 &4127518773482382096
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -510,12 +516,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 12.5424, y: 6.1316853, z: 0.2000001}
-  m_Center: {x: -0.021138793, y: -1.5112158, z: 0.00001571044}
+  m_Size: {x: 12.5424, y: 6.1316853, z: 0.05}
+  m_Center: {x: -0.021138793, y: -1.5112158, z: 0}
 --- !u!65 &6469861581448532207
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -531,11 +537,11 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 12.499999, y: 9.343751, z: 0.20000008}
+  m_Size: {x: 12.499999, y: 9.343751, z: 0.05}
   m_Center: {x: 0.0000019073486, y: 0, z: 0}
 --- !u!1 &2943315977263788450
 GameObject:
@@ -647,12 +653,12 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.07058317, y: 0.34240997, z: -0.025806027, w: 0.9365402}
   m_LocalPosition: {x: 2.094, y: 2.759, z: 1.545}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalScale: {x: 0.05, y: 0.05, z: 0.05}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3969304292462418372}
-  - {fileID: 6479925655865481938}
   - {fileID: 7128447384597631546}
+  - {fileID: 6479925655865481938}
   - {fileID: 1149774184405792022}
   - {fileID: 2364216493997707983}
   - {fileID: 258104287942017181}
@@ -668,16 +674,17 @@ GameObject:
   m_Component:
   - component: {fileID: 258104287942017181}
   - component: {fileID: 7060503661047280612}
-  - component: {fileID: 3013448070765669375}
   - component: {fileID: 750949566399087902}
   - component: {fileID: 4889945193067435433}
+  - component: {fileID: 6646868082065435347}
+  - component: {fileID: 8361565332057962929}
   m_Layer: 0
   m_Name: Ch1_CompletePaint_Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &258104287942017181
 Transform:
   m_ObjectHideFlags: 0
@@ -745,7 +752,68 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &3013448070765669375
+--- !u!65 &750949566399087902
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7309105109079898778}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.499999, y: 9.343751, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!54 &4889945193067435433
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7309105109079898778}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &6646868082065435347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7309105109079898778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e95fb43e5b493146bcebb6f676b1f18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  drawID: 0
+--- !u!114 &8361565332057962929
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -847,57 +915,63 @@ MonoBehaviour:
   m_OnDeactivate:
     m_PersistentCalls:
       m_Calls: []
+  m_AttachTransform: {fileID: 0}
+  m_SecondaryAttachTransform: {fileID: 0}
+  m_UseDynamicAttach: 0
+  m_MatchAttachPosition: 1
+  m_MatchAttachRotation: 1
+  m_SnapToColliderVolume: 1
+  m_ReinitializeDynamicAttachEverySingleGrab: 1
+  m_AttachEaseInTime: 0.15
+  m_MovementType: 2
+  m_VelocityDamping: 1
+  m_VelocityScale: 1
+  m_AngularVelocityDamping: 1
+  m_AngularVelocityScale: 1
+  m_TrackPosition: 1
+  m_SmoothPosition: 0
+  m_SmoothPositionAmount: 8
+  m_TightenPosition: 0.1
+  m_TrackRotation: 1
+  m_SmoothRotation: 0
+  m_SmoothRotationAmount: 8
+  m_TightenRotation: 0.1
+  m_TrackScale: 1
+  m_SmoothScale: 0
+  m_SmoothScaleAmount: 8
+  m_TightenScale: 0.1
+  m_ThrowOnDetach: 1
+  m_ThrowSmoothingDuration: 0.25
+  m_ThrowSmoothingCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  m_ThrowVelocityScale: 1.5
+  m_ThrowAngularVelocityScale: 1
+  m_ForceGravityOnDetach: 0
+  m_RetainTransformParent: 1
+  m_AttachPointCompatibilityMode: 0
+  m_StartingSingleGrabTransformers: []
+  m_StartingMultipleGrabTransformers: []
+  m_AddDefaultGrabTransformers: 1
+  grabType: 2
+  isTwoHanded: 0
+  grabDistance: 10
+  interactors: []
   doorID: 0
   unLockController: {fileID: 0}
-  SceneName: Chapter1
---- !u!65 &750949566399087902
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7309105109079898778}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 12.499999, y: 9.343751, z: 0.20000008}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!54 &4889945193067435433
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7309105109079898778}
-  serializedVersion: 4
-  m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
+  SceneName: Stage_1
 --- !u!1 &7471620894821303265
 GameObject:
   m_ObjectHideFlags: 0
@@ -1000,7 +1074,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   lineRenderers: []
   drawBoardNumber: 0
-  instanceID: 0
+  DrawID: 2
   boardColorTypeList: []
   myColor: {r: 1, g: 1, b: 1, a: 0}
   spriteRenderer: {fileID: 0}
@@ -1014,6 +1088,8 @@ MonoBehaviour:
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
   currentPaintType: 3
   drawingCompleteManager: {fileID: 0}
+  pen: {fileID: 0}
+  myColliderArray: []
 --- !u!65 &5858679179679893046
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1029,12 +1105,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 7.8372545, y: 4.8304687, z: 0.2000001}
-  m_Center: {x: -2.3313963, y: 2.25665, z: -0.0000059686236}
+  m_Size: {x: 7.8372545, y: 4.8304687, z: 0.05}
+  m_Center: {x: -2.3313963, y: 2.25665, z: 0}
 --- !u!65 &7269131826428694189
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1050,12 +1126,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 7.8486867, y: 2.3468468, z: 0.2000001}
-  m_Center: {x: -2.3256898, y: -3.498467, z: -0.000003260939}
+  m_Size: {x: 7.8486867, y: 2.3468468, z: 0.05}
+  m_Center: {x: -2.3256898, y: -3.498467, z: 0}
 --- !u!65 &6810208807902148353
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1071,9 +1147,9 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.3610358, y: 7.111744, z: 0.2000001}
-  m_Center: {x: 4.569538, y: 1.1160089, z: 0.000007986046}
+  m_Size: {x: 3.3610358, y: 7.111744, z: 0.05}
+  m_Center: {x: 4.569538, y: 1.1160089, z: 0}
