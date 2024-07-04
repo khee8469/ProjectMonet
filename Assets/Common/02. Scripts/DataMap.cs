@@ -18,35 +18,23 @@ namespace Jc
         public const int QUEST_LIST = 2510000;
         // 나레이션 번들 ID
         public const int NARRATION_BUNDLE = 1600000;
-        // 나레이션 ID
+        // 노말 나레이션 번들 ID
+        public const int NARRATION_BUNDLE_NORMAL = 1000;
+        // 나레이션 IDㅇ
         public const int NARRATION = 1610000;
+        // 노말 나레이션 ID
+        public const int NARRATION_NORMAL = 10000;
     }
     
     public static class SystemPath
     {
         public static string GetPath(string fileName)
         {
-            string path = GetPath();
-            return Path.Combine(GetPath(), fileName);
-        }
-        public static string GetPath()
-        {
-            string path = null;
-            switch (Application.platform)
-            {
-                case RuntimePlatform.Android:
-                    path = Application.persistentDataPath;
-                    path = path.Substring(0, path.LastIndexOf('/'));
-                    return Path.Combine(Application.persistentDataPath, "Resources/");
-                case RuntimePlatform.WindowsEditor:
-                    path = Application.dataPath;
-                    path = path.Substring(0, path.LastIndexOf('/'));
-                    return Path.Combine(path, "Assets", "Resources/");
-                default:
-                    path = Application.dataPath;
-                    path = path.Substring(0, path.LastIndexOf('/'));
-                    return Path.Combine(path, "Resources/");
-            }
+#if UNITY_EDITOR
+            return Path.Combine(Application.dataPath, fileName);
+#else
+            return Path.Combine(Application.persistentDataPath, fileName);
+#endif
         }
     }
 

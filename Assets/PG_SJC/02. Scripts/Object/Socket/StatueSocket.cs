@@ -6,14 +6,23 @@ using UnityEngine.XR.Interaction.Toolkit;
 namespace Jc
 {
     // 스테이지 1-3 퍼즐 조각상 소켓
-    public class StatueSocket : CustomSocket
+    public class StatueSocket : CustomSocket, IPuzzleable
     {
+        [SerializeField]
+        private PuzzleManager puzzle;
+
         [Header("전용 조각상")]
         [SerializeField]
         private StatueObject statue;
 
         [SerializeField]
         private GameObject[] roofObs;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            RegistObject(puzzle);
+        }
 
         private void ActiveEvent()
         {
@@ -29,7 +38,6 @@ namespace Jc
 
             return base.CanHover(interactable);
         }
-
         public override bool CanSelect(IXRSelectInteractable interactable)
         {
             // 조각상 오브젝트가 아닐 경우
@@ -38,7 +46,6 @@ namespace Jc
 
             return base.CanSelect(interactable);
         }
-
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
             base.OnSelectEntered(args);
@@ -51,6 +58,42 @@ namespace Jc
             ob.transform.rotation = attachTransform.rotation;
             ob.GetComponent<Rigidbody>().isKinematic = true;
             ob.GetComponent<Collider>().enabled = false;
+            // 조각상이 끼워진 경우 이벤트 발생
+            ActiveEvent();
+        }
+
+        public void RegistObject(PuzzleManager puzzle)
+        {
+            puzzle.puzzleObjects.Add(this);
+        }
+
+        public void UpdatePuzzleManager(PuzzleManager puzzle, int index)
+        {
+            return;
+        }
+
+        public void ActiveSetting()
+        {
+            return;
+        }
+
+        public void DisActiveSetting()
+        {
+            return;
+        }
+
+        public void CompleteSetting()
+        {
+            if(!statue.gameObject.activeSelf)
+            {
+                statue.gameObject.SetActive(true);
+                statue.StopRoutine();
+            }
+
+            statue.transform.position = attachTransform.position;
+            statue.transform.rotation = attachTransform.rotation;
+            statue.GetComponent<Rigidbody>().isKinematic = true;
+            statue.GetComponent<Collider>().enabled = false;
             // 조각상이 끼워진 경우 이벤트 발생
             ActiveEvent();
         }

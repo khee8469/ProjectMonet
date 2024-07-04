@@ -1,4 +1,5 @@
 using JJH;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -29,14 +30,10 @@ namespace Jc
 
 
 
-        [Tooltip("미니어처 위치 데이터 저장용")]
-        [SerializeField]
-
+        //미니어처 위치 구조체화 데이터 저장용
         private List<MiniatureData> miniatureDatas;
         public List<MiniatureData> MiniatureDatas { get { return miniatureDatas; } }
-
-        //Resources에서 가져오기, 미니어처 위치 데이터 저장용
-        [SerializeField]
+        //미니어처 위치 데이터 저장 딕셔너리, Resources에서 가져오거나 참조 지정
         private PositionData positionData;
         public PositionData PositionData { get { return positionData; } }
         // 미니어처매니저에서 초기로드데이터 확인용
@@ -46,6 +43,8 @@ namespace Jc
 
         private void OnEnable()
         {
+            Debug.Log(Application.persistentDataPath);
+
             InitSetting();
         }
 
@@ -62,6 +61,8 @@ namespace Jc
             {
                 Manager.Quest.QuestDic[data.id_quest].State = (QuestState)data.progress;
             }
+
+            SaveQuestData();
         }
         public void InitSlot()
         {
@@ -90,7 +91,11 @@ namespace Jc
                 questStateDatas[i] = new QuestListData(id, id_quest, progress);
             }
 
-            CSVHelper.Write(Path.Combine("Assets/PG_SJC/Resources/", DataPath.LocalQuestData), questStateDatas);
+            // 저장소가 없다면 생성
+            if (!Directory.Exists(SystemPath.GetPath("UserData")))
+                Directory.CreateDirectory(SystemPath.GetPath("UserData"));
+
+            CSVHelper.Write(SystemPath.GetPath(DataPath.LocalQuestData), questStateDatas);
         }
         // 퀘스트 데이터 불러오기
         public List<QuestListData> LoadQuestData()
@@ -103,9 +108,9 @@ namespace Jc
                 loadedData.Add(new QuestListData(key, key, (int)Manager.Quest.QuestDic[key].State));
             }
 
-            if (Directory.Exists(Path.Combine("Assets/PG_SJC/Resources/", DataPath.LocalQuestData)))
+            if (File.Exists(SystemPath.GetPath(DataPath.LocalQuestData)))
             {
-                List<Dictionary<string, object>> csvData = CSVHelper.Read(DataPath.LocalQuestData);
+                List<Dictionary<string, object>> csvData = CSVHelper.Read(SystemPath.GetPath(DataPath.LocalQuestData), true);
 
                 // 불러온 데이터가 있다면 덮어쓰기 진행
                 if (csvData != null && csvData.Count >= 1)
@@ -116,70 +121,72 @@ namespace Jc
                     }
                 }
             }
+
             return loadedData;
         }
         // 인벤토리 슬롯 데이터 저장
-        public void SaveSlotData()
-        {
-            if (inventorySlotDatas.Count < 1)
-            {
-                Debug.Log("슬롯 데이터 리스트가 초기화되지 않았습니다.");
-                return;
-            }
+        //        public void SaveSlotData()
+        //        {
+        //            if (inventorySlotDatas.Count < 1)
+        //            {
+        //                Debug.Log("슬롯 데이터 리스트가 초기화되지 않았습니다.");
+        //                return;
+        //            }
 
-            foreach (var key in Manager.Inventory.inventorySlots.Keys)
-            {
-                InventorySlot slot = Manager.Inventory.inventorySlots[key];
-                inventorySlotDatas[key - 1] = new SlotData(slot.slotID, slot.ItemID, slot.ItemCount);
-            }
+        //            foreach (var key in Manager.Inventory.inventorySlots.Keys)
+        //            {
+        //                InventorySlot slot = Manager.Inventory.inventorySlots[key];
+        //                inventorySlotDatas[key - 1] = new SlotData(slot.slotID, slot.ItemID, slot.ItemCount);
+        //            }
 
-            CSVHelper.Write(Path.Combine("Assets/PG_SJC/Resources/", DataPath.LocalInventoryData), inventorySlotDatas);
+        //            CSVHelper.Write(SystemPath.GetPath(DataPath.LocalInventoryData), inventorySlotDatas);
 
-#if UNITY_EDITOR
-            AssetDatabase.Refresh();
-#endif
+        //#if UNITY_EDITOR
+        //            AssetDatabase.Refresh();
+        //#endif
+        //        }
+        //public List<SlotData> LoadSlotData()
+        //{
+        //    List<SlotData> loadedData = new List<SlotData>();
+        //    // 초기화 
+        //    foreach (int key in Manager.Inventory.inventorySlots.Keys)
+        //    {
+        //        SlotData data = new SlotData(0, -1, 0);
+        //        loadedData.Add(data);
+        //    }
 
-        }
-        public List<SlotData> LoadSlotData()
-        {
-            List<SlotData> loadedData = new List<SlotData>();
+        //    if (File.Exists(SystemPath.GetPath(DataPath.LocalInventoryData)))
+        //    {
+        //        List<Dictionary<string, object>> csvData = CSVHelper.Read(SystemPath.GetPath(DataPath.LocalInventoryData), true);
 
-            // 초기화 
-            foreach (int key in Manager.Inventory.inventorySlots.Keys)
-            {
-                SlotData data = new SlotData(0, -1, 0);
-                loadedData.Add(data);
-                
-            }
+        //        // 불러온 데이터가 있다면 덮어쓰기 진행
+        //        if (csvData != null && csvData.Count >= 1)
+        //        {
+        //            for (int i = 0; i < csvData.Count; i++)
+        //            {
 
-            if (Directory.Exists("Assets/PG_SJC/Resources/UserData"))
-            {
-                List<Dictionary<string, object>> csvData = CSVHelper.Read(DataPath.LocalInventoryData);
+        //                SlotData loadSlot = new SlotData();
+        //                loadSlot.id_slot = (int)csvData[i]["id_slot"];
+        //                if (csvData[i]["id_item"] is int)
+        //                    loadSlot.id_item = (int)csvData[i]["id_item"];
+        //                if (csvData[i]["count"] is int)
+        //                    loadSlot.count = (int)csvData[i]["count"];
 
-                // 불러온 데이터가 있다면 덮어쓰기 진행
-                if (csvData != null && csvData.Count >= 1)
-                {
-                    for (int i = 0; i < csvData.Count; i++)
-                    {
-                        
-                        SlotData loadSlot = new SlotData();
-                        loadSlot.id_slot = (int)csvData[i]["id_slot"];
-                        if (csvData[i]["id_item"] is int)
-                            loadSlot.id_item = (int)csvData[i]["id_item"];
-                        if (csvData[i]["count"] is int)
-                            loadSlot.count = (int)csvData[i]["count"];
+        //                loadedData[loadSlot.id_slot - 1] = loadSlot;
 
-                        loadedData[loadSlot.id_slot - 1] = loadSlot;                         
+        //            }
+        //        }
+        //    }
 
-                    }
-                }
-            }
-
-            return loadedData;
-        }
+        //    return loadedData;
+        //}
 
 
 
+
+        /// <summary>
+        /// 미니어처 데이터 관리
+        /// </summary>
 
         // 포지션 데이터 구조체로 변환해서 저장
         public void SaveMiniatureData()
@@ -189,22 +196,22 @@ namespace Jc
                 Debug.Log("미니어처 데이터 리스트가 초기화되지 않았습니다.");
                 return;
             }
-
-            Debug.Log("데이터 있음");
             //딕셔너리데이터를 구조체에 저장
             foreach (int key in positionData.SavePosition_3.Keys)
             {
-                Debug.Log(key);
+                //Debug.Log(key);
                 int miniatureId = key;
                 float x = positionData.SavePosition_3[key].x;
                 float y = positionData.SavePosition_3[key].y;
                 float z = positionData.SavePosition_3[key].z;
 
-                miniatureDatas[key - 1] = new MiniatureData(miniatureId, new Vector3(x, y, z));
+                miniatureDatas[key] = new MiniatureData(miniatureId, new Vector3(x, y, z));
             }
-            Debug.Log(111111111);
+            // 저장소가 없다면 생성
+            if (!Directory.Exists(SystemPath.GetPath("UserData")))
+                Directory.CreateDirectory(SystemPath.GetPath("UserData"));
             //miniatureDatas 데이터 csv파일로 세이브
-            CSVHelper.Write(Path.Combine("Assets/PG_SJC/Resources/UserData", DataPath.LocalMiniatureData), miniatureDatas);
+            CSVHelper.Write(SystemPath.GetPath(DataPath.LocalMiniatureData), miniatureDatas);
         }
 
         // 미니어처 위치 데이터 불러오기
@@ -213,43 +220,56 @@ namespace Jc
             List<MiniatureData> loadedData = new List<MiniatureData>();
 
             //데이터를 로드
-            if (Directory.Exists(Path.Combine("Assets/PG_SJC/Resources", DataPath.LocalMiniatureData)))
+            if (File.Exists(SystemPath.GetPath(DataPath.LocalMiniatureData)))
             {
-                Debug.Log("로드");
-                List<Dictionary<string, object>> csvData = CSVHelper.Read(DataPath.LocalMiniatureData);
+                List<Dictionary<string, object>> csvData = CSVHelper.Read(SystemPath.GetPath(DataPath.LocalMiniatureData), true);
 
                 // 불러온 데이터가 있다면 덮어쓰기 진행
                 if (csvData != null && csvData.Count >= 1)
                 {
                     for (int i = 0; i < csvData.Count; i++)
                     {
-                        Debug.Log(csvData.Count);
-                        loadedData[i] = new MiniatureData((int)csvData[i]["id"], new Vector3((int)csvData[i]["xPosition"], (int)csvData[i]["yPosition"], (int)csvData[i]["zPosition"]));
+                        int id = Convert.ToInt32(csvData[i]["miniatureId"]);
+                        float x = Convert.ToSingle(csvData[i]["xPosition"]);
+                        float y = Convert.ToSingle(csvData[i]["yPosition"]);
+                        float z = Convert.ToSingle(csvData[i]["zPosition"]);
+                        loadedData.Add(new MiniatureData(id, new Vector3(x, y, z)));
                     }
                 }
-                // 로드된 데이터를 딕셔너리에 저장
-                LoadMiniaturePosition();
-                // 미니어처매니저에서 확인용
-                miniatureLoadData = true;
 
+                //csv화용 구조체에 저장
+                miniatureDatas = loadedData;
             }
-            //csv화용 구조체에 저장
-            miniatureDatas = loadedData;
+            else
+            {
+                Debug.Log("미니어처 초기 데이터 없음");
+            }
 
-            Debug.Log(miniatureLoadData);
+            // miniatureDatas 데이터를 딕셔너리에 저장
+            LoadPositionData();
         }
 
         //로드된 데이터를 딕셔너리에 저장
-        public void LoadMiniaturePosition()
+        public void LoadPositionData()
         {
+            if(miniatureDatas.Count == 0)
+            {
+                Debug.Log("세팅 할 데이터가 없음");
+                return;
+            }
+
             foreach (MiniatureData data in miniatureDatas)
             {
-                positionData.SavePosition_3[data.miniatureId] = new Vector3(data.xPosition, data.yPosition, data.zPosition);
+                if (!positionData.SavePosition_3.ContainsKey(data.miniatureId))
+                {
+                    positionData.SavePosition_3[data.miniatureId] = new Vector3(data.xPosition, data.yPosition, data.zPosition);
+                }
             }
         }
-        //
-        public void SetPositionData()
+        //딕셔너리를 구조체 데이터로 변환
+        public void SavePositionData()
         {
+            miniatureDatas.Clear();
             // 초기화 
             foreach (int key in positionData.SavePosition_3.Keys)
             {

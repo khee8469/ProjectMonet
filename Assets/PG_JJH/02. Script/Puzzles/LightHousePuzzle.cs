@@ -6,7 +6,7 @@ using Jc;
 
 namespace JJH
 {
-    public class LightHousePuzzle : PuzzleManager
+    public class LightHousePuzzle : PuzzleManager , IPuzzleable
     {
         // button 들에는 XrPushButton 이용 
 
@@ -22,43 +22,21 @@ namespace JJH
 
         private void Start()
         {
-
             // 클리어 이벤트 등록. 
             OnClear.AddListener(LightHouseClear);
             
         }
 
         // 이벤트 등록
-        protected override void OnEnable()
-        {
+        //protected override void OnEnable()
+        //{
             
-        }
+        //}
 
         // 이벤트 해제 
         private void OnDisable()
         {
             
-        }
-
-        // 각 버튼 들에 할당해줄 이벤트 -> 1회에 5도 
-        public void UpButton()
-        {
-            
-        }
-
-        public void DownButton() 
-        {
-
-        }
-
-        public void LeftButton()
-        {
-
-        }
-
-        public void RightButton()
-        {
-
         }
 
 
@@ -74,6 +52,30 @@ namespace JJH
 
         }
 
+        public void RegistObject(PuzzleManager puzzle)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void UpdatePuzzleManager(PuzzleManager puzzle, int index)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void ActiveSetting()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void DisActiveSetting()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public void CompleteSetting()
+        {
+            throw new System.NotImplementedException();
+        }
     }
 
 }
