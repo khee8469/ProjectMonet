@@ -24,18 +24,10 @@ namespace JJH
         [Tooltip("펜의 크기 조절 기능")]
         [Range(0.01f, 0.1f)] public float penWidth = 0.01f;
 
-        /*[Tooltip("펜의 색상 배열")] //추후에 이 리스트를 이용해서 아이템과 연계로 색 변화 발생시키기? 이 부분은 나중에 추가로 생각해보기. 
-        public List<Color> penColors = new List<Color>();*/
-
         [Header("렌더러와 컬러 관리")]
         [Tooltip("그려줄 라인 렌더러")]
         [SerializeField] public LineRenderer currentDrawing; // 드로우 오브젝트들과 비교해줄 펜의 현재 라인렌더러
 
-        /* [Tooltip("컬러 리스트의 인덱스")] // 이거 리스트 말고 딕셔너리로 해야하나? 컬러 색깔 구분해 줄 때 뭐가 편할지 생각해보자. 
-         [SerializeField] private int index;
-
-         [Tooltip("현재 컬러 인덱스")]
-         [SerializeField] int currentColorIndex;*/
 
         [Header("스크립터블 오브젝트 관련")]
         [Tooltip("현재 컬러 타입")]
@@ -44,12 +36,8 @@ namespace JJH
         [Tooltip("색상 데이터를 관리하는 스크립터블 오브젝트")]
         public PaintTypeManager paintTypeManager;
 
-
         [Tooltip("그리기 상태 관리")]
         [SerializeField] private bool isDrawing = false;
-
-        [Header("플레이어의 움직임 방지(그림그리는 중)")]
-        [SerializeField] private bool isNotMove = false;
 
         [Header("상호작용 오브젝트 관리")]
         [Tooltip("그리기를 허용할 레이어 마스크")]
@@ -67,7 +55,7 @@ namespace JJH
         private DrawObjectManager drawManager;
 
         [Tooltip("Noraml 벡터 크기")]
-        private float NormalDis = 0.01f;
+        private float NormalDis = 0.007f;
 
         [Tooltip("원하는 완료 퍼센트")]
         [SerializeField] private float percent = 5;
@@ -75,12 +63,7 @@ namespace JJH
         [Tooltip("라인렌더러의 포지션 위한 인덱스")]
         [SerializeField] private int index;
 
-
-        [Header("레이캐스트 박스 설정")]
-        [Tooltip("박스의 크기")]
-        public Vector3 boxSize = new Vector3(0.2f, 0.2f, 0.2f);
-        [Tooltip("박스의 방향")]
-        public Quaternion boxOrientation = Quaternion.identity;
+       
 
         [Tooltip("update 여러번 진입 방지를 위한 bool 변수")]
         [SerializeField] private bool isNotEntered;
@@ -109,8 +92,6 @@ namespace JJH
 
         }
 
-        // 지금 update 없이 xrBase의 update 용 콜백을 받아도 제대로 동작이 안해서 이 부분 나중에 시간나면 수정하기. 
-        // 레이캐스트를 계속 체크해야 하기 때문에 update 밖에 없나? 어떻게 해야할지... 
         private void Update()
         {
             
@@ -127,7 +108,6 @@ namespace JJH
 
         public void Draw()
         {
-            //if (!isDrawing || currentPaintType == PaintTypeEnum.None) return; // 그리기 상태가 아니면 리턴 
 
             RaycastHit hit;
 
@@ -138,19 +118,18 @@ namespace JJH
                 Vector3 drawPosition = hit.point + hit.normal * NormalDis;
                 drawManager = hit.collider?.GetComponent<DrawObjectManager>();
 
-                Debug.Log("레이캐스트 내부");
-
                 if (!CheckColorType(drawManager)) // 컬러 타입이 같을 때만 그릴 수 있게 컬러타입을 체크 해줘야한다.
                 {
                     DrawingStop();
-                    Debug.Log("리턴");
                     return;
                 }
                 if (currentDrawing == null) //이 부분에서 현재 물감에 알맞는 색상으로 만들어줘야 할 것 같아. 
                 {
                     index = 0;
 
-                    Debug.Log("현재 드로잉 널 진입");
+                    // 여기부분을 미리 준비해둔 LineRenderer 붙인 프리팹을 pooling 해둔다음에
+                    // material 이나 color나 이런것들 세팅 해주고
+                    // 생성 위치 같은 경우는 어차피 SetPosition 그대로 하고 있으니까 pooling 으로 바꿔보자. 
 
                     GameObject lineObj = new GameObject("Line");
 
@@ -182,8 +161,6 @@ namespace JJH
                     var currentPos = currentDrawing.GetPosition(index);
                     currentDrawing.material.color = paintTypeManager.GetColorByType(currentPaintType);
 
-                    Debug.Log("라인이 이미 생성된 경우");
-
                     if (Vector3.Distance(currentPos, drawPosition) > 0.01f)
                     {
                         index++;
@@ -208,15 +185,14 @@ namespace JJH
                     CompleteDrawing();
                 }
             }
-            else
+            else  // RayCast가 닿지 않을 때도 stop 이후에 다시 그리게 되면 너무 line Renderer가 많이 생성되는 문제가 발생한다. 
             {
                 DrawingStop();
+                Debug.Log("펜 is Else 상태진입");
             }
         }
-
         private void CompleteDrawing()
         {
-            Debug.Log("퍼센트 완료");
             isNotEntered = true;
             DrawingStop();
             drawManager.ImageAlphaUp();
@@ -248,8 +224,6 @@ namespace JJH
         public void StartDrawing()
         {
             isDrawing = true; // 그리기 상태로 전환
-
-            // not move 와 함께 --> 플레이어의 움직임 막아버리는 함수 발동 
         }
 
         public void DrawingStop()
@@ -263,7 +237,7 @@ namespace JJH
         }
 
         // 이 부분은 그냥 잘 바뀌나 확인용으로 둔 함수 --> 실제 사용 x 
-        public void SwitchColor()  // 색상 전환은 일단 나중에.
+        /*public void SwitchColor()  // 색상 전환은 일단 나중에.
         {
             // PaintTypeEnum의 모든 값을 배열로 가져옵니다.
             PaintTypeEnum[] paintTypes = (PaintTypeEnum[])System.Enum.GetValues(typeof(PaintTypeEnum));
@@ -282,14 +256,13 @@ namespace JJH
 
             DrawObjectManager.colorChangeEvent?.Invoke(currentPaintType);
 
-        }
+        }*/
 
         // 실제로 색깔 변경을 위해 사용 할 함수
         public void ChangeColor(PaintTypeEnum _paintTypeEnum)
         {
             ChangeColorAllStop(); // 일단 이전 버전을 다 지우고 시작하는게 맞을 듯 ? 
             currentPaintType = _paintTypeEnum;
-            Debug.Log($"색깔 변경 +{_paintTypeEnum} ");
             tipMaterial.color = paintTypeManager.GetColorByType(currentPaintType);
 
             DrawObjectManager.colorChangeEvent.Invoke(currentPaintType);
@@ -308,12 +281,11 @@ namespace JJH
                 LineRenderer lineObj = lineList[i]?.GetComponent<LineRenderer>();
                 drawManager?.RemoveLineRenderer(lineObj);
 
-                Destroy(lineObj.gameObject);
-                lineList.RemoveAt(i);
+                Destroy(lineObj.gameObject);  // 이 Remove All 도 Destroy 대신에 pooling 적용하기. 
+                //lineList.RemoveAt(i);
             }
-
+            lineList.Clear();
         }
-
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
             base.OnSelectEntered(args);
@@ -321,11 +293,11 @@ namespace JJH
             StartDrawing();
         }
 
-
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
 
             base.OnSelectExited(args);
+            Debug.Log("펜 셀렉트 엑시트");
             transform.position = startPosition;
             transform.rotation = startRotation;
 

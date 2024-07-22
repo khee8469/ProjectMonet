@@ -226,6 +226,8 @@ namespace Jc
                     break;
                 }
                 Manager.Quest.QuestDic[data.id_quest].State = (QuestState)data.progress;
+                if ((QuestState)data.progress == QuestState.Proceed || (QuestState)data.progress == QuestState.Clear)
+                    StartCoroutine(Extension.ActionDelay(0.5f,()=>Manager.UI.CreateEntry(Manager.Quest.QuestDic[data.id_quest])));
             }
 
         }
@@ -257,19 +259,13 @@ namespace Jc
 
         public void SaveCanvasData()
         {
-            if(Directory.Exists(DataPath.LocalCanvasData) ==false)
-            {
-                Debug.Log("디렉토리가 존재하지 않음 -> 캔버스 데이터");
-                Directory.CreateDirectory(DataPath.LocalCanvasData); // 디렉토리 생성? 
-            }
             string json = JsonUtility.ToJson(canvasData , true);
             File.WriteAllText(SystemPath.GetPath(DataPath.LocalCanvasData), json);
         }
         public void LoadCanvasData()
         {
             if(!File.Exists(SystemPath.GetPath(DataPath.LocalCanvasData)))
-            {
-                
+            {               
                 NewData();
                 return;
             }
