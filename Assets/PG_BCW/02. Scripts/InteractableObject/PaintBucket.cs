@@ -1,6 +1,5 @@
 using Jc;
 using JJH;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
@@ -8,7 +7,8 @@ public class PaintBucket : InteractObject
 {
     // 얘가 진짜 물감이고 paint는 생성되는 물감임. 
 
-
+    [Space(5)]
+    [Header("커스텀 컴포넌트")]    
     [Tooltip("생성 할 물감 색상")]
     [SerializeField]
     private PaintTypeEnum color;
@@ -17,7 +17,7 @@ public class PaintBucket : InteractObject
     private Paint paint;
     [Tooltip("물감 생성 위치")]
     [SerializeField]
-    private Transform attach;
+    private Transform SpawnPosition;
 
     [Tooltip("자신의 아이템 ID")]
     [SerializeField] int paintItemID;
@@ -44,7 +44,7 @@ public class PaintBucket : InteractObject
         base.OnEnable();
         if (paintTypeManager != null)
         {
-            myColor = paintTypeManager.GetColorByType(color); 
+            myColor = paintTypeManager.GetColorByType(color);
             //GetComponent<Renderer>().material.color = myColor; 마테리얼 색깔 변경 중지. 
         }
 
@@ -52,12 +52,10 @@ public class PaintBucket : InteractObject
 
         startPosition = transform.position;
         startRotation = transform.rotation;
-
-
     }
 
     private void Start()
-    {      
+    {
         if (paintTypeManager != null)
         {
             myColor = paintTypeManager.GetColorByType(color);
@@ -69,7 +67,7 @@ public class PaintBucket : InteractObject
     //물감나오는거 구현
     public void PaintPlay()
     {
-        Paint paintPrefab = Instantiate(paint, attach.position, Quaternion.identity);
+        Paint paintPrefab = Instantiate(paint, SpawnPosition.position, Quaternion.identity);
         paintPrefab.paintType = color;
 
         //Destroy(gameObject); 생성 성공하면 파괴되어야함. 
@@ -91,12 +89,9 @@ public class PaintBucket : InteractObject
     protected override void OnSelectExited(SelectExitEventArgs args)
     {
         base.OnSelectExited(args);
+        transform.position = startPosition;
+        transform.rotation = startRotation;
 
-        if(args.interactorObject.transform.GetComponent<CustomCheck>() != null)  // 어차피 손으로만 잡히고 손이 ray의 direct interactor 니까 그냥 거기에 이 스크립트 붙이면 된다.
-        {
-            transform.position = startPosition;
-            transform.rotation = startRotation;
-        }
 
     }
 
