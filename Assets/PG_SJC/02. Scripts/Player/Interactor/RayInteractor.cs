@@ -1,6 +1,3 @@
-using System.Collections;
-using Unity.VisualScripting;
-using UnityEditorInternal.Profiling.Memory.Experimental;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -348,7 +345,7 @@ namespace Jc
                 if (item != null)
                     item.SetScaleWithLerp();
                 lr.enabled = true;
-                //lineVisual.enabled = false;
+                lineVisual.enabled = false;
             }
             else
             {
@@ -357,7 +354,7 @@ namespace Jc
                 if (item != null)
                     item.ResetScaleWithLerp();
                 lr.enabled = false;
-                //lineVisual.enabled = true;
+                lineVisual.enabled = true;
             }
             //lr.enabled = true;
         }
