@@ -23,10 +23,8 @@ namespace JJH
         public enum AllTime
         {
             // 항상 아웃라인 그려주기 / 플레이엉 에게 잡혔을 때만 그려주기.
-            Always , Selected 
+            Always, Selected
         }
-
-
         public AllTime allTime;
 
         private void Start()
@@ -45,7 +43,6 @@ namespace JJH
             else
             {
                 myOutline.enabled = false;
-
             }
         }
         protected override void OnSelectEntered(SelectEnterEventArgs args)
