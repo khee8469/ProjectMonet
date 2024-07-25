@@ -1,90 +1,160 @@
+using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit;
+using JJH;
 
 namespace Jc
 {
     public class PlayerInteractor : MonoBehaviour
     {
-        [Header("VR 핸들러")]
+        [Header("에디터 세팅")]
         [SerializeField]
-        private XRBaseInteractor leftITR;   // 왼쪽 스틱 인터렉터
+        private PlayerTrigger trigger;
 
         [SerializeField]
-        private XRBaseInteractor rightITR;  // 오른쪽 스틱 인터렉터
+        private PlayerControllerCallback controllerCallback;
 
-        private GameObject leftSeletOB;     // 왼손 그랩 오브젝트
-        public GameObject LeftSeletOB
+        [SerializeField]
+        private PlayerQuestController questController;
+
+        [SerializeField]
+        private GameObject popUpCanvas; // 인벤토리 / 퀘스트
+
+        private Transform mainCam; // 메인 카메라
+
+        [Space(5)]
+        [Header("밸런싱")]
+        [Tooltip("퀘스트 NPC")]
+        [SerializeField]
+        private List<NPC> enteredNPCList = new List<NPC>();
+
+        [SerializeField]
+        private NPC nearNPC;
+
+
+        private bool isEnabledPopup = false;   // 팝업 활성화
+        private Transform camTr;               // 메인 카메라 트랜스폼
+
+        public UnityAction OnEndInteract;   // NPC와 상호작용 해제
+
+        private void Awake()
         {
-            get
-            {
-                if (leftSeletOB == null)
-                    Debug.Log("왼손으로 잡은 오브젝트가 존재하지 않습니다.");
-                return leftSeletOB;
-            }
-            set { leftSeletOB = value; }
+            mainCam = Camera.main.transform;
         }
-
-        private GameObject rightSeletOB;     // 오른손 그랩 오브젝트
-        public GameObject RightSeletOB
-        {
-            get
-            {
-                if (rightSeletOB == null)
-                    Debug.Log("왼손으로 잡은 오브젝트가 존재하지 않습니다.");
-                return rightSeletOB;
-            }
-            set { rightSeletOB = value; }
-        }
-
-        [Header("플레이어 아이템 컨트롤러 (그랩할 수 있는 오브젝트 관리자)")]
-        [SerializeField]
-        private PlayerItemController itemController;
 
         private void OnEnable()
         {
-            leftITR.selectEntered.AddListener(OnLeftHandSelectEnter);
-            leftITR.selectExited.AddListener(OnLeftHandSelectExit);
-            rightITR.selectEntered.AddListener(OnRightHandSelectEnter);
-            rightITR.selectExited.AddListener(OnRightHandSelectExit);
+            // 퀘스트 npc 지정
+            trigger.OnNPCEnter += OnEnterNPC;
+            trigger.OnNPCExit += OnExitNPC;
+            camTr = Camera.main.transform;
+
+            controllerCallback.leftMenuBTNRef.action.performed += OnPopUpCanvas;    // 인벤토리/퀘스트 버튼 등록
+            //controllerCallback.debugMenuBTNRef.action.performed += OnPopUpCanvas;   // 디버그 인벤토리/퀘스트 버튼 등록
+
+            controllerCallback.leftTriggerRef.action.performed += OnInteract;    // NPC 상호작용 등록
+            controllerCallback.rightTriggerRef.action.performed += OnInteract;  
+
+            // 아이템 로드
+            Manager.Item.InitItem();
         }
         private void OnDisable()
         {
-            leftITR.selectEntered.RemoveListener(OnLeftHandSelectEnter);
-            leftITR.selectExited.RemoveListener(OnLeftHandSelectExit);
-            rightITR.selectEntered.RemoveListener(OnRightHandSelectEnter);
-            rightITR.selectExited.RemoveListener(OnRightHandSelectExit);
+            // 퀘스트 npc 지정 해제
+            trigger.OnNPCEnter -= OnEnterNPC;
+            trigger.OnNPCExit -= OnExitNPC;
+
+            controllerCallback.leftMenuBTNRef.action.performed -= OnPopUpCanvas;
+
+            controllerCallback.leftTriggerRef.action.performed -= OnInteract;
+            controllerCallback.rightTriggerRef.action.performed -= OnInteract;
         }
 
-        #region VR 스틱 상호작용 콜백
-        private void OnLeftHandSelectEnter(SelectEnterEventArgs args)
+        // 가장 가까운 NPC를 할당
+        private void SetNearestNPC()
         {
-            XRGrabInteractable grabbedObject = args.interactableObject as XRGrabInteractable;
-            if (grabbedObject == null) return;  // 그랩 오브젝트 예외처리
-            LeftSeletOB = grabbedObject.gameObject;
-            Debug.Log($"왼손 그랩 : {LeftSeletOB}");
+            if (enteredNPCList.Count < 1) 
+                return;
+
+            int index = -1;
+            float nearDistance = -1f;
+            for(int i =0; i<enteredNPCList.Count; i++)
+            {
+                float curDistance = (enteredNPCList[i].transform.position - transform.position).sqrMagnitude;
+                if (nearDistance == -1f || (enteredNPCList[i].transform.position - transform.position).sqrMagnitude < nearDistance)
+                {
+                    index = i;
+                    nearDistance = curDistance;
+                }
+            }
+
+            if (index == -1)
+                return;
+
+            if(nearNPC != null && nearNPC != enteredNPCList[index])
+            {
+                // 기존 NPC 탈출
+                nearNPC.HoverExitNPC();
+            }
+
+            nearNPC = enteredNPCList[index];
+            nearNPC.HoverEnterNPC();
         }
-        private void OnLeftHandSelectExit(SelectExitEventArgs args)
+
+        // 퀘스트 NPC Trigger Enter 콜백
+        private void OnEnterNPC(NPC target)
         {
-            XRGrabInteractable grabbedObject = args.interactableObject as XRGrabInteractable;
-            if (grabbedObject == null) return;  // 그랩 오브젝트 예외처리
-            LeftSeletOB = null;
+            enteredNPCList.Add(target);
+            SetNearestNPC();
         }
-        private void OnRightHandSelectEnter(SelectEnterEventArgs args)
+        // 퀘스트 NPC Trigger Exit 콜백
+        private void OnExitNPC(NPC target)
         {
-            XRGrabInteractable grabbedObject = args.interactableObject as XRGrabInteractable;
-            if (grabbedObject == null) return;  // 그랩 오브젝트 예외처리
-            RightSeletOB = grabbedObject.gameObject;
-            Debug.Log($"오른손 그랩 : {LeftSeletOB}");
+            enteredNPCList.Remove(target);
+
+            if (target == nearNPC)
+            {
+                nearNPC.HoverExitNPC();
+                OnEndInteract?.Invoke();
+                OnEndInteract -= target.OnExitInteract;
+                Debug.Log("NPC 탈출");
+                nearNPC = null;
+            }
         }
-        private void OnRightHandSelectExit(SelectExitEventArgs args)
+
+
+        // NPC 상호작용 콜백
+        private void OnInteract(InputAction.CallbackContext context)
         {
-            XRGrabInteractable grabbedObject = args.interactableObject as XRGrabInteractable;
-            if (grabbedObject == null) return;  // 그랩 오브젝트 예외처리
-            RightSeletOB = null;
+            SetNearestNPC();
+
+            //퀘스트 npc면
+            if (nearNPC != null)
+            {
+                if(nearNPC.OnInteract(questController))
+                    OnEndInteract += nearNPC.OnExitInteract;  // 상호작용 해제 등록
+            }
+
         }
-        #endregion
+        private void OnPopUpCanvas(InputAction.CallbackContext context)
+        {
+            //Debug.Log("메뉴 버튼 클릭");
+            isEnabledPopup = !isEnabledPopup;
+            OnPopUp(isEnabledPopup);
+        }
+
+        private void OnPopUp(bool isEnable)
+        {
+            // 활성화 시 메인 카메라 트랜스폼을 추적
+            if (isEnable)
+                Manager.UI.OpenInfoGroup();
+            else
+                Manager.UI.CloseInfoGroup();
+        }
     }
 }
