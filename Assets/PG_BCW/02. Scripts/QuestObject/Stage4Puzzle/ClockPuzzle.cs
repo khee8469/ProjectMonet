@@ -25,8 +25,6 @@ public class ClockPuzzle : InteractObject, IPuzzleable
     private MeshRenderer clearPoint;
 
 
-
-
     [Header("시계 작동용")]
     private const float ClockDegrees = 360;
     private const int MinutesInHour = 60;
@@ -54,7 +52,8 @@ public class ClockPuzzle : InteractObject, IPuzzleable
 
     private float lastMinutesAngle = 0f;
     private float accumulatedMinutesAngle = 0f;
-
+    [SerializeField] private Transform lerpHour;
+    [SerializeField] private Transform lerpMinute;
     private Coroutine coroutine;
 
     protected override void Awake()
@@ -108,7 +107,7 @@ public class ClockPuzzle : InteractObject, IPuzzleable
     }
 
 
-    private IEnumerator ClockHandSetting()
+    IEnumerator ClockHandSetting()
     {
         while (true)
         {
@@ -135,23 +134,48 @@ public class ClockPuzzle : InteractObject, IPuzzleable
     }
 
 
+    //퍼즐클리어 확인
     private void CheckPuzzleCompletion()
     {
-        
-
-        // 시침의 각도를 기반으로 퍼즐 완성 여부를 확인
         float hoursAngle = pointerHours.localEulerAngles.z;
         float normalizedHoursAngle = (hoursAngle < 0) ? hoursAngle + ClockDegrees : hoursAngle;
 
-        //클리어 시간
         float lowerBound = HoursToDegrees * minHour;
         float upperBound = HoursToDegrees * maxHour;
         if (normalizedHoursAngle >= lowerBound && normalizedHoursAngle <= upperBound)
         {
             Debug.Log("클리어");
             UpdatePuzzleManager(puzzleManager, puzzleIndex);
+            StartCoroutine(ClearLerp());
         }
+
+        
     }
+
+    IEnumerator ClearLerp()
+    {
+        float rate = 0f;
+        Quaternion startHourRot = pointerHours.rotation;
+        Quaternion endHourRot = lerpHour.rotation;
+
+        Quaternion startMinuteRot = pointerMinutes.rotation;
+        Quaternion endMinuteRot = lerpMinute.rotation;
+
+        while (rate < 1f)
+        {
+            rate += Time.deltaTime / trackingTime;
+            pointerMinutes.rotation = Quaternion.Lerp(startMinuteRot, endMinuteRot, rate);
+            pointerHours.rotation = Quaternion.Lerp(startHourRot, endHourRot, rate);
+
+            yield return null;
+        }
+
+        //완성이미지 활성화
+        //clearPoint.enabled = true;
+        // 퍼즐매니저 업데이트
+        UpdatePuzzleManager(puzzleManager, puzzleIndex);
+    }
+
 
 
     public void RegistObject(PuzzleManager puzzle)
@@ -166,18 +190,24 @@ public class ClockPuzzle : InteractObject, IPuzzleable
 
     public void ActiveSetting()
     {
-        triggerCollider.enabled = true;
+        if (triggerCollider != null)
+            triggerCollider.enabled = true;
     }
 
     public void DisActiveSetting()
     {
-        triggerCollider.enabled = false;
+        if (triggerCollider != null)
+            triggerCollider.enabled = false;
     }
 
     public void CompleteSetting()
     {
         //MeshRenderer 키기
-        clearPoint.enabled = true;
-        puzzleManager.UpdateCondition(puzzleIndex);
+        if(clearPoint != null)
+        {
+            //clearPoint.enabled = true;
+        }
+            
+        StartCoroutine(ClearLerp());
     }
 }

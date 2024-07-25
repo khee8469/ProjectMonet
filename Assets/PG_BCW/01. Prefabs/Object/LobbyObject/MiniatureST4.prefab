@@ -2153,7 +2153,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8599612822055592821}
   - component: {fileID: 7984475198759638084}
-  - component: {fileID: 4593445660104002395}
+  - component: {fileID: 5368119168883811873}
+  - component: {fileID: 2893983038375731769}
   m_Layer: 0
   m_Name: Clock
   m_TagString: Untagged
@@ -2178,6 +2179,7 @@ Transform:
   - {fileID: 3624984643039411607}
   - {fileID: 5431530183015251790}
   - {fileID: 709753908913426619}
+  - {fileID: 8558507721694226074}
   m_Father: {fileID: 4075139578008434002}
   m_LocalEulerAnglesHint: {x: 0, y: 128, z: 0}
 --- !u!54 &7984475198759638084
@@ -2207,7 +2209,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!65 &4593445660104002395
+--- !u!65 &5368119168883811873
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2222,12 +2224,73 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.1, y: 0.1, z: 0.1}
-  m_Center: {x: 0, y: 0.45, z: 0.04}
+  m_Center: {x: 0, y: 0.47, z: 0.06}
+--- !u!114 &2893983038375731769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2532333407949504386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f454f9a7b84e45e44b4fe122143b123a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_InteractionManager: {fileID: 0}
+  m_InteractionLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_InteractionLayers:
+    m_Bits: 4194304
+  m_AttachTransform: {fileID: 0}
+  m_KeepSelectedTargetValid: 1
+  m_DisableVisualsWhenBlockedInGroup: 1
+  m_StartingSelectedInteractable: {fileID: 0}
+  m_StartingTargetFilter: {fileID: 0}
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_OnHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ShowInteractableHoverMeshes: 0
+  m_InteractableHoverMeshMaterial: {fileID: 0}
+  m_InteractableCantHoverMeshMaterial: {fileID: 0}
+  m_SocketActive: 1
+  m_InteractableHoverScale: 1
+  m_RecycleDelayTime: 1
+  m_HoverSocketSnapping: 0
+  m_SocketSnappingRadius: 0.1
+  m_SocketScaleMode: 0
+  m_FixedScale: {x: 1, y: 1, z: 1}
+  m_TargetBoundsSize: {x: 1, y: 1, z: 1}
+  abc: {fileID: 6772997503349311760}
 --- !u!1 &2806814064908022445
 GameObject:
   m_ObjectHideFlags: 0
@@ -3062,7 +3125,7 @@ GameObject:
   m_Component:
   - component: {fileID: 709753908913426619}
   m_Layer: 0
-  m_Name: Attach
+  m_Name: HourAttach
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3076,13 +3139,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4694345747518343840}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.00000004470349, y: -0.000000029802315, z: 0.50294006, w: -0.8643213}
+  m_LocalRotation: {x: 0, y: 0, z: -0.9659258, w: 0.2588191}
   m_LocalPosition: {x: 0, y: 0.45, z: 0.0229}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8599612822055592821}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -150}
 --- !u!1 &5018113006618244313
 GameObject:
   m_ObjectHideFlags: 0
@@ -4211,6 +4274,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 6, y: 1.0494113, z: 3.000001}
   m_Center: {x: 0.00000011920929, y: 0.52470565, z: -0.30369782}
+--- !u!1 &6530072773051598967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8558507721694226074}
+  m_Layer: 0
+  m_Name: MinuteAttach
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8558507721694226074
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6530072773051598967}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.45, z: 0.0229}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8599612822055592821}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6742759655556271395
 GameObject:
   m_ObjectHideFlags: 0
@@ -4271,7 +4365,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5431530183015251790
 Transform:
   m_ObjectHideFlags: 0
@@ -4592,8 +4686,10 @@ MonoBehaviour:
   pointerMinutes: {fileID: 5431530183015251790}
   hour: 0
   minute: 0
-  maxHour: 0
-  minHour: 0
+  maxHour: 7.1
+  minHour: 6.9
+  lerpHour: {fileID: 709753908913426619}
+  lerpMinute: {fileID: 8558507721694226074}
 --- !u!1 &6793462070421591834
 GameObject:
   m_ObjectHideFlags: 0
@@ -6521,7 +6617,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3514
+  m_VersionIndex: 3520
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
