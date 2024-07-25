@@ -26,34 +26,19 @@ public class TrainSchedulePuzzle : XRSocketInteractor, IPuzzleable
     private SpriteRenderer clearPoint;
 
 
-
-
-
     protected override void Awake()
     {
         base.Awake();
 
         if (puzzleManager != null)
             RegistObject(puzzleManager);
-
-        //puzzleDataDic에 키값이 없으면 할당
-        if (!Manager.PlayableData.puzzleDataDic.ContainsKey(puzzleManager.PuzzleID))
-            Manager.PlayableData.puzzleDataDic.Add(puzzleManager.PuzzleID, PuzzleState.DisActive);
     }
 
     protected override void OnEnable()
     {
         base.OnEnable();
 
-        //맞춘적이있으면 활성화
-        if (Manager.PlayableData.puzzleDataDic[puzzleManager.PuzzleID] == PuzzleState.Clear)
-        {
-            CompleteSetting();
-        }
     }
-
-
-
 
     protected override void OnSelectEntered(SelectEnterEventArgs args)
     {

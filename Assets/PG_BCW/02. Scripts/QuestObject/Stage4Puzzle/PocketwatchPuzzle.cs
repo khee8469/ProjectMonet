@@ -2,7 +2,7 @@ using Jc;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
-public class PocketwatchPuzzle: ItemObject, IPuzzleable
+public class PocketwatchPuzzle : ItemObject, IPuzzleable
 {
     [Header("현재 오브젝트 정보")]
     [SerializeField]
@@ -33,6 +33,9 @@ public class PocketwatchPuzzle: ItemObject, IPuzzleable
             if (!Manager.PlayableData.puzzleDataDic.ContainsKey(puzzleManager.PuzzleID))
                 Manager.PlayableData.puzzleDataDic.Add(puzzleManager.PuzzleID, PuzzleState.DisActive);
         }
+
+        if (pocketWatch != null)
+            minuteCollider.enabled = false;
     }
 
     protected override void OnEnable()
@@ -43,10 +46,11 @@ public class PocketwatchPuzzle: ItemObject, IPuzzleable
             pocketWatch.selectEntered.AddListener(MinuteColliderOn);
 
         //이미 획득햇으면 회중시계 비활성화
-        if (puzzleManager != null || Manager.PlayableData.CheckItemInInventory(ItemID))
+        if (puzzleManager != null && Manager.PlayableData.CheckItemInInventory(ItemID))
         {
             pocketWatch.gameObject.SetActive(false);
         }
+        
     }
 
     protected override void OnDisable()
@@ -82,7 +86,8 @@ public class PocketwatchPuzzle: ItemObject, IPuzzleable
     //시계를 잡아야 분침을 잡을수있게
     private void MinuteColliderOn(SelectEnterEventArgs args)
     {
-        minuteCollider.enabled = true;
+        if (pocketWatch != null)
+            minuteCollider.enabled = true;
     }
 
 
