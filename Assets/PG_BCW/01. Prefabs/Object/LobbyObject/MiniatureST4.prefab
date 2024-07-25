@@ -2153,6 +2153,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8599612822055592821}
   - component: {fileID: 7984475198759638084}
+  - component: {fileID: 4593445660104002395}
   m_Layer: 0
   m_Name: Clock
   m_TagString: Untagged
@@ -2176,7 +2177,6 @@ Transform:
   - {fileID: 1687282372677907511}
   - {fileID: 3624984643039411607}
   - {fileID: 5431530183015251790}
-  - {fileID: 2066548721703241261}
   - {fileID: 709753908913426619}
   m_Father: {fileID: 4075139578008434002}
   m_LocalEulerAnglesHint: {x: 0, y: 128, z: 0}
@@ -2207,6 +2207,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &4593445660104002395
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2532333407949504386}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.1, y: 0.1, z: 0.1}
+  m_Center: {x: 0, y: 0.45, z: 0.04}
 --- !u!1 &2806814064908022445
 GameObject:
   m_ObjectHideFlags: 0
@@ -3136,89 +3157,6 @@ MeshRenderer:
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &5172358652438770107
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2066548721703241261}
-  - component: {fileID: 8958222447768093634}
-  - component: {fileID: 8116214028117290047}
-  m_Layer: 0
-  m_Name: Clock_Seconds
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2066548721703241261
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5172358652438770107}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.000000029802319, y: 0.00000002235174, z: -0.9755072, w: -0.21996772}
-  m_LocalPosition: {x: 0, y: 0.449, z: 0.022}
-  m_LocalScale: {x: 0.1666667, y: 0.1666667, z: 0.1666667}
-  m_ConstrainProportionsScale: 1
-  m_Children: []
-  m_Father: {fileID: 8599612822055592821}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 154.586}
---- !u!33 &8958222447768093634
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5172358652438770107}
-  m_Mesh: {fileID: 4300002, guid: 6fc251ff418f14fbc9cc4818edba6ca0, type: 3}
---- !u!23 &8116214028117290047
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5172358652438770107}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: fb1377c6c3a6a410bbeea9b5ff5fdd79, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 0
   m_SelectedEditorRenderState: 3
   m_MinimumChartSize: 4
   m_AutoUVMaxDistance: 0.5
@@ -4644,10 +4582,18 @@ MonoBehaviour:
   grabDistanceThreshold: 0
   grabDistance: 0
   interactors: []
-  puzzleManager: {fileID: 0}
+  puzzleManager: {fileID: 3436578458498586532}
   puzzleIndex: 0
-  clockCollider: {fileID: 0}
-  minuteCollider: {fileID: 0}
+  itemID: 0
+  trackingTime: 0.5
+  triggerCollider: {fileID: 1577213875973107925}
+  clearPoint: {fileID: 4020852062566593501}
+  pointerHours: {fileID: 3624984643039411607}
+  pointerMinutes: {fileID: 5431530183015251790}
+  hour: 0
+  minute: 0
+  maxHour: 0
+  minHour: 0
 --- !u!1 &6793462070421591834
 GameObject:
   m_ObjectHideFlags: 0
@@ -6575,7 +6521,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3508
+  m_VersionIndex: 3514
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []

@@ -37,7 +37,7 @@ public class TrainSchedulePuzzle : XRSocketInteractor, IPuzzleable
             RegistObject(puzzleManager);
 
         //puzzleDataDic에 키값이 없으면 할당
-        if (!Manager.PlayableData.puzzleDataDic.ContainsKey(puzzleManager.PuzzleID))
+        if (!Manager.PlayableData.puzzleDataDic.ContainsKey(puzzleManager.PuzzleID) == false)
             Manager.PlayableData.puzzleDataDic.Add(puzzleManager.PuzzleID, PuzzleState.DisActive);
     }
 
@@ -51,9 +51,6 @@ public class TrainSchedulePuzzle : XRSocketInteractor, IPuzzleable
             CompleteSetting();
         }
     }
-
-
-
 
     protected override void OnSelectEntered(SelectEnterEventArgs args)
     {
