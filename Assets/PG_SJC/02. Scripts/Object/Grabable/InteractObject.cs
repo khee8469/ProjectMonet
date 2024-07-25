@@ -1,4 +1,5 @@
 using EPOOutline;
+using JJH;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -115,6 +116,7 @@ namespace Jc
                     break;
             }
         }
+
         public override bool IsHoverableBy(IXRHoverInteractor interactor)
         {
 
@@ -206,11 +208,9 @@ namespace Jc
 
         private void UpdateOutLine(IXRSelectInteractor interactor , IXRHoverInteractable firstHoverd)
         {
-            Debug.Log($"{firstHoverd.transform.gameObject.name}");
-            Debug.Log($"{IsSelectableBy(interactor)} -> t /f ?");
+
 
             // 아 여기서 UpdateOutLine을 Exit에서 부르게 되면 this가 이전 Exit 되는 오브젝트 이기 때문에 문제가 생기는거임
-
             if (IsSelectableBy(interactor) && object.ReferenceEquals(firstHoverd, this))
             {
                 if (!isSelected)
@@ -279,11 +279,15 @@ namespace Jc
             }
         }
 
+
+        
+
         protected override void OnSelectExiting(SelectExitEventArgs args)
         {
             base.OnSelectExiting(args);
             if (!isSelected)
             {
+                Debug.Log("Exit 아이템 ");
                 myOutline.enabled = false;
             }
         

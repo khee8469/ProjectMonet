@@ -19,7 +19,7 @@ namespace JJH
         [Tooltip("정답 판정 시 생성해줄 너트")]
         public GameObject nut;
 
-        [Tooltip("꺼줄? 기어 콜라이더--> 안쓸듯")]
+        [Tooltip("꺼줄 콜라이더")]
         [SerializeField] public Collider col;
 
         [Tooltip("리지드바디 ")]
@@ -57,13 +57,14 @@ namespace JJH
         }
         public void RigidChange()
         {
-            Debug.Log("Rigid Change");
             rb.useGravity = false;
             rb.isKinematic = true;
             if (col != null)
             {
-                //col.enabled = false;
+                //col.enabled = false; 콜라이더를 끄면 소켓에서 떨어짐... 
             }
+            
+
 
 
         }

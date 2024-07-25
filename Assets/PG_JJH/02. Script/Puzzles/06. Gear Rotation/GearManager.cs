@@ -53,6 +53,10 @@ namespace JJH
 
             StartCoroutine(DelayCoroutine()); // 딜레이 살짝 줘서 트랙 로테이션이 바로 켜지지 않도록 하기. 
             //SoundPlay(); --> 사운드는 어디서 관리 할 지? 
+            for(int i=0; i<gearSockets.Length;i++)
+            {
+                gearSockets[i].isOnClear = true;
+            }
         }
 
         // onClear 발동 전에 살짝 딜레이 주기 위한 코루틴 (track을 바로 풀어버리면 문제 생겨서 )

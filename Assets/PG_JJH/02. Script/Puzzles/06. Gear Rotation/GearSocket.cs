@@ -22,6 +22,10 @@ namespace JJH
         [Tooltip("해당 소켓에 들어가야 할 기어 오브젝트")]       
         [SerializeField] private GearObject targetGear; // 이거도 프리팹으로 둬야함!!
 
+        [Tooltip("온 클리어 시 기어 빠짐 방지 변수")]
+        public bool isOnClear = false;
+
+
         /*[Tooltip("target gear ID")]
         [SerializeField] int gearID;*/
         
@@ -69,8 +73,15 @@ namespace JJH
             }
         }
 
+        protected override void OnSelectExiting(SelectExitEventArgs args)
+        {
+            if (isOnClear == true) return;
+            base.OnSelectExiting(args);
+        }
+
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
+            
             base.OnSelectExited(args);
 
             // 이거 exit 되면서 뭔가 List가 Clear 되는 거 같음. 
