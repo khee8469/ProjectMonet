@@ -43,8 +43,9 @@ namespace Jc
 
         private void CheckValue()
         {
-            if(leverStickTr.localEulerAngles.x >= targetAngle && leverStickTr.localEulerAngles.x <= maxAngle)
+            if(leverStickTr.localEulerAngles.x >= targetAngle && leverStickTr.localEulerAngles.x <= maxAngle+0.5f)
             {
+                Debug.Log("클리어 레버");
                 interactionManager.SelectExit(m_Interactor, this);
 
                 if (leverStickCol != null)

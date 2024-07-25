@@ -13,6 +13,8 @@ namespace Jc
         [Header("---------------------")]
         [Header("그림책 오브젝트 세팅")]
         [SerializeField]
+        private PuzzleManager puzzle;
+        [SerializeField]
         private PictureBook book;
         [SerializeField]
         private Collider col; 
@@ -41,7 +43,7 @@ namespace Jc
         protected override void Awake()
         {
             base.Awake();
-            RegistObject(book);
+            RegistObject(puzzle);
 
             socketPosition = targetSocket.position;
             socketRotation = targetSocket.rotation;
@@ -57,8 +59,6 @@ namespace Jc
 
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
-            base.OnSelectExited(args);
-
             // 소켓위치 체크 성공
             if (CheckPosition())
             {
@@ -70,6 +70,8 @@ namespace Jc
                 // 초기 소켓으로 리턴
                 returnRoutine = StartCoroutine(ReturnRoutine());
             }
+
+            base.OnSelectExited(args);
         }
 
         // 소켓 위치 체크
@@ -155,7 +157,8 @@ namespace Jc
             // 소켓 확인
             if (CheckSocket())
             {
-                UpdatePuzzleManager(book,puzzleIndex);
+                book.CurrentDepth.IsSuccess = true;
+                UpdatePuzzleManager(puzzle,puzzleIndex);
             }
             else
             {
