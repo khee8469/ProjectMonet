@@ -1,12 +1,8 @@
+using EPOOutline;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.IO.LowLevel.Unsafe;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit;
-using JJH;
-using EPOOutline;
 
 // 상호작용할 오브젝트의 타입
 public enum GrabType
@@ -29,7 +25,7 @@ namespace Jc
         [Header("오브젝트의 그랩 타입 (상호작용)")]
         [SerializeField]
         protected GrabType grabType;
-        public GrabType GrabType {get { return grabType; } }
+        public GrabType GrabType { get { return grabType; } }
 
         [Header("기본값 true : 반댓손 오브젝트를 SelectExit")]
         [SerializeField]
@@ -43,15 +39,32 @@ namespace Jc
 
         [SerializeField]
         protected float grabDistanceThreshold;  // 그랩 최대거리
-        public float GrabDistanceThreshold  {get { return grabDistanceThreshold; } }
+        public float GrabDistanceThreshold { get { return grabDistanceThreshold; } }
 
         [SerializeField]
         protected float grabDistance;       // 그랩 시 오브젝트가 위치할 거리
-        public float GrabDistance {get { return grabDistance; } }
+        public float GrabDistance { get { return grabDistance; } }
 
         [SerializeField]
         protected List<XRBaseInteractor> interactors;
-        public List<XRBaseInteractor> Interactors {get { return interactors; } }
+        public List<XRBaseInteractor> Interactors { get { return interactors; } }
+
+        [Tooltip("적용 시켜 줄 아웃라인")]
+        [SerializeField]
+        private Outlinable myOutline;
+
+        // 선택 되었을 때 아웃라인을 켜 줄 오브젝트 -> Selected
+        // 항상 아웃라인을 켜 줄 오브젝트 -> Always 
+        // 아웃라인을 켜주지 않을 오브젝트 -> Not 
+
+        // 조작이 가능한 모든 오브젝트에 표시 이므로 아마 Selected로 그냥 기본값으로 쓰면 될 듯 하다.
+
+        public enum OutlineType
+        {
+             Selected , Always , Not
+        }
+
+        public OutlineType outlineType; 
 
 
         protected bool CheckTwoHanded()
@@ -63,51 +76,90 @@ namespace Jc
         protected override void Awake()
         {
             base.Awake();
-            Outlinable myOutline = GetComponent<Outlinable>();
+            myOutline = GetComponent<Outlinable>();
             myOutline.ComplexMaskingMode = ComplexMaskingMode.ObstaclesMode;
             myOutline.DrawingMode = OutlinableDrawingMode.Normal;
             myOutline.OutlineLayer = 17; // 사실 크게 의미는 없는듯.
-            myOutline.RenderStyle = RenderStyle.FrontBack;
-            myOutline.OutlineParameters.FillPass.SetColor("PublicColor", Color.white);
+            myOutline.RenderStyle = RenderStyle.FrontBack; // 렌더러 스타일 
 
+            myOutline.FrontParameters.Color = Color.white;
+            myOutline.BackParameters.Color = Color.white;
 
-
-
-            myOutline.enabled = false; // 일단 꺼주기 --> Hover 되거나 Select 되었을 때만 아웃라인이 발생해야 한다. 
+            if (outlineType == OutlineType.Always) 
+            {
+                myOutline.enabled = true;
+            }
+            else if(outlineType == OutlineType.Not)
+            {
+                myOutline.enabled = false;
+            }
+            else if( outlineType == OutlineType.Selected)
+            {
+                myOutline.enabled = false;
+            }
         }
+
 
         protected override void OnHoverEntered(HoverEnterEventArgs args)
         {
-            Debug.Log("오브젝트 온 호버 엔터드");
-            base.OnHoverEntered(args);
 
+            /*switch (outlineType)
+            {
+                case OutlineType.Always:
+
+                    break;
+                case OutlineType.Selected:
+
+                    break;
+                case OutlineType.Not:
+
+                    break;
+            }*/
+
+            myOutline.enabled = true;
+
+            if (coroutine!=null)
+            {
+                StopCoroutine(coroutine);
+                coroutine = StartCoroutine(StartHoverLineRoutine());
+            }
+            
+            base.OnHoverEntered(args);
         }
 
-        
+        protected override void OnHoverExited(HoverExitEventArgs args)
+        {
+            if(coroutine!=null)
+            {
+                StopCoroutine(coroutine);
+            }
+            myOutline.enabled = false;
+
+            base.OnHoverExited(args);
+        }
+
 
 
         // 상속하는 자식에서 다양화
 
         protected override void OnSelectEntering(SelectEnterEventArgs args)
         {
+            
             base.OnSelectEntering(args);
         }
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
             base.OnSelectEntered(args);
 
-            if(isTwoHanded)
+            if (isTwoHanded)
             {
                 interactors.Add(args.interactableObject as XRBaseInteractor);
 
-                if(CheckTwoHanded())
+                if (CheckTwoHanded())
                 {
                     trackPosition = true;
                 }
             }
-
-
-
         }
 
         protected override void OnSelectExiting(SelectExitEventArgs args)
@@ -129,6 +181,20 @@ namespace Jc
             }
         }
 
+
+        Coroutine coroutine;
+        public void HoverOutLine()
+        {
+            
+        }
+
+        private IEnumerator StartHoverLineRoutine()
+        {
+
+            yield return new WaitForSeconds(0.5f);
+        }
+
+        #region IInteractable 인터페이스 오버라이드
         public float GetDistanceThreshold()
         {
             return grabDistanceThreshold;
@@ -148,5 +214,8 @@ namespace Jc
         {
             return transform;
         }
+        #endregion
+
+
     }
 }
