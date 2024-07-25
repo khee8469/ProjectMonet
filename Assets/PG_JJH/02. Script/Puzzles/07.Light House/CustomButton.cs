@@ -30,6 +30,13 @@ public class CustomButton : XRPushButton
 
     public ButtonType ButtonType { get { return buttonType; } }
 
+    // 여기서 아웃라인 적용 시켜주기 
+
+
+
+
+
+
 
     
 

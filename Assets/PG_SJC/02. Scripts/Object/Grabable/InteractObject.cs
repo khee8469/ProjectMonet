@@ -64,10 +64,6 @@ namespace Jc
         [Tooltip("Grab Object의 UI 마커")]
         [SerializeField] private Image uiImage;
 
-        [Tooltip("단 하나만을 Hovered 되게 하기 위한 List")]
-        private static List<InteractObject> allHoverables = new List<InteractObject>();
-
-
         // 선택 되었을 때 아웃라인을 켜 줄 오브젝트 -> Selected
         // 항상 아웃라인을 켜 줄 오브젝트 -> Always 
         // 아웃라인을 켜주지 않을 오브젝트 -> Not 
@@ -80,7 +76,6 @@ namespace Jc
         }
 
         public OutlineType outlineType;
-
 
         protected bool CheckTwoHanded()
         {
@@ -97,6 +92,8 @@ namespace Jc
             myOutline.OutlineLayer = 17; // 사실 크게 의미는 없는듯.
             myOutline.RenderStyle = RenderStyle.FrontBack; // 렌더러 스타일 
             myOutline.BackParameters.Enabled = false;
+            myOutline.FrontParameters.BlurShift = 1f;
+            myOutline.FrontParameters.DilateShift = 1f;
 
             myOutline.FrontParameters.Color = Color.white;
             myOutline.BackParameters.Color = Color.white;
@@ -117,21 +114,7 @@ namespace Jc
 
                     break;
             }
-            allHoverables.Add(this);
-
         }
-        protected override void OnDestroy()
-        {
-            base.OnDestroy();
-            allHoverables.Remove(this);
-        }
-
-        public override bool IsSelectableBy(IXRSelectInteractor interactor)
-        {         
-            return base.IsSelectableBy(interactor);
-        }
-
-
         public override bool IsHoverableBy(IXRHoverInteractor interactor)
         {
 
@@ -144,7 +127,6 @@ namespace Jc
                     return base.IsHoverableBy(interactor);
                 }
             }
-
             return false;
         }
 
@@ -175,6 +157,17 @@ namespace Jc
                 }
                 coroutine = StartCoroutine(StartHoverLineRoutine());
             }*/
+
+            /*for (int i = 1; i < interactor.interactablesHovered.Count-1; i++)
+            {
+                InteractObject obj = interactor.interactablesHovered[i] as InteractObject;
+                if (obj != null)
+                {
+                    interactionManager.HoverExit(args.interactorObject as IXRHoverInteractor, obj as IXRHoverInteractable);
+                    interactor.interactablesHovered.Remove(obj);
+                }
+            }*/
+
             /*XRBaseInteractor interactor = args.interactorObject as XRBaseInteractor;
             var lastHovered = interactor.interactablesHovered[interactor.interactablesHovered.Count-1];
            
@@ -202,22 +195,13 @@ namespace Jc
                 }
             }*/
 
+            base.OnHoverEntered(args);
             XRBaseInteractor interactor = args.interactorObject as XRBaseInteractor;
             var lastHovered = interactor.interactablesHovered[interactor.interactablesHovered.Count - 1];
             var firstHovered = interactor.interactablesHovered[0];
             UpdateOutLine(args.interactorObject as IXRSelectInteractor, firstHovered);
 
-            /*for (int i = 1; i < interactor.interactablesHovered.Count-1; i++)
-            {
-                InteractObject obj = interactor.interactablesHovered[i] as InteractObject;
-                if (obj != null)
-                {
-                    interactionManager.HoverExit(args.interactorObject as IXRHoverInteractor, obj as IXRHoverInteractable);
-                    interactor.interactablesHovered.Remove(obj);
-                }
-            }*/
-
-            base.OnHoverEntered(args);
+            
         }
 
         private void UpdateOutLine(IXRSelectInteractor interactor , IXRHoverInteractable firstHoverd)
@@ -229,46 +213,29 @@ namespace Jc
 
             if (IsSelectableBy(interactor) && object.ReferenceEquals(firstHoverd, this))
             {
-                Debug.Log("dd");
                 if (!isSelected)
                 {
-                    myOutline.enabled = true;
-                    if (coroutine != null)
-                    {
-                        StopCoroutine(coroutine);
-                    }
-                    coroutine = StartCoroutine(StartHoverLineRoutine());
+                    myOutline.enabled = true;                    
                 }
             }
         }
-
-
         public void ExitUpdateOutLine(IXRSelectInteractor interactor)
         {
             if (IsSelectableBy(interactor))
             {
-                Debug.Log("dd");
                 if (!isSelected)
                 {
                     myOutline.enabled = true;
-                    if (coroutine != null)
-                    {
-                        StopCoroutine(coroutine);
-                    }
-                    coroutine = StartCoroutine(StartHoverLineRoutine());
                 }
             }
         }
         protected override void OnHoverExited(HoverExitEventArgs args)
         {
+            base.OnHoverExited(args);
             // Exit으로 하는 경우랑... 만약에 자신이 더 이상 IsSelecteableBy를 true로 받지 못하는 경우에 아웃라인을 꺼줘야하는데 
             if (!isSelected)
             {
-                myOutline.enabled = false;
-                if (coroutine != null)
-                {
-                    StopCoroutine(coroutine);
-                }
+                myOutline.enabled = false;               
             }
             // 내가 Exit을 했을 때 만약 firstHover가 남아 있으면 .... 그 때 아웃라인을 update 하면서 
             // 그 해당하는 FisrtHovered를 아웃라인이 나오도록 해줘야함.
@@ -282,27 +249,20 @@ namespace Jc
                 {
                     obj.ExitUpdateOutLine(args.interactorObject as IXRSelectInteractor);
                 }
-            }
-            base.OnHoverExited(args);
+            }         
         }
-
 
         // 상속하는 자식에서 다양화
 
         protected override void OnSelectEntering(SelectEnterEventArgs args)
         {
+            base.OnSelectEntering(args);
             if (!isSelected)
             {
-                if (coroutine != null)
-                {
-                    StopCoroutine(coroutine);
-                }
                 myOutline.enabled = true;
-                myOutline.FrontParameters.BlurShift = 0.5f;
-                myOutline.FrontParameters.DilateShift = 0.5f;
             }
 
-            base.OnSelectEntering(args);
+            
         }
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
@@ -321,17 +281,12 @@ namespace Jc
 
         protected override void OnSelectExiting(SelectExitEventArgs args)
         {
+            base.OnSelectExiting(args);
             if (!isSelected)
             {
-                if (coroutine != null)
-                {
-                    StopCoroutine(coroutine);
-                }
-
                 myOutline.enabled = false;
             }
-
-            base.OnSelectExiting(args);
+        
         }
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
@@ -345,22 +300,6 @@ namespace Jc
                 {
                     trackPosition = false;
                 }
-            }
-        }
-
-
-        Coroutine coroutine;
-
-        private IEnumerator StartHoverLineRoutine()
-        {
-            float duration = 1f;
-            while (true)
-            {
-                // 핑퐁으로 자연스러운 깜빡거림 구현 
-                float pingpongValue = Mathf.PingPong(Time.time / 2, duration);
-                myOutline.FrontParameters.BlurShift = pingpongValue;
-                myOutline.FrontParameters.DilateShift = pingpongValue;
-                yield return null;
             }
         }
 
@@ -385,7 +324,5 @@ namespace Jc
             return transform;
         }
         #endregion
-
-
     }
 }
