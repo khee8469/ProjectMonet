@@ -26,9 +26,6 @@ public class TrainSchedulePuzzle : XRSocketInteractor, IPuzzleable
     private SpriteRenderer clearPoint;
 
 
-
-
-
     protected override void Awake()
     {
         base.Awake();
@@ -41,15 +38,7 @@ public class TrainSchedulePuzzle : XRSocketInteractor, IPuzzleable
     {
         base.OnEnable();
 
-        //맞춘적이있으면 활성화
-        if (Manager.PlayableData.puzzleDataDic[puzzleManager.PuzzleID] == PuzzleState.Clear)
-        {
-            CompleteSetting();
-        }
     }
-
-
-
 
     protected override void OnSelectEntered(SelectEnterEventArgs args)
     {
