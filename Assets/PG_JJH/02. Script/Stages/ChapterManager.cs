@@ -48,7 +48,6 @@ namespace JJH
             is_Colored = new bool[sceneCount];
             drawPartCheck = new bool[DrawingCount];
             Manager.PlayableData.LoadCanvasData();  // start 에서 Load 받아서 이닛 세팅 실행. 
-
             InitSetting();
         }
 
@@ -90,7 +89,7 @@ namespace JJH
             if (stageIndex >= 0 && stageIndex < Manager.PlayableData.CanvasData.stageUnlockStatus.Length)
             {
                 Manager.PlayableData.CanvasData.stageUnlockStatus[stageIndex] = true;  // json 저장 
-                stageEvent.Invoke(stageIndex, true); // Unlock controller에 있는 이벤트인데 이 부분을 수정해보자. --> 이 부분만 삭제해 주면 start에서 알아서 unlock 할 걸? 
+                stageEvent.Invoke(stageIndex, true); // Unlock controller에 있는 이벤트인데 이 부분을 수정해보자. --> 이 부분만 삭제해 주면 start에서 알아서 unlock 할 걸? 한 ㅂ돌ㄹ
                 Manager.PlayableData.SaveCanvasData(); // save json 
 
             }
