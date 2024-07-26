@@ -460,5 +460,15 @@ namespace JJH
         #endregion
 
 
+        public void outlineOff()
+        {
+            myOutline.enabled = false;
+        }
+
+        public void outlineOn()
+        {
+            myOutline.enabled = true;
+        }
+
     }
 }
