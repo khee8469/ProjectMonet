@@ -28,12 +28,12 @@ public class FinishedDraw : MonoBehaviour
     void Start()
     {
         Color color = spriteRenderer.color;
-        if (ChapterManager.is_Colored[drawID] == true)
+        if (ChapterManager.is_Colored[drawID] == true)  // 그런데 왜 이즈 컬러드로 이즈컬러드는 자기 자신의 알파값임.. 체크를 하는거지??? --> 그야 자기가 완성되면 다음 커버를 참조하고 있으니까 
         {
             alphaValue = 1f; //켜져있으면.           
             if(cover !=null)
             {
-                cover.gameObject.SetActive(false); // 꺼주기. --> 커버 
+                cover.gameObject.SetActive(false); // 꺼주기. --> 커버 퀘스트 깨고 돌아올 때 start 에서 이거 돌려주면 되니까 괜찮을듯 
             }
         }
         else
@@ -54,6 +54,9 @@ public class FinishedDraw : MonoBehaviour
             color.a = 1f; // 1로 돌려주기.
             spriteRenderer.color = color; //구조체라 다시 대입 필요
             QuestComplete(CompleteQuestID);  // 해당하는 그림이 알파 업 될 때 해당 퀘스트도 진행 상태로 변경해주기.
+
+
+            // 퀘스트로 옮기게 되면 여기서 이거 없애주면 된다. 
             if (cover != null)
             {
                 cover.gameObject.SetActive(false); // 꺼주기. --> 커버 

@@ -39,6 +39,7 @@ namespace JJH
                     //ChapterManager.Instance.runtimeStageData.stageUnlockStatus[i] = true;
                     Manager.PlayableData.CanvasData.stageUnlockStatus[i] = isUnlocked; // 일단 0 번은 무조건 켜주기는 하는데... --> 첫 스테이지 이므로                
                 }
+
                 // -1 --> everything .. 0 --> notthing 
                 doors[i].interactionLayers = isUnlocked ? -1 : 0; // true면 만질 수 있도록 아니면 unlock 상태 . 
             }

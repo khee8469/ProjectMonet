@@ -59,6 +59,7 @@ namespace JJH
                 is_Colored[i] = Manager.PlayableData.CanvasData.isColoredCheckArr[i];
             }
 
+
             for (int i = 0; i < DrawingCount; i++)
             {
                 drawPartCheck[i] = Manager.PlayableData.CanvasData.myDrawPartCheckArr[i];
@@ -76,6 +77,7 @@ namespace JJH
             {
                 is_Colored[i] = Manager.PlayableData.CanvasData.isColoredCheckArr[i];
             }
+            is_Colored[3] = true; 
 
             for (int i = 0; i < DrawingCount; i++)
             {
