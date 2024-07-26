@@ -173,7 +173,7 @@ namespace Jc
                     data.narrationBundleID.Add((int)csvData[i][$"id_talk_{j}"]);
                 }
 
-                for (int j = 1; j <= 5; j++)
+                for (int j = 1; j <= 10; j++)
                 {
                     if (csvData[i][$"id_quest_{j}"] is not int)
                         break;

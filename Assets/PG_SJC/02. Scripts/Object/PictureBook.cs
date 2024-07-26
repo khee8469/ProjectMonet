@@ -4,11 +4,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.ProBuilder.MeshOperations;
 
-public class PictureBook : PaintRewardPuzzle
+public class PictureBook : MonoBehaviour, IPuzzleable
 {
     [Header("에디터 세팅")]
     [SerializeField]
     private Animator anim;
+    public Animator Anim { get { return anim; } set { anim = value; } }
 
     [SerializeField]
     private List<GameObject> pageGroup;  // 페이지 그룹
@@ -23,10 +24,11 @@ public class PictureBook : PaintRewardPuzzle
     private int prevPage = -1;
 
     #region 애니메이터 파라미터 캐싱
-    private int id_NextPage;
-    private int id_PrevPage;
-    private int id_OpenBook;
-    private int id_CloseBook;
+    public int id_NextPage;
+    public int id_PrevPage;
+    public int id_OpenBook;
+    public int id_CloseBook;
+    public int id_Success;
     #endregion
 
     private void Awake()
@@ -36,6 +38,7 @@ public class PictureBook : PaintRewardPuzzle
         id_PrevPage = Animator.StringToHash("PrevPage");
         id_OpenBook = Animator.StringToHash("OpenBook");
         id_CloseBook = Animator.StringToHash("CloseBook");
+        id_Success = Animator.StringToHash("Success");
     }
 
     public void NextPage()
@@ -98,6 +101,27 @@ public class PictureBook : PaintRewardPuzzle
             pageGroup[currentPage].SetActive(true);
             currentDepth = pageGroup[currentPage].GetComponent<BookPage>();
         }
+    }
+
+    public void RegistObject(PuzzleManager puzzle)
+    {
+        throw new System.NotImplementedException();
+    }
+    public void UpdatePuzzleManager(PuzzleManager puzzle, int index = -1)
+    {
+        throw new System.NotImplementedException();
+    }
+    public void ActiveSetting()
+    {
+        throw new System.NotImplementedException();
+    }
+    public void DisActiveSetting()
+    {
+        throw new System.NotImplementedException();
+    }
+    public void CompleteSetting()
+    {
+        anim.SetBool(id_Success, true);
     }
     #endregion
 }
