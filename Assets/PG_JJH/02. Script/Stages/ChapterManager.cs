@@ -77,7 +77,6 @@ namespace JJH
             {
                 is_Colored[i] = Manager.PlayableData.CanvasData.isColoredCheckArr[i];
             }
-            is_Colored[3] = true; 
 
             for (int i = 0; i < DrawingCount; i++)
             {

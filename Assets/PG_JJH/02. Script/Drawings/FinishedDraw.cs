@@ -40,6 +40,12 @@ public class FinishedDraw : MonoBehaviour
         {
             alphaValue = 0f; // 꺼져있으면
         }
+
+        if (drawID==3) //4번 스테이지는 그냥 켜주자. 
+        {
+            alphaValue = 1f;
+        }
+
         color.a = alphaValue;
         spriteRenderer.color = color; // 변경된 알파 값을 반영합니다.
         FinishAlphaUp.AddListener(finishedPaint_AlphaUp);
@@ -54,7 +60,6 @@ public class FinishedDraw : MonoBehaviour
             color.a = 1f; // 1로 돌려주기.
             spriteRenderer.color = color; //구조체라 다시 대입 필요
             QuestComplete(CompleteQuestID);  // 해당하는 그림이 알파 업 될 때 해당 퀘스트도 진행 상태로 변경해주기.
-
 
             // 퀘스트로 옮기게 되면 여기서 이거 없애주면 된다. 
             if (cover != null)
