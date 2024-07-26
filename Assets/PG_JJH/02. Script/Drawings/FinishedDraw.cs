@@ -39,11 +39,6 @@ public class FinishedDraw : MonoBehaviour
             alphaValue = 1f;
         }
 
-        
-
-
-
-
         color.a = alphaValue;
         spriteRenderer.color = color; // 변경된 알파 값을 반영합니다.
         FinishAlphaUp.AddListener(finishedPaint_AlphaUp);

@@ -47,7 +47,6 @@ namespace JJH
                     }
                 }
             }
-
         }
 
         /*// interaction layer 를 바꿔줘서 더이상 select 하지 못하도록 만든다. 

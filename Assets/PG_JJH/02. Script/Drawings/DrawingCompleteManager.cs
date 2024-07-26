@@ -101,7 +101,6 @@ namespace JJH
                     break;
                 }
             }
-
             
             if (allComplete) // 이게 지금 모두 true 라면 --> 씬의 필터 해제 + 해당 스테이지의 알파 업. 
             {
@@ -128,17 +127,6 @@ namespace JJH
                 }
             }
         }
-
-        // 퀘스트 완료 시 부를 챕터 unLock 함수. (1챕터에서 0 2챕터에서 1 3챕터에서 2 부르면 된다.)
-        public void ChapterUnLock(int chapterNumber)
-        {
-            if (chapterNumber <= 2)
-            {
-                ChapterManager.Instance.UnlockStage(chapterNumber + 1, true);
-            }
-
-        }
-
 
     }
 }

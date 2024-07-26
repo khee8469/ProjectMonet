@@ -35,7 +35,8 @@ namespace JJH
         [Tooltip("스테이지 해금 상태 저장용 배열 변수")]
         public bool[] stageUnlockStatus = new bool[4]; // 어차피 스테이지 4개니까 그냥 4로 하자. 
 
-
+        [Tooltip("그림 그리기가 가능해지는 순간을 위한")]
+        public bool[] colStatus = new bool[4]; //  1 2 3 스테이지의 col 배치 인데 (어차피 4스테이지는 없을 덧 )
 
     }
 

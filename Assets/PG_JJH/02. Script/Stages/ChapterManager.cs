@@ -81,27 +81,38 @@ namespace JJH
             {
                 drawPartCheck[i] = Manager.PlayableData.CanvasData.myDrawPartCheckArr[i]; 
             }
-
         }
-        public void UnlockStage(int stageIndex, bool unlock) // 챕터 언락용 함수. 
+
+
+        #region 퀘스트에서 불러줘야 할 이벤트
+        public void UnlockStage(int stageIndex, bool unlock) // 챕터 언락용 함수. -> 1 2 3 부르면 2 3 4 스테이지 임.  -> drawing 에서 이 부분 부르는 참조 삭제 해야함. 
         {
             if (stageIndex >= 0 && stageIndex < Manager.PlayableData.CanvasData.stageUnlockStatus.Length)
             {
                 Manager.PlayableData.CanvasData.stageUnlockStatus[stageIndex] = true;  // json 저장 
-                stageEvent.Invoke(stageIndex, true); // Unlock controller에 있는 이벤트인데 이 부분을 수정해보자. 
+                stageEvent.Invoke(stageIndex, true); // Unlock controller에 있는 이벤트인데 이 부분을 수정해보자. --> 이 부분만 삭제해 주면 start에서 알아서 unlock 할 걸? 
                 Manager.PlayableData.SaveCanvasData(); // save json 
 
             }
         }
 
         // 챕터의 흑백효과 해제 시켜줄 함수--> 그림 완전히 완성시에 호출 시켜줄 것. 이거는 어차피 컬러 변경이니까 그냥 그대로 가면 될 것 같음. 
+        
         public void CheckDrawComplete(int coloredScene, bool isColored) // 이거 그림 완성되면 호출해서 static bool 바꾸기
         {
             is_Colored[coloredScene] = isColored; // 해당하는 씬을 숫자를 통해 컬러로 바꿔주기. 
 
             Manager.PlayableData.CanvasData.isColoredCheckArr[coloredScene] = isColored;
+            Manager.PlayableData.SaveCanvasData(); 
         }
 
+        public void OffCollider(int colID)
+        {
+            Manager.PlayableData.CanvasData.colStatus[colID] = true; // 여기서 True로 변경해준다. (다른 씬에서 변경해주고 )
+            Manager.PlayableData.SaveCanvasData();
+        }
+
+        #endregion
     }
 }
 
