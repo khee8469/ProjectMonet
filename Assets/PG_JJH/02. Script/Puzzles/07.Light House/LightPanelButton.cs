@@ -1,21 +1,21 @@
+using EPOOutline;
 using Jc;
 using System.Collections;
+using UnityEditor.Search;
 using UnityEngine;
+using UnityEngine.XR.Content.Interaction;
+using UnityEngine.XR.Interaction.Toolkit;
 
 namespace JJH
 {
-    public class LightPanelButton : CustomButton, /*IPuzzleable,*/ IInteractable
+    [RequireComponent(typeof(Outlinable))]
+    public class LightPanelButton : XRPushButton, /*IPuzzleable,*/ IInteractable
     {
 
         public enum Direction
         {
             UP, DOWN, LEFT, RIGHT
         }
-
-        // 이게 지금 좌 우 회전 이랑 상 하 회전이랑 서로 다른 애들을 돌려줘야함. 
-
-        // 상 하 는 --> 그냥 그대로 등대 머리만 이용해서 회전시키자. 
-
 
         [Tooltip("등대 머리 -> 인스펙터 참조")]
         [SerializeField]
@@ -71,8 +71,11 @@ namespace JJH
         [Tooltip("등대 회전 중 버튼 클릭 방지 위한 bool 변수")]
         [SerializeField] private static bool isRotating;
 
-
         [SerializeField] private float distance = 3f;
+
+        [Tooltip("적용 시켜 줄 아웃라인 -> 자동할당 ")]
+        [SerializeField]
+        public Outlinable myOutline;
 
         /*[Tooltip("Ray로 눌리기 방지 ")]
         [SerializeField] private bool isSelecting;*/
@@ -81,25 +84,38 @@ namespace JJH
 
         protected override void Awake()
         {
-            //RegistObject(puzzleSun);
+            base.Awake();
+            myOutline = GetComponent<Outlinable>();
+            myOutline.ComplexMaskingMode = ComplexMaskingMode.ObstaclesMode;
+            myOutline.DrawingMode = OutlinableDrawingMode.Normal;
+            myOutline.OutlineLayer = 17; // 사실 크게 의미는 없는듯.
+            myOutline.RenderStyle = RenderStyle.FrontBack; // 렌더러 스타일 
+            myOutline.BackParameters.Enabled = false;
+            myOutline.FrontParameters.BlurShift = 1f;
+            myOutline.FrontParameters.DilateShift = 1f;
+
+            myOutline.FrontParameters.Color = Color.white;
+            myOutline.BackParameters.Color = Color.white;
+
+            // 얘는 자꾸 빠져서 그냥 켜둬야 할 것 같은데 
+            myOutline.enabled = true;
+            
+
+
         }
 
         private void Start()
         {
             startPosition = button.localPosition;
             lastPositiion = new Vector3(startPosition.x, startPosition.y + checkPosition, startPosition.z);
-
         }
-
 
         [Tooltip("버튼 자신의 방향")]
         public Direction myDirection;
 
+        #region 버튼 이벤트 
         public void UpButtonPush()
         {
-            Debug.Log($"isPushing->{isPushing}");
-            Debug.Log($"isRotation ->{isRotating}");
-
             if (isPushing == true || isRotating == true/* || isSelecting*/) return;
 
             Debug.Log("업 버튼 눌림 체크");
@@ -119,7 +135,6 @@ namespace JJH
             StartAndStopCoroutine(PushLerpRoutine(startPosition, lastPositiion, buttonDuration));
 
         }
-
         public void RightButtonPush()
         {
             if (isPushing == true || isRotating == true/* || isSelecting*/) return;
@@ -141,14 +156,11 @@ namespace JJH
 
 
         }
-
         public void RightButtonRelease()
         {
             isPushing = false;
             LightHouseRotation(Direction.RIGHT);
             StartAndStopCoroutine(ReleaseLerpRoutine(startPosition, button.localPosition, duration));
-
-
         }
         public void LeftButtonRelease()
         {
@@ -156,11 +168,11 @@ namespace JJH
             LightHouseRotation(Direction.LEFT);
             StartAndStopCoroutine(ReleaseLerpRoutine(startPosition, button.localPosition, duration));
         }
-
+        #endregion
         // 버튼이 들어가는 모습을 구현 할 코루틴 
         private IEnumerator PushLerpRoutine(Vector3 start, Vector3 end, float duration)
         {
-            Debug.Log("Push 루틴 시작");
+            
             float elapsed = 0f;
             isPushing = true; // 누르고 있으면 다른 키 누르지 못하게 함.
             while (elapsed < duration)
@@ -172,7 +184,7 @@ namespace JJH
                 yield return null;
             }
 
-            Debug.Log("push 루틴 종료");
+            
             button.localPosition = end; // last Position 을 받아서 저장.        
         }
 
@@ -201,8 +213,7 @@ namespace JJH
         private void LightHouseRotation(Direction myDirection)
         {
             if (isRotating == true) return;
-
-            Debug.Log("로테이션 함수 진입");
+   
             switch (myDirection)
             {
                 case Direction.UP: // 위 
@@ -328,7 +339,7 @@ namespace JJH
         // 얘는 단독으로 돌려줘야하는 코루틴이니까 코루틴 매니저 이용 없이 코루틴 따로 돌려주자. 
         private IEnumerator RotationRoutine(Quaternion start, Quaternion end, Quaternion bottomStart, Quaternion bottomEnd, float duration)
         {
-            Debug.Log("로테이팅 루틴");
+            
             if (lightHouseSound != null) // manager를 통한 사운드 출력 --> 등대 움직이는 소리
             {
                 Manager.Sound.PlaySFX(lightHouseSound);
@@ -386,7 +397,6 @@ namespace JJH
             activeCoroutine = StartCoroutine(coroutine);
         }
 
-
         // 자신의 앵글을 체크해서 앵글이 일정값이라면 정답으로 체크 해준다. 
         private void CheckMyAngel(Quaternion rotation)
         {
@@ -395,40 +405,39 @@ namespace JJH
 
         }
 
-
         public void MyEnable(bool boolean)
         {
             this.enabled = boolean;
         }
 
-       /* public void RegistObject(PuzzleManager puzzle)
-        {
-            puzzle.puzzleObjects.Add(this);
-        }
+        /* public void RegistObject(PuzzleManager puzzle)
+         {
+             puzzle.puzzleObjects.Add(this);
+         }
 
-        public void UpdatePuzzleManager(PuzzleManager puzzle, int index)  // 여기서 업데이트 할 거는 없다. 버튼이니까.
-        {
-            puzzle.UpdateCondition(index);
-        }
+         public void UpdatePuzzleManager(PuzzleManager puzzle, int index)  // 여기서 업데이트 할 거는 없다. 버튼이니까.
+         {
+             puzzle.UpdateCondition(index);
+         }
 
-        public void ActiveSetting()
-        {
-            MyEnable(true);
-            Debug.Log("버튼의 액티브 세팅");
-            //puzzleSun.moonPanel.gameObject.SetActive(true); --> 여기서 말고 이거는 트리거로 따로 관리 해 줘야 할 듯함.
-        }
+         public void ActiveSetting()
+         {
+             MyEnable(true);
+             Debug.Log("버튼의 액티브 세팅");
+             //puzzleSun.moonPanel.gameObject.SetActive(true); --> 여기서 말고 이거는 트리거로 따로 관리 해 줘야 할 듯함.
+         }
 
-        public void DisActiveSetting()
-        {
-            MyEnable(false);  // 이거 왜 세팅이 안되는거지? 계속 눌리는데.. ㅠㅠ 
-        }
+         public void DisActiveSetting()
+         {
+             MyEnable(false);  // 이거 왜 세팅이 안되는거지? 계속 눌리는데.. ㅠㅠ 
+         }
 
-        public void CompleteSetting() // 그냥 컴플리트 되면 눌리지 않도록만 해주자. 
-        {
-            MyEnable(false);
-            Debug.Log("버튼의 컴플리트 세팅");
-        }*/
-
+         public void CompleteSetting() // 그냥 컴플리트 되면 눌리지 않도록만 해주자. 
+         {
+             MyEnable(false);
+             Debug.Log("버튼의 컴플리트 세팅");
+         }*/
+        #region 인터페이스 오버라이드
         public float GetInteractDistance()
         {
             return 10f;
@@ -448,5 +457,8 @@ namespace JJH
         {
             return true;
         }
+        #endregion
+
+
     }
 }

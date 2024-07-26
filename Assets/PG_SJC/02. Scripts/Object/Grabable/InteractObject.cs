@@ -1,8 +1,5 @@
 using EPOOutline;
-using JJH;
-using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -61,9 +58,6 @@ namespace Jc
         [Tooltip("적용 시켜 줄 아웃라인 -> 자동할당 ")]
         [SerializeField]
         public Outlinable myOutline;
-
-        [Tooltip("Grab Object의 UI 마커")]
-        [SerializeField] private Image uiImage;
 
         // 선택 되었을 때 아웃라인을 켜 줄 오브젝트 -> Selected
         // 항상 아웃라인을 켜 줄 오브젝트 -> Always 
@@ -196,27 +190,23 @@ namespace Jc
                     interactor.interactablesHovered.Remove(obj);
                 }
             }*/
-
+ 
             base.OnHoverEntered(args);
             XRBaseInteractor interactor = args.interactorObject as XRBaseInteractor;
+            Debug.Log(interactor.interactablesHovered.Count);
             var lastHovered = interactor.interactablesHovered[interactor.interactablesHovered.Count - 1];
             var firstHovered = interactor.interactablesHovered[0];
             UpdateOutLine(args.interactorObject as IXRSelectInteractor, firstHovered);
 
-            
+
         }
 
-        private void UpdateOutLine(IXRSelectInteractor interactor , IXRHoverInteractable firstHoverd)
+        private void UpdateOutLine(IXRSelectInteractor interactor, IXRHoverInteractable firstHoverd)
         {
-
-
             // 아 여기서 UpdateOutLine을 Exit에서 부르게 되면 this가 이전 Exit 되는 오브젝트 이기 때문에 문제가 생기는거임
             if (IsSelectableBy(interactor) && object.ReferenceEquals(firstHoverd, this))
             {
-                if (!isSelected)
-                {
-                    myOutline.enabled = true;                    
-                }
+                myOutline.enabled = true;
             }
         }
         public void ExitUpdateOutLine(IXRSelectInteractor interactor)
@@ -232,24 +222,27 @@ namespace Jc
         protected override void OnHoverExited(HoverExitEventArgs args)
         {
             base.OnHoverExited(args);
+
             // Exit으로 하는 경우랑... 만약에 자신이 더 이상 IsSelecteableBy를 true로 받지 못하는 경우에 아웃라인을 꺼줘야하는데 
+            
             if (!isSelected)
             {
-                myOutline.enabled = false;               
+                myOutline.enabled = false;
             }
             // 내가 Exit을 했을 때 만약 firstHover가 남아 있으면 .... 그 때 아웃라인을 update 하면서 
             // 그 해당하는 FisrtHovered를 아웃라인이 나오도록 해줘야함.
             XRBaseInteractor interactor = args.interactorObject as XRBaseInteractor;
 
-            if(interactor.interactablesHovered.Count>0)
+            if (interactor.interactablesHovered.Count > 0)
             {
                 var firstHovered = interactor.interactablesHovered[0];  // Exit 시에 다시 0 번에 호버가 있으면 그 호버의 outline을 켜준다. 
                 InteractObject obj = firstHovered as InteractObject;
-                if(obj != null)
+                if (obj != null)
                 {
                     obj.ExitUpdateOutLine(args.interactorObject as IXRSelectInteractor);
                 }
-            }         
+            }
+
         }
 
         // 상속하는 자식에서 다양화
@@ -257,12 +250,15 @@ namespace Jc
         protected override void OnSelectEntering(SelectEnterEventArgs args)
         {
             base.OnSelectEntering(args);
-            if (!isSelected)
+
+            if(args.interactorObject is XRSocketInteractor)
+            {
+                myOutline.enabled = false;
+            }
+            else
             {
                 myOutline.enabled = true;
             }
-
-            
         }
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
@@ -282,12 +278,16 @@ namespace Jc
         protected override void OnSelectExiting(SelectExitEventArgs args)
         {
             base.OnSelectExiting(args);
-            if (!isSelected)
+
+            if (args.interactorObject is XRSocketInteractor)
             {
-                Debug.Log("Exit 아이템 ");
+                Debug.Log("소켓에서 exit");
+            }
+            else
+            {
                 myOutline.enabled = false;
             }
-        
+
         }
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
