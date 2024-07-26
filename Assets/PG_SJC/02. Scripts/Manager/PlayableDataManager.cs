@@ -3,6 +3,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEditor;
 using UnityEngine;
 
@@ -226,6 +227,8 @@ namespace Jc
                     break;
                 }
                 Manager.Quest.QuestDic[data.id_quest].State = (QuestState)data.progress;
+                if ((QuestState)data.progress == QuestState.Proceed || (QuestState)data.progress == QuestState.Clear)
+                    StartCoroutine(Extension.ActionDelay(0.5f,()=>Manager.UI.CreateEntry(Manager.Quest.QuestDic[data.id_quest])));
             }
 
         }
@@ -252,16 +255,11 @@ namespace Jc
         // 채색 데이터 저장 
 
         private CanvasData canvasData; // 채색 관련 데이터가 저장된 data 스크립트 
-        public CanvasData CanvasData { get { return canvasData; } }
+        public CanvasData CanvasData { get { return canvasData; } set{ canvasData = value; } }
 
 
         public void SaveCanvasData()
         {
-            if(Directory.Exists(DataPath.LocalCanvasData) ==false)
-            {
-                Debug.Log("디렉토리가 존재하지 않음 -> 캔버스 데이터");
-                Directory.CreateDirectory(DataPath.LocalCanvasData); // 디렉토리 생성? 
-            }
             string json = JsonUtility.ToJson(canvasData , true);
             File.WriteAllText(SystemPath.GetPath(DataPath.LocalCanvasData), json);
         }

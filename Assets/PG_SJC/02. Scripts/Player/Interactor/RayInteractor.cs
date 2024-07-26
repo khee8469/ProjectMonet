@@ -1,6 +1,3 @@
-using System.Collections;
-using Unity.VisualScripting;
-using UnityEditorInternal.Profiling.Memory.Experimental;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -259,7 +256,7 @@ namespace Jc
                 return;
 
             // 오브젝트의 초기 위치를 지정
-            if ((transform.position - attachTransform.position).sqrMagnitude > currentGrabObject.GetInteractDistance() * currentGrabObject.GetInteractDistance())
+            if ((transform.position - currentGrabObject.GetTransform().position).sqrMagnitude > currentGrabObject.GetInteractDistance() * currentGrabObject.GetInteractDistance())
                 attachTransform.position = transform.position + transform.forward * currentGrabObject.GetInteractDistance();
         }
 
@@ -348,7 +345,7 @@ namespace Jc
                 if (item != null)
                     item.SetScaleWithLerp();
                 lr.enabled = true;
-                //lineVisual.enabled = false;
+                lineVisual.enabled = false;
             }
             else
             {
@@ -357,7 +354,7 @@ namespace Jc
                 if (item != null)
                     item.ResetScaleWithLerp();
                 lr.enabled = false;
-                //lineVisual.enabled = true;
+                lineVisual.enabled = true;
             }
             //lr.enabled = true;
         }

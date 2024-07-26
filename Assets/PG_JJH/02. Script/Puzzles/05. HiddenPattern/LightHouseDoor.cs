@@ -1,4 +1,5 @@
 using Jc;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
@@ -23,7 +24,7 @@ namespace JJH
         [Tooltip("5번 퍼즐 퍼즐 매니저")]
         [SerializeField] private HiddenPatternPuzzle puzzle;
 
-        [Tooltip("자신의 리지드 바디")]
+        [Tooltip("문의 리지드 바디")]
         [SerializeField] private Rigidbody rb;
 
 
@@ -31,7 +32,6 @@ namespace JJH
         // 앞으로 힌지 조인트 계속 켜주면 된다. 
 
         // 이거는 퍼즐이 아니니까 인터페이스를 상속하면 안될텐데 관리를 어떻게 해 줄지 고민해야함. 
-
 
         protected override void Awake()
         {
@@ -46,7 +46,6 @@ namespace JJH
       
         }
 
-
         // doorkey의 itemID를 통해서 체크한다. 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
@@ -55,22 +54,36 @@ namespace JJH
             {
                 if(item.ItemID == keyID)
                 {
+                    Rigidbody rb = item.GetComponent<Rigidbody>();
+                    Collider col = item.GetComponent<Collider>();
                     DoorOpen();
+                    rb.isKinematic = true;
+                    rb.useGravity = false;
+                    col.enabled = false;
+
+                    //StartCoroutine(DelayCoroutine(item));                 
                 }
             }
             base.OnSelectEntered(args);
-
         }
 
         // door는 ipuzzle 대신에 여기서 아이템을 사용했는지를 체크해서
         // 아이템을 제대로 사용한 상태면 문을 계속 열어놓기.
 
-
+        private IEnumerator DelayCoroutine(ItemObject item)
+        {
+            Debug.Log("도어오픈");
+            DoorOpen();
+            yield return new WaitForSeconds(0.5f);
+            item.interactionLayers = 0; // nothing
+        }
 
         public void DoorOpen() 
         {
             Debug.Log("문이 열렸음.");
+
             hingeJoint.useLimits = false;
+            rb.isKinematic = false; // 키네마틱 꺼주기 
         }
 
         public void ActiveSetting()
@@ -84,7 +97,11 @@ namespace JJH
             hingeJoint.useLimits = false; // 컴플리트 상태면 문이 열려야함. 
         }
 
-        public void DisActiveSetting() { }
+        public void DisActiveSetting() 
+        {
+            Debug.Log("Door의 디스액티브 세팅");
+            hingeJoint.useLimits = true; 
+        }
 
         public void RegistObject(PuzzleManager puzzle)
         {

@@ -1073,7 +1073,7 @@ MonoBehaviour:
   rewardItemIDList: 
   successItemIDList: 
   isClear: 0
-  paintItemID: 11
+  paintItemID: 1420010
 --- !u!1 &658468641343277057
 GameObject:
   m_ObjectHideFlags: 0
@@ -2657,9 +2657,9 @@ MonoBehaviour:
   nextPuzzleManager: {fileID: 0}
   clearQuestID: 1510010
   rewardItemIDList: 
-  successItemIDList: 
+  successItemIDList: d7831500d9831500
   isClear: 0
-  paintItemID: 9
+  paintItemID: 1420008
 --- !u!1 &1742060165998574964
 GameObject:
   m_ObjectHideFlags: 0
@@ -3672,13 +3672,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2283311574868456235}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.2708272, w: 0.962628}
-  m_LocalPosition: {x: 0, y: 0.28995728, z: 0.16300021}
-  m_LocalScale: {x: 0.070000015, y: 0.07, z: 0.07000006}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5651987643262235409}
-  m_Father: {fileID: 3523290611359448242}
+  m_Father: {fileID: 1362446092203195640}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 31.427}
 --- !u!33 &677191426565402415
 MeshFilter:
@@ -3771,10 +3771,10 @@ HingeJoint:
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: -0.00000045316384, y: 5.7991457, z: 3.2600038}
   serializedVersion: 2
-  m_UseSpring: 0
+  m_UseSpring: 1
   m_Spring:
-    spring: 0
-    damper: 0
+    spring: 1.2
+    damper: 1.2
     targetPosition: 0
   m_UseMotor: 0
   m_Motor:
@@ -3949,7 +3949,9 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
+  isSingleGrab: 1
   isTwoHanded: 0
+  grabDistanceThreshold: 0
   grabDistance: 0
   interactors: []
   puzzleManager: {fileID: 7530324984981470234}
@@ -4185,7 +4187,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   puzzleManager: {fileID: 8628416660568469339}
   puzzleIndex: 0
-  flowerCollider: {fileID: 0}
+  flowerCollider: {fileID: 7127637897032270256}
   flowerTerrian: {fileID: 0}
   terrian: {fileID: 0}
 --- !u!54 &3614839258197969249
@@ -4304,7 +4306,7 @@ MonoBehaviour:
   m_SocketActive: 1
   m_InteractableHoverScale: 1
   m_RecycleDelayTime: 1
-  m_HoverSocketSnapping: 1
+  m_HoverSocketSnapping: 0
   m_SocketSnappingRadius: 0.1
   m_SocketScaleMode: 0
   m_FixedScale: {x: 1, y: 1, z: 1}
@@ -4334,8 +4336,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 5.41, y: 12.32, z: 0.3}
-  m_Center: {x: -1.96, y: 6.52, z: 0}
+  m_Size: {x: 1.5, y: 12.32, z: 0.3}
+  m_Center: {x: 0, y: 6.52, z: 0}
 --- !u!1 &2538471446649338110
 GameObject:
   m_ObjectHideFlags: 0
@@ -8415,7 +8417,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7282437372338371552}
-  - {fileID: 4719582573703211321}
+  - {fileID: 1362446092203195640}
   m_Father: {fileID: 7143803019258887197}
   m_LocalEulerAnglesHint: {x: 0, y: 129, z: 0}
 --- !u!114 &7530324984981470234
@@ -8443,7 +8445,7 @@ MonoBehaviour:
   rewardItemIDList: 
   successItemIDList: 
   isClear: 0
-  paintItemID: 10
+  paintItemID: 1420009
 --- !u!1 &4808796177954631992
 GameObject:
   m_ObjectHideFlags: 0
@@ -12344,7 +12346,9 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
+  isSingleGrab: 1
   isTwoHanded: 0
+  grabDistanceThreshold: 0
   grabDistance: 0
   interactors: []
   puzzleManager: {fileID: 2401542615017367625}
@@ -15403,6 +15407,38 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1 &8146047243802961131
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1362446092203195640}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1362446092203195640
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8146047243802961131}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: 0.2708272, w: 0.962628}
+  m_LocalPosition: {x: 0, y: 0.28995728, z: 0.16300023}
+  m_LocalScale: {x: 0.070000015, y: 0.07, z: 0.070000045}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4719582573703211321}
+  m_Father: {fileID: 3523290611359448242}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8175100480045396103
 GameObject:
   m_ObjectHideFlags: 0
@@ -15541,7 +15577,7 @@ MonoBehaviour:
   m_SocketActive: 1
   m_InteractableHoverScale: 1
   m_RecycleDelayTime: 1
-  m_HoverSocketSnapping: 1
+  m_HoverSocketSnapping: 0
   m_SocketSnappingRadius: 0.1
   m_SocketScaleMode: 0
   m_FixedScale: {x: 1, y: 1, z: 1}
@@ -15571,8 +15607,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 5.41, y: 12.32, z: 0.4}
-  m_Center: {x: -1.96, y: 6.52, z: -0.04}
+  m_Size: {x: 1.5, y: 12.32, z: 0.4}
+  m_Center: {x: 0, y: 6.52, z: -0.04}
 --- !u!1 &8393859507167426306
 GameObject:
   m_ObjectHideFlags: 0
@@ -15662,7 +15698,7 @@ MonoBehaviour:
   m_SocketActive: 1
   m_InteractableHoverScale: 1
   m_RecycleDelayTime: 1
-  m_HoverSocketSnapping: 1
+  m_HoverSocketSnapping: 0
   m_SocketSnappingRadius: 0.1
   m_SocketScaleMode: 0
   m_FixedScale: {x: 1, y: 1, z: 1}
@@ -15692,8 +15728,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 5.41, y: 12.32, z: 0.4}
-  m_Center: {x: -1.96, y: 6.52, z: 0.04}
+  m_Size: {x: 1.5, y: 12.32, z: 0.4}
+  m_Center: {x: 0, y: 6.52, z: 0.04}
 --- !u!1 &8406680529767056703
 GameObject:
   m_ObjectHideFlags: 0
@@ -16142,7 +16178,9 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 2
+  isSingleGrab: 1
   isTwoHanded: 0
+  grabDistanceThreshold: 0
   grabDistance: 10
   interactors: []
   modeOnPosition: {fileID: 3347179414898167842}
