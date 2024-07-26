@@ -279,9 +279,6 @@ namespace Jc
             }
         }
 
-
-        
-
         protected override void OnSelectExiting(SelectExitEventArgs args)
         {
             base.OnSelectExiting(args);

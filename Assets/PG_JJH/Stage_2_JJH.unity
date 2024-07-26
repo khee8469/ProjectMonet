@@ -15625,16 +15625,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: MiniGear
       objectReference: {fileID: 0}
-    - target: {fileID: 4719851635327186043, guid: ccebc29d6c9d1f24ba3d56c9e83d074d,
-        type: 3}
-      propertyPath: outlineTargets.Array.data[0].IsVisible
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4719851635327186043, guid: ccebc29d6c9d1f24ba3d56c9e83d074d,
-        type: 3}
-      propertyPath: outlineTargets.Array.data[1].IsVisible
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8955919231934436618, guid: ccebc29d6c9d1f24ba3d56c9e83d074d,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -23893,7 +23883,7 @@ Transform:
   m_GameObject: {fileID: 1053179991}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.66}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -28485,11 +28475,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BigGear
       objectReference: {fileID: 0}
-    - target: {fileID: 5339006432619905706, guid: 3036dc38f1b0ce64bab93e6404fdf4f2,
-        type: 3}
-      propertyPath: outlineTargets.Array.data[0].IsVisible
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7367333733863048625, guid: 3036dc38f1b0ce64bab93e6404fdf4f2,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -29193,7 +29178,7 @@ Transform:
   m_GameObject: {fileID: 1261419306}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -29790,11 +29775,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5063155084584197969, guid: 63666776ad8e91b42848110179c52cea,
-        type: 3}
-      propertyPath: outlineTargets.Array.data[0].IsVisible
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5385484548391768669, guid: 63666776ad8e91b42848110179c52cea,
         type: 3}
@@ -32131,7 +32111,7 @@ Transform:
   m_GameObject: {fileID: 1424905082}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.62}
+  m_LocalPosition: {x: 0, y: 0, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -36797,7 +36777,7 @@ Transform:
   m_GameObject: {fileID: 1614316192}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.79}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -37328,6 +37308,7 @@ MonoBehaviour:
   - {fileID: 7956500174653099409}
   moonPanel: {fileID: 13457398}
   notExitBool: 0
+  isOnClear: 0
 --- !u!1 &1642444122
 GameObject:
   m_ObjectHideFlags: 0
@@ -39405,11 +39386,6 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 796981935}
-    - target: {fileID: 1437668588529558085, guid: b5b80629ece07db41af89991316265e9,
-        type: 3}
-      propertyPath: outlineTargets.Array.data[0].IsVisible
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4363845452787735717, guid: b5b80629ece07db41af89991316265e9,
         type: 3}
       propertyPath: m_Mesh
@@ -60273,7 +60249,6 @@ MonoBehaviour:
   puzzleIndex: 0
   targetGear: {fileID: 394746390150155424, guid: ccebc29d6c9d1f24ba3d56c9e83d074d,
     type: 3}
-  isOnClear: 0
   gearGameObject: {fileID: 6988833094322650283}
 --- !u!135 &2468490656702945597
 SphereCollider:
@@ -101756,7 +101731,6 @@ MonoBehaviour:
   puzzleIndex: 2
   targetGear: {fileID: 4009301450163082983, guid: 63666776ad8e91b42848110179c52cea,
     type: 3}
-  isOnClear: 0
   gearGameObject: {fileID: 5261752239577337935}
 --- !u!135 &8662442610348951259
 SphereCollider:
@@ -101864,7 +101838,6 @@ MonoBehaviour:
   puzzleIndex: 3
   targetGear: {fileID: 5383421916083261471, guid: 3036dc38f1b0ce64bab93e6404fdf4f2,
     type: 3}
-  isOnClear: 0
   gearGameObject: {fileID: 1728765565569883865}
 --- !u!135 &8672945590483692944
 SphereCollider:
@@ -102162,7 +102135,6 @@ MonoBehaviour:
   puzzleIndex: 1
   targetGear: {fileID: 3249738838456060181, guid: b5b80629ece07db41af89991316265e9,
     type: 3}
-  isOnClear: 0
   gearGameObject: {fileID: 1247610476361768823}
 --- !u!135 &8826443741972915248
 SphereCollider:

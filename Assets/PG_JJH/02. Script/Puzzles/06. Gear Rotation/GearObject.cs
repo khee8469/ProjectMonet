@@ -1,6 +1,7 @@
 using Jc;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 
 namespace JJH
 {
@@ -25,6 +26,9 @@ namespace JJH
         [Tooltip("리지드바디 ")]
         [SerializeField] private Rigidbody rb;
 
+        [Tooltip("온 클리어 시 기어 빠짐 방지 변수")]
+        public bool isOnClear = false;
+
         private void Start()
         {
             nut.gameObject.SetActive(false); // 일단 시작 시 에는 꺼주기. --> 완성 시에 생성해 줄 nut 
@@ -42,6 +46,7 @@ namespace JJH
             StartCoroutine(RotationRoutine(rotationDirection));
         }
 
+
         public void OnNutActive()
         {
             nut.gameObject.SetActive(true);
@@ -55,17 +60,31 @@ namespace JJH
                 yield return null;
             }
         }
+
+        public void MyDestroy()
+        {
+            Destroy(gameObject);
+        }
+
+
+
         public void RigidChange()
         {
+            Vector3 currentPosition = transform.position;
+            Quaternion currentRotation = transform.rotation;
+
             rb.useGravity = false;
             rb.isKinematic = true;
+
             if (col != null)
             {
-                //col.enabled = false; 콜라이더를 끄면 소켓에서 떨어짐... 
+                col.enabled = false; // key랑 똑같은데 왜 고정이 안되지? 
             }
-            
 
-
+            Debug.Log($"{rb.useGravity}");
+            Debug.Log($"{rb.isKinematic}");
+            /*transform.position = currentPosition;
+            transform.rotation = currentRotation;*/
 
         }
     }
