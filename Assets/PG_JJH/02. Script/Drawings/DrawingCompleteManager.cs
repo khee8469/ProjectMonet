@@ -102,15 +102,15 @@ namespace JJH
                 }
             }
 
-            // 이 부분 UnLockStage 없애기 
-            if (allComplete) // 이게 지금 모두 true 라면 
+            
+            if (allComplete) // 이게 지금 모두 true 라면 --> 씬의 필터 해제 + 해당 스테이지의 알파 업. 
             {
                 // 0 1 2 3 --> 4개의 씬 
                 ChapterManager.Instance.CheckDrawComplete(drawingNumber, true); // 씬의 필터 해제 --> isColored를 변경해주는 함수 
                 // 완성본 그림 알파값 업그레이드 해주기
                 FinishedDraw.FinishAlphaUp.Invoke(drawingNumber); // 각 씬 마다 UnityEvent 를 부르는데
 
-                // 여기서 챕터 해금 하는 부분임. --> 퀘스트 부분으로 보내주기. 
+                // 챕터 해금 부분을 퀘스트로 이동 -> UnLockStage 
                 if (drawingNumber <= 2)
                 {
                     ChapterManager.Instance.UnlockStage(drawingNumber + 1, true); // 3 부터는 인덱스 터짐. -> 여기서 stage 개방 json 저장 실행한다.  

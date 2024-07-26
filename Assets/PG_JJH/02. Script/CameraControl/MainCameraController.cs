@@ -40,7 +40,6 @@ public class MainCameraController : MonoBehaviour
 
     }
 
-
     private void SetUpMainCamera()
     {
         mainCamera.clearFlags = CameraClearFlags.Skybox;

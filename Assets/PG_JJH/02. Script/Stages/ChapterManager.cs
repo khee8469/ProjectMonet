@@ -59,7 +59,6 @@ namespace JJH
                 is_Colored[i] = Manager.PlayableData.CanvasData.isColoredCheckArr[i];
             }
 
-
             for (int i = 0; i < DrawingCount; i++)
             {
                 drawPartCheck[i] = Manager.PlayableData.CanvasData.myDrawPartCheckArr[i];
@@ -84,20 +83,18 @@ namespace JJH
             }
 
         }
-
         public void UnlockStage(int stageIndex, bool unlock) // 챕터 언락용 함수. 
         {
-
             if (stageIndex >= 0 && stageIndex < Manager.PlayableData.CanvasData.stageUnlockStatus.Length)
             {
                 Manager.PlayableData.CanvasData.stageUnlockStatus[stageIndex] = true;  // json 저장 
-                stageEvent.Invoke(stageIndex, true);
+                stageEvent.Invoke(stageIndex, true); // Unlock controller에 있는 이벤트인데 이 부분을 수정해보자. 
                 Manager.PlayableData.SaveCanvasData(); // save json 
 
             }
         }
 
-        // 챕터의 흑백효과 해제 시켜줄 함수--> 그림 완전히 완성시에 호출 시켜줄 것. 
+        // 챕터의 흑백효과 해제 시켜줄 함수--> 그림 완전히 완성시에 호출 시켜줄 것. 이거는 어차피 컬러 변경이니까 그냥 그대로 가면 될 것 같음. 
         public void CheckDrawComplete(int coloredScene, bool isColored) // 이거 그림 완성되면 호출해서 static bool 바꾸기
         {
             is_Colored[coloredScene] = isColored; // 해당하는 씬을 숫자를 통해 컬러로 바꿔주기. 

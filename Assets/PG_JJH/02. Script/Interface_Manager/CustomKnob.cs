@@ -51,10 +51,8 @@ public class CustomKnob : XRKnob, IInteractable
         RaycastHit hit;
         if (Physics.Raycast(interactor.transform.position, interactor.transform.forward, out hit))
         {
-            
             if (hit.transform == handle.transform)
             {
-                Debug.Log("dd");
                 return base.IsHoverableBy(interactor);
             }
         }
