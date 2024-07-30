@@ -33,6 +33,9 @@ namespace JJH
         [Tooltip("완성 상태로 bool 변수를 변경시켜서 Exit 안되게 해보자.")]
         [SerializeField] public bool notExitBool = false;
 
+        [Tooltip("온 클리어 시 기어 빠짐 방지 변수")]
+        public bool isOnClear = false;
+
         // OnClear 호출을 update 된 ipuzzle 에서 부르기 때문에 관리를 겹치지 않도록 잘 해줘야한다.
         public override void OnClearPuzzle()
         {
@@ -49,10 +52,11 @@ namespace JJH
             for (int i = 0; i < buttonPanels.Length; i++)
             {
                 buttonPanels[i].enabled = true; // 버튼 켜주기. --> 등대의 버튼 들 . 
+                buttonPanels[i].outlineOn();
             }
 
             StartCoroutine(DelayCoroutine()); // 딜레이 살짝 줘서 트랙 로테이션이 바로 켜지지 않도록 하기. 
-            //SoundPlay(); --> 사운드는 어디서 관리 할 지? 
+            //SoundPlay(); --> 사운드는 어디서 관리 할 지?           
         }
 
         // onClear 발동 전에 살짝 딜레이 주기 위한 코루틴 (track을 바로 풀어버리면 문제 생겨서 )
@@ -62,12 +66,12 @@ namespace JJH
 
             foreach (GearObject gear in gearList)
             {
-                gear.RigidChange(); // 이거를 발동해서 완성 시켜도 안 만져지도록 하기. (기어 다시 뽑기 못하도록)
+                /*gear.RigidChange(); // 이거를 발동해서 완성 시켜도 안 만져지도록 하기. (기어 다시 뽑기 못하도록)
                 gear.StartRotate();
                 gear.OnNutActive();
-                gear.trackRotation = false;
-                //gear.interactionLayers = 0; // Nothing이 0 번. everything이 -1 번. 
-                //gear.col.enabled = false; // 콜라이더를 꺼주면 기어들이 바닥으로 떨어짐. --> rigidbody가 있기 때문에. 
+                gear.trackRotation = false;*/
+                gear.MyDestroy();
+
             }
             DecoGearRotate(); // 장식 기어들 회전 
         }
@@ -77,6 +81,11 @@ namespace JJH
             foreach (var  gear in decoGearList)
             {
                 gear.RotateRoutine(); // 인수 없이 그냥 돌리고 --> 내부에서 direction 값 줘서 회전 시키자. 
+            }
+
+            foreach(var socketGear in gearSockets)
+            {
+                socketGear.OnGear();
             }
         }
 

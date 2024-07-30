@@ -1,8 +1,9 @@
+using EPOOutline;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
-
+[RequireComponent(typeof(Outliner))]
 public class MainCameraController : MonoBehaviour
 {
     // 흑백 효과를 적용할 그냥 메인 카메라. --> 기본 카메라이고 그냥 기본 카메라로 쓴다.
@@ -11,10 +12,14 @@ public class MainCameraController : MonoBehaviour
     public Camera mainCamera;
     public Camera subCamera;
 
+    [Tooltip("카메라의 OutLiner")]
+    [SerializeField] private Outliner outliner;
+
     // 메인카메라의 블룸 마스크 -> everything 
     // 서브카메라의 블룸 마스크 --> 로컬블룸 
+    // 카메라의 Outliner 컨트롤
 
-    private void Start()
+    private void Start()  
     {
         subCamera.transform.SetParent(mainCamera.transform);
         subCamera.transform.localPosition = Vector3.zero;
@@ -26,6 +31,13 @@ public class MainCameraController : MonoBehaviour
         SetUpSubCamera();
         SetUpMainCamera();
         Manager.UI.CameraInit();
+
+        outliner = GetComponent<Outliner>();
+        // 카메라의 아웃라인 효과 크게 만들기 
+        outliner.BlurShift = 2f;
+        outliner.DilateShift = 2f;
+        outliner.DilateIterations = 2;
+
     }
 
     private void SetUpMainCamera()
@@ -41,11 +53,6 @@ public class MainCameraController : MonoBehaviour
         }
 
 
-    }
-
-    private void Update()
-    {
-        
     }
 
     private void SetUpSubCamera()
