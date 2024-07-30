@@ -1,17 +1,20 @@
 using Jc;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit;
 
 namespace JJH
 {
-    public class LightPanelButton : CustomButton , IPuzzleable
+    public class LightPanelButton : CustomButton, /*IPuzzleable,*/ IInteractable
     {
 
         public enum Direction
         {
             UP, DOWN, LEFT, RIGHT
         }
+
+        // 이게 지금 좌 우 회전 이랑 상 하 회전이랑 서로 다른 애들을 돌려줘야함. 
+
+        // 상 하 는 --> 그냥 그대로 등대 머리만 이용해서 회전시키자. 
 
 
         [Tooltip("등대 머리 -> 인스펙터 참조")]
@@ -21,6 +24,12 @@ namespace JJH
         [Tooltip("등대의 컴포넌트")]
         [SerializeField]
         private LightHouseHead house;
+
+        [Tooltip("등대 바닥 및 기둥  -> 좌 우 회전 위한")]
+        [SerializeField] private GameObject lightBottom;
+
+        [Tooltip("퍼즐 매니저")]
+        [SerializeField] private Chapter2SunHole puzzleSun;
 
 
         [Tooltip("각 버튼들의 스타트 포지션")]
@@ -33,7 +42,7 @@ namespace JJH
         [SerializeField] private bool isComplete = false;
 
         [Tooltip("등대 회전의 보간이 지속 되는 시간")]
-        [SerializeField] private float duration = 0.5f;
+        [SerializeField] private float duration = 1f;
 
         [Tooltip("버튼 눌리는 보간이 지속 되는 시간")]
         [SerializeField] private float buttonDuration = 0.2f;
@@ -62,41 +71,36 @@ namespace JJH
         [Tooltip("등대 회전 중 버튼 클릭 방지 위한 bool 변수")]
         [SerializeField] private static bool isRotating;
 
+
+        [SerializeField] private float distance = 3f;
+
         /*[Tooltip("Ray로 눌리기 방지 ")]
         [SerializeField] private bool isSelecting;*/
 
         //등대의 각도가 미리 정해둔 각도 내에 들어왔을 때. --> 완료 체크 할 것. 
 
+        protected override void Awake()
+        {
+            //RegistObject(puzzleSun);
+        }
 
         private void Start()
         {
             startPosition = button.localPosition;
             lastPositiion = new Vector3(startPosition.x, startPosition.y + checkPosition, startPosition.z);
 
-
-            /*if(isStart==false) // 이런 식으로 manager에 접근해서 패널 이벤트 꺼주기.
-            {
-            // 오브젝트 끄는게 아니라 이벤트를 꺼줘야함. --> 또는 그냥 나 자신의 스크립트를 비활성화하기.
-                this.gameObject.SetActive(false);
-            }*/
         }
 
-        protected override void OnSelectEntering(SelectEnterEventArgs args)
-        {
-            /*if(args.interactorObject is RayInteractor)
-            {
-                isSelecting = true; // 이 상태면 return 때려버려야함. 
-            }*/
-
-            base.OnSelectEntering(args);
-        }
 
         [Tooltip("버튼 자신의 방향")]
         public Direction myDirection;
 
         public void UpButtonPush()
         {
-            if (isPushing == true || isRotating ==true/* || isSelecting*/) return;
+            Debug.Log($"isPushing->{isPushing}");
+            Debug.Log($"isRotation ->{isRotating}");
+
+            if (isPushing == true || isRotating == true/* || isSelecting*/) return;
 
             Debug.Log("업 버튼 눌림 체크");
             StartAndStopCoroutine(PushLerpRoutine(startPosition, lastPositiion, buttonDuration));
@@ -161,6 +165,7 @@ namespace JJH
             isPushing = true; // 누르고 있으면 다른 키 누르지 못하게 함.
             while (elapsed < duration)
             {
+
                 float t = elapsed / duration;
                 button.transform.localPosition = Vector3.Lerp(start, end, t);
                 elapsed += Time.fixedDeltaTime;
@@ -183,14 +188,15 @@ namespace JJH
                 elapsed += Time.fixedDeltaTime;
                 yield return null;
             }
-            Debug.Log("Release 루틴 종료");
             button.localPosition = start;
-
         }
 
         // 등대 머리의 로테이션 상태 체크 
         private Quaternion end;
         private Quaternion start;
+
+        private Quaternion bottomEnd;
+        private Quaternion bottomStart;
 
         private void LightHouseRotation(Direction myDirection)
         {
@@ -204,14 +210,30 @@ namespace JJH
                     end = Quaternion.Euler(lightHouseHead.transform.localEulerAngles + new Vector3(0, 0, -5));
                     start = lightHouseHead.transform.localRotation;
 
-                    Debug.Log(lightHouseHead.transform.localEulerAngles+"로컬 오일러 앵글");
+                    // 상 하 는 바닥이 회전 할 필요가 없다.
+                    bottomEnd = Quaternion.Euler(lightBottom.transform.localEulerAngles + new Vector3(0, 0, 0));
+                    bottomStart = lightBottom.transform.localRotation;
+
+                    Debug.Log(lightHouseHead.transform.localEulerAngles + "로컬 오일러 앵글");
 
                     // 이게 마이너스 값으로 가면 local euler값이 355 이렇게 됨 --> 355 : -5 와 같음. 
 
-                    if (lightHouseHead.transform.localEulerAngles.z >= 315 || lightHouseHead.transform.localEulerAngles.z <= 45  )
-                    {
-                        StartCoroutine(RotationRoutine(start, end, duration));
+                    /*if (lightHouseHead.transform.localEulerAngles.z >= 315 || lightHouseHead.transform.localEulerAngles.z <= 45+0.1f)
+                    { 
+                        StartCoroutine(RotationRoutine(start, end, bottomStart, bottomEnd, duration)); // 눌리는 루틴인데 이 조건이 지금 
+                    }*/
 
+                    // up button -> 9번 까지는 눌려져야 한다.
+                    puzzleSun.UpDownCount++;
+                    Debug.Log($"{puzzleSun.UpDownCount} updowncount");
+                    if(puzzleSun.UpDownCount < 10)
+                    {
+                        StartCoroutine(RotationRoutine(start, end, bottomStart, bottomEnd, duration)); // 눌리는 루틴인데 이 조건이 지금 
+                    }
+                    else
+                    {
+                        puzzleSun.UpDownCount = Mathf.Clamp(puzzleSun.UpDownCount, -9, 9); // -9 ~ 9 사이로 값 제한
+                        Debug.Log($"{puzzleSun.UpDownCount} -> mathf.clamp로 제한해줌");
                     }
                     break;
 
@@ -220,43 +242,93 @@ namespace JJH
                     end = Quaternion.Euler(lightHouseHead.transform.localEulerAngles + new Vector3(0, 0, +5));
                     start = lightHouseHead.transform.localRotation;
 
-                    Debug.Log(lightHouseHead.transform.localEulerAngles + "로컬 오일러 앵글");
+                    bottomEnd = Quaternion.Euler(lightBottom.transform.localEulerAngles + new Vector3(0, 0, 0));
+                    bottomStart = lightBottom.transform.localRotation;
 
-
-
-                    if (lightHouseHead.transform.localEulerAngles.z >= 315 || lightHouseHead.transform.localEulerAngles.z <= 45)
+                    /*if (lightHouseHead.transform.localEulerAngles.z >= 315 - 0.1f || lightHouseHead.transform.localEulerAngles.z <= 45)
                     {
-                        StartCoroutine(RotationRoutine(start, end, duration));
+                        StartCoroutine(RotationRoutine(start, end, bottomStart, bottomEnd, duration));
+                    }*/
+
+                    puzzleSun.UpDownCount--;
+                    Debug.Log($"{puzzleSun.UpDownCount} updowncount");
+                    
+                    if(puzzleSun.UpDownCount > -10)
+                    {
+                        StartCoroutine(RotationRoutine(start, end, bottomStart, bottomEnd, duration));
+                    }
+                    else
+                    {
+                        puzzleSun.UpDownCount = Mathf.Clamp(puzzleSun.UpDownCount, -9, 9); // -9 ~ 9 사이로 값 제한
+                        Debug.Log($"{puzzleSun.UpDownCount} -> mathf.clamp로 제한해줌");
                     }
                     break;
 
-                case Direction.LEFT: // 좌 
+                case Direction.LEFT: // 좌 --> 이게 바닥회전은 y축 회전이 맞다. 그런데 헤드랑 같이 회전한다면? 
 
-                    end = Quaternion.Euler(lightHouseHead.transform.localEulerAngles + new Vector3(0, -5, 0));
+                    // y축 이니까 어차피 head 회전도 y축 회전하면 되고 --> 바닥도 같이 y축 회전 하면 된다.
+
+                    // 헤드는 x축 회전이고 바닥은 y축 회전인대 이거 통일 못하나? 
+
+                    end = Quaternion.Euler(lightHouseHead.transform.localEulerAngles + new Vector3(-5, 0, 0));
                     start = lightHouseHead.transform.localRotation;
 
-                    if (lightHouseHead.transform.localEulerAngles.y >= 315 || lightHouseHead.transform.localEulerAngles.y <= 45)
+                    bottomEnd = Quaternion.Euler(lightBottom.transform.localEulerAngles + new Vector3(0, -5, 0));
+                    bottomStart = lightBottom.transform.localRotation;
+
+
+                    /*if (lightHouseHead.transform.localEulerAngles.x >= 315 || lightHouseHead.transform.localEulerAngles.x <= 45+0.1f)
                     {
-                        StartCoroutine(RotationRoutine(start, end, duration));
-                    }                  
-                    break; 
+                        StartCoroutine(RotationRoutine(start, end, bottomStart, bottomEnd, duration));
+                    }*/
 
-                case Direction.RIGHT: // 우 
+                    // 좌 --> -9 까지 회전 가능
+                    puzzleSun.LeftRightCount--;
+                    Debug.Log($"LeftRightCount {puzzleSun.LeftRightCount}");
+                    if(puzzleSun.LeftRightCount > -10)
+                    {
+                        StartCoroutine(RotationRoutine(start, end, bottomStart, bottomEnd, duration));
+                    }
+                    else  // left right 값이 -10에 도달해버리면 
+                    {
+                        puzzleSun.LeftRightCount = Mathf.Clamp(puzzleSun.LeftRightCount, -9, 9); // -9 ~ 9 사이로 값 제한
+                        Debug.Log($"{puzzleSun.LeftRightCount} -> mathf.clamp로 제한해줌");
+                    }
+                    break;
 
-                    end = Quaternion.Euler(lightHouseHead.transform.localEulerAngles + new Vector3(0, +5, 0));
+                case Direction.RIGHT: // 우 --> 라이트 바텀 같이 회전 시키기. 
+
+                    end = Quaternion.Euler(lightHouseHead.transform.localEulerAngles + new Vector3(+5, 0, 0));
                     start = lightHouseHead.transform.localRotation;
 
-                    if (lightHouseHead.transform.localEulerAngles.y >= 315 || lightHouseHead.transform.localEulerAngles.y <= 45)
+                    bottomEnd = Quaternion.Euler(lightBottom.transform.localEulerAngles + new Vector3(0, +5, 0));
+                    bottomStart = lightBottom.transform.localRotation;
+
+                    /* if (lightHouseHead.transform.localEulerAngles.x >= 315 - 0.1f || lightHouseHead.transform.localEulerAngles.x <= 45)
+                     {
+                         StartCoroutine(RotationRoutine(start, end, bottomStart, bottomEnd, duration));
+                     }*/
+
+                    puzzleSun.LeftRightCount++;
+                    Debug.Log($"LeftRightCount {puzzleSun.LeftRightCount}");
+                    if(puzzleSun.LeftRightCount < 10)
                     {
-                        StartCoroutine(RotationRoutine(start, end, duration));
+                        StartCoroutine(RotationRoutine(start, end, bottomStart, bottomEnd, duration));
+                    }
+                    else
+                    {
+                        puzzleSun.LeftRightCount = Mathf.Clamp(puzzleSun.LeftRightCount, -9, 9); // -9 ~ 9 사이로 값 제한
+                        Debug.Log($"{puzzleSun.LeftRightCount} -> mathf.clamp로 제한해줌");
+
                     }
                     break;
             }
         }
 
         // 얘는 단독으로 돌려줘야하는 코루틴이니까 코루틴 매니저 이용 없이 코루틴 따로 돌려주자. 
-        private IEnumerator RotationRoutine(Quaternion start, Quaternion end, float duration)
+        private IEnumerator RotationRoutine(Quaternion start, Quaternion end, Quaternion bottomStart, Quaternion bottomEnd, float duration)
         {
+            Debug.Log("로테이팅 루틴");
             if (lightHouseSound != null) // manager를 통한 사운드 출력 --> 등대 움직이는 소리
             {
                 Manager.Sound.PlaySFX(lightHouseSound);
@@ -264,15 +336,35 @@ namespace JJH
 
             isRotating = true; // 로테이팅 중이면 버튼 안 눌리도록 
             float elapsed = 0f;
-            while(elapsed < duration)
+            while (elapsed < duration)
             {
                 // Lerp 의 T값 증가
                 float t = elapsed / duration;
                 // 두 회전 사이 보간
                 lightHouseHead.transform.localRotation = Quaternion.Lerp(start, end, t);
+
+                lightBottom.transform.localRotation = Quaternion.Lerp(bottomStart, bottomEnd, t);
+
+                /*if (lightHouseHead.transform.localEulerAngles.x >= 45)
+                {
+                    break;
+                }
+                if (lightHouseHead.transform.localEulerAngles.x <= 315)
+                {
+                    break;
+                }
+                if(lightHouseHead.transform.localEulerAngles.z <=315)
+                {
+                    break;
+                }
+                if (lightHouseHead.transform.localEulerAngles.z >=45)
+                {
+                    break;
+                }*/
+
                 elapsed += Time.deltaTime;
                 yield return null;
-                
+
             }
 
             Mathf.Clamp(elapsed, 0f, 1f);
@@ -299,34 +391,62 @@ namespace JJH
         private void CheckMyAngel(Quaternion rotation)
         {
             // 내 앵글이 x y z 를 검사해서 x y z 가 그 해당 내부에 있으면 완료 체크를 해주면 되겠죠? 
-            house.MyCheckRotation(rotation); 
-
+            house.MyCheckRotation(rotation);
 
         }
 
-        public void RegistObject(PuzzleManager puzzle)
+
+        public void MyEnable(bool boolean)
         {
-            throw new System.NotImplementedException();
+            this.enabled = boolean;
         }
 
-        public void UpdatePuzzleManager(PuzzleManager puzzle, int index)
+       /* public void RegistObject(PuzzleManager puzzle)
         {
-            throw new System.NotImplementedException();
+            puzzle.puzzleObjects.Add(this);
+        }
+
+        public void UpdatePuzzleManager(PuzzleManager puzzle, int index)  // 여기서 업데이트 할 거는 없다. 버튼이니까.
+        {
+            puzzle.UpdateCondition(index);
         }
 
         public void ActiveSetting()
         {
-            throw new System.NotImplementedException();
+            MyEnable(true);
+            Debug.Log("버튼의 액티브 세팅");
+            //puzzleSun.moonPanel.gameObject.SetActive(true); --> 여기서 말고 이거는 트리거로 따로 관리 해 줘야 할 듯함.
         }
 
         public void DisActiveSetting()
         {
-            throw new System.NotImplementedException();
+            MyEnable(false);  // 이거 왜 세팅이 안되는거지? 계속 눌리는데.. ㅠㅠ 
         }
 
-        public void CompleteSetting()
+        public void CompleteSetting() // 그냥 컴플리트 되면 눌리지 않도록만 해주자. 
         {
-            throw new System.NotImplementedException();
+            MyEnable(false);
+            Debug.Log("버튼의 컴플리트 세팅");
+        }*/
+
+        public float GetInteractDistance()
+        {
+            return 10f;
+        }
+
+        public Transform GetTransform()
+        {
+            return transform;
+        }
+
+        public float GetDistanceThreshold()
+        {
+            return distance;
+        }
+
+        public bool GetSingleGrab()
+        {
+            return true;
         }
     }
 }

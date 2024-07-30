@@ -1,4 +1,5 @@
 using Jc;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 
@@ -18,12 +19,12 @@ namespace JJH
         [SerializeField] private new HingeJoint hingeJoint;
 
         [Tooltip("열쇠의 item ID ")]
-        [SerializeField] private int keyID = 100;  // 임시로 내가 체크해야 하는 itemID를 가지고 있다고 치자. 
+        [SerializeField] private int keyID = 1410002;  // 임시로 내가 체크해야 하는 itemID를 가지고 있다고 치자. 
 
         [Tooltip("5번 퍼즐 퍼즐 매니저")]
         [SerializeField] private HiddenPatternPuzzle puzzle;
 
-        [Tooltip("자신의 리지드 바디")]
+        [Tooltip("문의 리지드 바디")]
         [SerializeField] private Rigidbody rb;
 
 
@@ -32,44 +33,58 @@ namespace JJH
 
         // 이거는 퍼즐이 아니니까 인터페이스를 상속하면 안될텐데 관리를 어떻게 해 줄지 고민해야함. 
 
-
         protected override void Awake()
         {
             base.Awake();
             RegistObject(puzzle); // 퍼즐 등록 
-            rb = GetComponent<Rigidbody>();
             hingeJoint.useLimits = true; // 이 부분 순서 잘 생각하기. --> start 에서 안돌려도 되면 인터페이스로 옮기기.
         }
 
         protected override void Start()
         {
             base.Start();
-            hingeJoint = GetComponent<HingeJoint>();           
+      
         }
 
-
+        // doorkey의 itemID를 통해서 체크한다. 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
             ItemObject item = args.interactableObject as ItemObject;
             if(item!=null)
             {
-                if(item.GetComponent<DoorKey>()?.keyID == keyID)
+                if(item.ItemID == keyID)
                 {
+                    Rigidbody rb = item.GetComponent<Rigidbody>();
+                    Collider col = item.GetComponent<Collider>();
                     DoorOpen();
+                    rb.isKinematic = true;
+                    rb.useGravity = false;
+                    col.enabled = false;
+
+                    //StartCoroutine(DelayCoroutine(item));                 
                 }
             }
-
-
             base.OnSelectEntered(args);
-
         }
+
+        // door는 ipuzzle 대신에 여기서 아이템을 사용했는지를 체크해서
+        // 아이템을 제대로 사용한 상태면 문을 계속 열어놓기.
+
+        private IEnumerator DelayCoroutine(ItemObject item)
+        {
+            Debug.Log("도어오픈");
+            DoorOpen();
+            yield return new WaitForSeconds(0.5f);
+            item.interactionLayers = 0; // nothing
+        }
+
         public void DoorOpen() 
         {
             Debug.Log("문이 열렸음.");
+
             hingeJoint.useLimits = false;
+            rb.isKinematic = false; // 키네마틱 꺼주기 
         }
-
-
 
         public void ActiveSetting()
         {
@@ -78,10 +93,15 @@ namespace JJH
 
         public void CompleteSetting()
         {
+            // 소켓 비활성 
             hingeJoint.useLimits = false; // 컴플리트 상태면 문이 열려야함. 
         }
 
-        public void DisActiveSetting() { }
+        public void DisActiveSetting() 
+        {
+            Debug.Log("Door의 디스액티브 세팅");
+            hingeJoint.useLimits = true; 
+        }
 
         public void RegistObject(PuzzleManager puzzle)
         {

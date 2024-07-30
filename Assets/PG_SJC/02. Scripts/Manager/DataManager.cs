@@ -23,6 +23,9 @@ namespace Jc
         private Dictionary<int, ItemData> itemDataDic;
         public Dictionary<int, ItemData> ItemDataDic { get { return itemDataDic; } }    
 
+
+
+
         /// <로딩순서>
         /// 1. CSV 데이터 로드
         /// 2. 로컬 데이터 로드 -> 덮어쓰기
@@ -128,10 +131,12 @@ namespace Jc
                 questData.id = questID;
                 questData.questName = csvData[i]["quest_name"] as string;
                 questData.type = (QuestType)(int)csvData[i]["quest_class"];
+                questData.proceedType = (QuestProccedType)(int)csvData[i]["quest_cond"];
                 questData.acceptNPCID = (int)csvData[i]["quest_acc"];
                 questData.clearNPCID = (int)csvData[i]["quest_clear"];
                 questData.next_id = (int)csvData[i]["quest_next"];
                 questData.rewardItemID = (int)csvData[i]["reward"];
+                questData.needItemID = (int)csvData[i]["cond_item"];
                 questData.receiveNarrationBundleID = (int)csvData[i]["narr_start"];
                 questData.clearNarrationBundleID = (int)csvData[i]["narr_fin"];
 
@@ -168,7 +173,7 @@ namespace Jc
                     data.narrationBundleID.Add((int)csvData[i][$"id_talk_{j}"]);
                 }
 
-                for (int j = 1; j <= 5; j++)
+                for (int j = 1; j <= 10; j++)
                 {
                     if (csvData[i][$"id_quest_{j}"] is not int)
                         break;

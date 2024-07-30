@@ -1,92 +1,147 @@
 using Jc;
+using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
-public class Chapter2SunHole : PaintRewardPuzzle, IPuzzleable
+public class Chapter2SunHole : PaintRewardPuzzle
 {
     // 챕터 2 의 검은 구멍에 붙여 줄 스크립트
 
-    [Tooltip("밤 용 스카이박스")] // 어차피 기본 상태에서는 이 스카이 박스를 쓰고 있을 거니까
-    [SerializeField] public Material nightSkybox;
 
-    // 맵의 
-    [Tooltip("낮 용 스카이박스 --> Maybe 태양없는 skybox ")]
-    [SerializeField] public Material afternoonSkybox;
+    // 이러면 마테리얼이 아니라 스프라이트를 바꿔 줘야 하는듯? 
 
-    // 완료 이벤트 발동 시키면서 마테리얼 변경해주기.
+    // 마테리얼을 바꿔줘야 하는 실제 오브젝트가 아니게 되었으니까 그냥 따로 빼자. 
 
-    [Tooltip("Dark 상태에서의 Directional Light")]
-    [SerializeField] Light nightDirectionalLight;
-
-    [Tooltip("dark 버전 마테리얼")]
+    /*[Tooltip("dark 버전 마테리얼")]
     [SerializeField] private Material darkMaterial;
 
     [Tooltip("화이트 버전 마테리얼")]
     [SerializeField] private Material whiteMaterial;
 
-    [Tooltip("보상으로 인벤토리에 넣어줄 아이템 ID")]
-    [SerializeField] public int ID;
+    [Tooltip("moon Panel 을 ON off 해 줄 콜라이더")]
+    [SerializeField] private BoxCollider boxCollider;*/
 
-    private MeshRenderer meshRenderer;
+    [Header("스카이박스 변경 사항 ")]
+    [Tooltip("자신의 skyboxMaterial")]
+    [SerializeField] public Material skyBoxMaterial;
 
-    /*[Tooltip("새로운 마테리얼 배열 -> 넣어둔 마테리얼을 변경 해주기 위해 새롭게 생성")]
+    [Tooltip("스프라이트 -> Moon 스프라이트가 붙어 있는 부모 게임 오브젝트--> 패널과 같이 On Off")]
+    public GameObject moonPanel;
+
     [SerializeField]
-    Material[] mats = new Material[1];*/
+    [Tooltip("씬의 다이렉트 라이트 -> baking X! ")]
+    private Light directionalLight;
 
-    private void Start()
+    [Tooltip("태양 오브젝트")]
+    public GameObject sunObject;
+
+
+    [Header("변경 시켜 줄 스카이박스의 값")]
+    [Tooltip("스카이박스 컬러 색깔 -> 어둡게 만들어주는 색깔 ")]
+    [SerializeField] private Color color = new Color(176 / 255f, 176 / 255f, 176 / 255f);
+
+    [Tooltip("스카이박스 Exposure")]
+    [SerializeField] private float exposure = 1f;
+
+    [Tooltip("어두운 상태의 스카이 박스 Color")]
+    [SerializeField] private Color darkColor = new Color(35 / 255f, 35 / 255f, 35 / 255f);
+
+    [Tooltip("어두운 상태의 Exposure")]
+    [SerializeField] private float darkExposure = 0.6f;
+
+    [Tooltip("상 하 버튼 카운트")]
+    [SerializeField] private int upDownCount;
+
+    public int UpDownCount { get { return upDownCount; } set { upDownCount = value; } }  
+
+
+    [Tooltip("좌 우 버튼 카운트")]
+    [SerializeField] private int leftRightCount;
+
+    public int LeftRightCount { get {return leftRightCount; } set {leftRightCount=value ; } }
+
+
+
+    /*[Tooltip("스프라이트 -> Sun 스프라이트")]
+    [SerializeField] private Sprite sunSprite; // 낮 용 --> Sun 스프라이트 */
+
+    // moon이 스프라이트 인데 갑자기 구체를 멀리 생성하는 것 도 너무 어색할 듯 함.
+    // 스카이 박스만 바꾸는 거는 어떤지 싶음. -> 태양 위치를 대충이라도 맞춰두고 
+
+    private void Awake()   // 렌더러가 아니라 sprite 상태 ++ 가까이 옮겼기 때문에 ... 
     {
-        meshRenderer= GetComponent<MeshRenderer>();
-        Material[] mat = meshRenderer.materials;
-        mat[0] = darkMaterial;
-        meshRenderer.materials = mat;
+        //meshRenderer= GetComponent<MeshRenderer>();
+        //Material[] mat = meshRenderer.materials;
+        //mat[0] = darkMaterial;
+        //meshRenderer.materials = mat;
+        moonPanel.SetActive(false); // 일단 시작 시에는 패널을 무조건 꺼두기. 
+        if(sunObject != null )
+        {
+            sunObject.SetActive(false);
+        }
+
+        // 시작 시 0 으로 count 초기화 
+        upDownCount = 0;
+        leftRightCount = 0;
+
+
     }
 
-    public void ChangeSkyBox(Material _Skybox)
+    public void MoonChange(bool boolean)
     {
-        RenderSettings.skybox = _Skybox;
-        nightDirectionalLight.gameObject.SetActive(false);
-        Material[] mats = meshRenderer.materials;
-        mats[0] = whiteMaterial; // 첫 번째 메터리얼을 darkMaterial로 설정
-        meshRenderer.materials = mats; // 변경된 배열 다시 설정
+        if(moonPanel!=null)
+            moonPanel.SetActive(boolean);     
     }
+    
+    public void SunChange(bool boolean)
+    {
+        if(sunObject!=null)
+            sunObject.SetActive(boolean);
+    }
+
+
+    public void DarkSkyBox()
+    {
+        if (skyBoxMaterial != null)
+        {
+            skyBoxMaterial.SetColor("_Tint", darkColor);
+            skyBoxMaterial.SetFloat("_Exposure", darkExposure);
+        }
+    }
+
 
     public override void OnClearPuzzle()
     {
         base.OnClearPuzzle();
-        ChangeSkyBox(afternoonSkybox);
-        
-        // itemID가 일치하는 아이템을 인벤토리로 Add 하는 함수가 필요함. -> 추후 작성 
+        MoonChange(false);
+        SunChange(true);
+
+        // 완성 시에 변경 시켜 줄 스카이박스  --> complet setting starting. 
+        if(skyBoxMaterial!=null)
+        {
+            skyBoxMaterial.SetColor("_Tint", color );
+            skyBoxMaterial.SetFloat("_Exposure", exposure);
+        }
+
+
+        directionalLight.intensity = 1.0f;
+        //boxCollider.enabled = false; // 콜라이더를 꺼버려서 다시 panel이 켜지는 일을 방지한다. 
+        Debug.Log("등대 온클리어");
 
     }
 
-    public void ActiveSetting()
+
+    // 그냥 퀘스트 깻을 때만 달 켜주자. ?? 달 이나 해는 그냥 계속 떠있어야하나??
+    /*private void OnTriggerEnter(Collider other) // 플레이어 등대 문 안으로 들어오면 
     {
-        
-    }
+        if (other.gameObject.CompareTag("Player"))
+        {
+            moonPanel.SetActive(true); // 내부로 들어오면 켜주기. 
 
-    public void CompleteSetting()  // 퀘스트가 완성되어 있는 상태 --> 등대 못 만지고 
-    {
-        
-    }
+            Debug.Log("플레이어 트리거 진입");
+        }
+    }*/
 
-    public void DisActiveSetting()
-    {
-        
-    }
-
-    public void ImHitByRay()
-    {
-
-    }
-
-    public void RegistObject(PuzzleManager puzzle)
-    {
-        
-    }
-
-    public void UpdatePuzzleManager(PuzzleManager puzzle, int index)
-    {
-        
-    }
 }

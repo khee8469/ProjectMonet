@@ -1,5 +1,3 @@
-using System.Collections;
-using UnityEditorInternal.Profiling.Memory.Experimental;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -36,7 +34,7 @@ namespace Jc
         public bool IsGrab {get { return isGrab; } }
 
         [SerializeField]
-        private InteractObject currentGrabObject;  // 현재 잡고있는 오브젝트
+        private IInteractable currentGrabObject;  // 현재 잡고있는 오브젝트
 
         private Camera cam;                         // 메인 카메라
         private Transform grabbedTr;                // 그랩한 오브젝트 트랜스폼
@@ -230,41 +228,51 @@ namespace Jc
             if (itrObject == null)
                 return false;
 
+            float maxDistance = itrObject.GetDistanceThreshold();
+            // 그랩 임계치 확인
+            // 설정되어있지 않다면 레이의 최대거리로 고정
+            if (maxDistance != 0 && (transform.position - itrObject.GetTransform().position).sqrMagnitude > maxDistance * maxDistance)
+                return false;
+            
             return base.CanHover(interactable);
         }
         public override bool CanSelect(IXRSelectInteractable interactable)
         {
             IInteractable itrObject = interactable as IInteractable;
-            
+
             if (itrObject == null)
                 return false;
 
             return base.CanSelect(interactable);
         }
 
+        protected override void OnSelectEntering(SelectEnterEventArgs args)
+        {
+            base.OnSelectEntering(args);
+
+            currentGrabObject = args.interactableObject as IInteractable; // 현재 플레이어가 쥐기 시작할 아이템
+
+            if (currentGrabObject == null) 
+                return;
+
+            // 오브젝트의 초기 위치를 지정
+            if ((transform.position - currentGrabObject.GetTransform().position).sqrMagnitude > currentGrabObject.GetInteractDistance() * currentGrabObject.GetInteractDistance())
+                attachTransform.position = transform.position + transform.forward * currentGrabObject.GetInteractDistance();
+        }
+
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
             base.OnSelectEntered(args);
 
-            currentGrabObject = args.interactableObject as InteractObject; // 현재 플레이어가 쥐고 있는 아이템. 
-
-            // 오브젝트 그랩 시 위치설정
-            if(currentGrabObject.trackPosition)
-            {
-                currentGrabObject.trackPosition = false;
-                //currentGrabObject.transform.position = transform.position + transform.forward * currentGrabObject.GrabDistance;
-                //currentGrabObject.trackPosition = true;
-            }
+            currentGrabObject = args.interactableObject as IInteractable; // 현재 플레이어가 쥐고 있는 아이템. 
 
             grabbedTr = args.interactableObject.transform;
             isGrab = true;
 
-            // 착시 오브젝트의 경우 무조건 한 손으로만 상호작용 해야함.
+            // 양손 그랩 여부를 판단하여
             // 반대 인터렉터의 오브젝트 강제로 놓기
-            if (oppositeInteractor.isGrab
-                && oppositeInteractor.currentGrabObject != null
-                && (currentGrabObject is ResizingObject
-                || currentGrabObject is PhotoFrame))
+            if ((oppositeInteractor.isGrab && oppositeInteractor.currentGrabObject != null)
+                && (oppositeInteractor.currentGrabObject.GetSingleGrab() && currentGrabObject.GetSingleGrab()))
             {
                 Debug.Log("Opposite interactor select exit");
                 oppositeInteractor.interactionManager.SelectExit(oppositeInteractor as IXRSelectInteractor, oppositeInteractor.currentGrabObject as IXRSelectInteractable);
@@ -274,17 +282,9 @@ namespace Jc
             if (args.interactableObject is IActivatable)
             {
                 IActivatable active = args.interactableObject as IActivatable;
-                active.Activate();
-
-                if (active is InteractObject)
+                if (active != null)
                 {
-                    InteractObject obj = active as InteractObject;
-                    if (obj != null)
-                    {
-                        this.interactionManager.SelectExit(this as IXRSelectInteractor, obj as IXRSelectInteractable);
-                        Debug.Log("active 오브젝트 놓기");
-                    }
-
+                    active.Activate();
                 }
             }
         }
@@ -293,6 +293,7 @@ namespace Jc
             base.OnSelectExited(args);
 
             ItemObject item = currentGrabObject as ItemObject;
+
             if (item != null)
                 item.ResetScale();
 
@@ -332,25 +333,6 @@ namespace Jc
             currentSlot.PutInItem(item);
         }
 
-        // 오브젝트를 잡을 수 있는 거리체크
-        private bool GrabableDistance(IInteractable itrObject)
-        {
-            if (itrObject == null)
-                return false;
-
-            // 오브젝트의 그랩 허용 길이
-            float grabDist = itrObject.GetInteractDistance();
-            // 현재 오브젝트와의 거리
-            float distance = (itrObject.GetTransform().position - transform.position).sqrMagnitude;
-
-            if (distance > grabDist * grabDist)
-            {
-                return false;
-            }
-
-            return true;
-        }
-
         // UI 매니저 콜백
         private void OnPopUp()
         {
@@ -363,7 +345,7 @@ namespace Jc
                 if (item != null)
                     item.SetScaleWithLerp();
                 lr.enabled = true;
-                //lineVisual.enabled = false;
+                lineVisual.enabled = false;
             }
             else
             {
@@ -372,7 +354,7 @@ namespace Jc
                 if (item != null)
                     item.ResetScaleWithLerp();
                 lr.enabled = false;
-                //lineVisual.enabled = true;
+                lineVisual.enabled = true;
             }
             //lr.enabled = true;
         }

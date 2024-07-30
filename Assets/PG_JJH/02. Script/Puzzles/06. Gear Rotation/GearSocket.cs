@@ -22,6 +22,9 @@ namespace JJH
         [Tooltip("해당 소켓에 들어가야 할 기어 오브젝트")]       
         [SerializeField] private GearObject targetGear; // 이거도 프리팹으로 둬야함!!
 
+        /*[Tooltip("target gear ID")]
+        [SerializeField] int gearID;*/
+        
         public GearObject TargetGear { get { return targetGear; } }
 
         [Tooltip("자신의 소켓 충돌 판정콜라이더 --> 퍼즐 상태에 따른 on off 용")]
@@ -35,7 +38,7 @@ namespace JJH
             base.Awake();
             RegistObject(gearPuzzle);
             socketCollider = GetComponent<Collider>();
-            gearGameObject.SetActive(false); 
+            gearGameObject.SetActive(false); // complete setting의 기어를 숨겨 둠. 
         }
 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
@@ -57,30 +60,37 @@ namespace JJH
                 }
             }
 
-            SocketOnRoutine(obj);
             gearPuzzle.gearList.Add(obj);
+
+            // 이거 나중에 수정 
             if (TargetGear.gearID == obj.gearID) // 정답 기어 라면 
             {
                 gearPuzzle.UpdateCondition(puzzleIndex);
             }
-
-            
-
         }
 
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
             base.OnSelectExited(args);
 
+            // 이거 exit 되면서 뭔가 List가 Clear 되는 거 같음. 
+            Debug.Log("기본 슬롯 엑시트");
             GearObject obj = args.interactableObject as GearObject;
-            gearPuzzle.gearList.Remove(obj);
 
+            if(gearPuzzle.notExitBool!=true)
+            {
+                gearPuzzle.gearList.Remove(obj);
+                Debug.Log("슬롯 Exit Remove List");
+            }
+            else
+            {
+                Debug.Log("현재 True 상태라 remove 되지 않음");
+            }
+           
             if (TargetGear.gearID == obj.gearID) // 정답 기어 라면 
             {
                 gearPuzzle.UpdateCondition(puzzleIndex, false); // bool 값을 false로 변경. 
             }
-            
-
 
         }
 
@@ -92,11 +102,12 @@ namespace JJH
         }
 
         // 각각의 소켓에 대해서 gearIDiTEM을 생성해놓는다. 
-        public void CompleteSetting()
+        public void CompleteSetting() // 다시 세팅 할 
         {
             gearPuzzle.UpdateCondition(puzzleIndex);
             gearPuzzle.OnClearPuzzle();
-            gearGameObject.gameObject.SetActive(true); // 이거 켜주기. 
+            gearGameObject.gameObject.SetActive(true); // 미리 넣어두고 꺼놓은 기어 켜주기. 
+            socketCollider.enabled = false;
 
         }
 
@@ -104,6 +115,7 @@ namespace JJH
         public void DisActiveSetting()
         {
             socketCollider.enabled = false;
+            
         }
 
         // 퍼즐 등록 
@@ -118,7 +130,6 @@ namespace JJH
         {
             puzzle.UpdateCondition(index); // 이거는 그냥 만들어만 두고 부르는 곳이 없는듯?
         }
-
 
         private IEnumerator SocketOnRoutine(GearObject obj)
         {
