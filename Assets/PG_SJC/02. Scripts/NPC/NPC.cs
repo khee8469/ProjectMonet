@@ -258,7 +258,8 @@ namespace Jc
                         //보상아이템이있으면 토스트 텍스트 출력
                         if (!(currentQuest.QuestData.rewardItemID == -1))
                         {
-                            Manager.UI.OpenToast(Manager.Item.ItemDataDic[currentQuest.QuestData.rewardItemID].itemName);
+                            string itemName = Manager.Item.ItemDataDic[currentQuest.QuestData.rewardItemID].itemName;
+                            Manager.UI.OpenToast(itemName);
                         }
                         // ****************************************************
 
