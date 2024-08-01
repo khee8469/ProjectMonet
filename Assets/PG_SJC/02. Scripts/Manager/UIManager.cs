@@ -206,16 +206,8 @@ namespace Jc
             }
         }
 
-        /*private void Update()
-        {
-            if(Input.GetKeyDown(KeyCode.C))
-            {
-                OpenToast("테스트");
-            }   
-            if(Input.GetKeyDown(KeyCode.V)) 
-            { 
-                CloseToast(); 
-            }
-        }*/
+        
+
+
     }
 }
