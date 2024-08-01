@@ -8,6 +8,7 @@ using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 namespace Jc
 {
@@ -32,6 +33,8 @@ namespace Jc
 
         [SerializeField]
         protected TextMeshProUGUI dialogText;     // 다이얼로그 텍스트
+        [SerializeField]
+        protected Image textBackImage;            // 다이얼로그 텍스트 백 이미지
         [SerializeField]
         protected BuilboardUI builboardUI;        // 빌보드 UI
 
@@ -61,6 +64,7 @@ namespace Jc
 
         private Coroutine removeTextRoutine;
         private Coroutine disableBuilboardRoutine;
+
 
         protected virtual void Start()
         {
@@ -132,7 +136,7 @@ namespace Jc
         public virtual void OnExitInteract()
         {
             dialogText.enabled = false;
-
+            textBackImage.enabled = false;
             // 다이얼로그 인덱스 수정
             curQuestDialogIndex = 0;
             curBasicDialogIndex = 0;
@@ -166,11 +170,11 @@ namespace Jc
                 StopCoroutine(disableBuilboardRoutine);
                 disableBuilboardRoutine = null;
             }
-
+            
 
             builboardUI.EnableBuilboard = true;
             dialogText.enabled = true;
-
+            textBackImage.enabled = true;
             // 현재 할당된 퀘스트가 없는 경우
             if (currentQuest == null)
             {
@@ -184,6 +188,7 @@ namespace Jc
 
                 dialogText.text = Manager.Data.NarrationDataDic[basicNarrations[curBasicDialogIndex++]].text;
                 removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
+                
                 return;
             }
 
