@@ -20,7 +20,7 @@ namespace JJH
 
         private void Start()
         {
-            if (data != null) // 포워드 렌더러가 Null이 아니라면 모네풍 적용 
+           /* if (data != null) // 포워드 렌더러가 Null이 아니라면 모네풍 적용 
             {
                 foreach (var feature in data.rendererFeatures)
                 {
@@ -29,7 +29,7 @@ namespace JJH
                         feature.SetActive(false);  // 로비씬에서는 무조건 꺼주기. 
                     }
                 }
-            }
+            }*/
         }
 
         public override IEnumerator LoadingRoutine()
