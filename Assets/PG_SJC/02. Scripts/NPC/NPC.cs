@@ -1,4 +1,5 @@
 using JJH;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -63,6 +64,7 @@ namespace Jc
         protected int curBasicDialogIndex = 0;     // 기본 대화 진행 인덱스 
 
         private Coroutine removeTextRoutine;
+        private Coroutine removeImageRoutine;
         private Coroutine disableBuilboardRoutine;
 
 
@@ -188,7 +190,7 @@ namespace Jc
 
                 dialogText.text = Manager.Data.NarrationDataDic[basicNarrations[curBasicDialogIndex++]].text;
                 removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
-                
+                removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
                 return;
             }
 
@@ -207,6 +209,7 @@ namespace Jc
                         dialogText.text = currentQuest.receiveNarrations[curQuestDialogIndex++].text;
 
                         removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
+                        removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
                         disableBuilboardRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => builboardUI.EnableBuilboard = false));
                         // 최초 등록 (수주 시에만 최초로 등록)
                         // 플레이어에 퀘스트 등록
@@ -227,6 +230,7 @@ namespace Jc
                     floatingAnim.Play("OnFloating");
                     dialogText.text = currentQuest.receiveNarrations[currentQuest.receiveNarrations.Count - 1].text;
                     removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
+                    removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
                     disableBuilboardRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => builboardUI.EnableBuilboard = false));
                     break;
                 // 퀘스트 완료
@@ -242,6 +246,7 @@ namespace Jc
                         dialogText.text = currentQuest.receiveNarrations[currentQuest.receiveNarrations.Count-1].text;
 
                         removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
+                        removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
                         disableBuilboardRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => builboardUI.EnableBuilboard = false));
                         return;
                     }
@@ -255,6 +260,7 @@ namespace Jc
                         dialogText.text = currentQuest.clearNarrations[curQuestDialogIndex++].text;
 
                         removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
+                        removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
                         disableBuilboardRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => builboardUI.EnableBuilboard = false));
                         // 퀘스트 완료 상태로 변경
                         currentQuest.ChangeState(QuestState.Complete);
