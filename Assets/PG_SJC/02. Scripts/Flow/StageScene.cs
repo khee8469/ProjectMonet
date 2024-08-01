@@ -40,7 +40,7 @@ namespace JJH
         private void Awake()
         {
             //uiCamera.gameObject.SetActive(false); // 기본적으로는 꺼준다. 
-            ChangeFeature(false); // 일단 시작할 때 꺼주기. 
+            //ChangeFeature(false); // 일단 시작할 때 꺼주기. 
             Debug.Log("씬 전환 Awake");
         }
 
