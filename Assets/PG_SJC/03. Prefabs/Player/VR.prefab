@@ -2668,6 +2668,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 638cbcd1cf34d174da22c19013689dd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  locomotion: {fileID: 8676096232360554093}
+  trackedPose: {fileID: 1604746421126837438}
+  controller: {fileID: 1090672245752200487}
+  isPlayerEnable: 0
 --- !u!114 &4357669571524797198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2743,6 +2747,7 @@ MonoBehaviour:
   controllerCallback: {fileID: 8902960197910146189}
   questController: {fileID: 7264996420193267603}
   popUpCanvas: {fileID: 8781662082602829874}
+  enteredNPCList: []
   nearNPC: {fileID: 0}
 --- !u!114 &7264996420193267603
 MonoBehaviour:
@@ -5214,6 +5219,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 3735236454438844432}
   subCamera: {fileID: 4997518926469313546}
+  outliner: {fileID: 0}
 --- !u!114 &1998490938175300186
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15173,7 +15179,7 @@ MonoBehaviour:
   m_AllowHoverHapticsWhileSelecting: 1
   m_LineType: 0
   m_BlendVisualLinePoints: 0
-  m_MaxRaycastDistance: 15
+  m_MaxRaycastDistance: 20
   m_RayOriginTransform: {fileID: 3326973250047501550}
   m_ReferenceFrame: {fileID: 0}
   m_Velocity: 16
@@ -15572,7 +15578,7 @@ PrefabInstance:
     - target: {fileID: 6598815579406187037, guid: 18ddb545287c546e19cc77dc9fbb2189,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16310,7 +16316,7 @@ MonoBehaviour:
   m_AllowHoverHapticsWhileSelecting: 1
   m_LineType: 0
   m_BlendVisualLinePoints: 0
-  m_MaxRaycastDistance: 15
+  m_MaxRaycastDistance: 20
   m_RayOriginTransform: {fileID: 5129663123176134111}
   m_ReferenceFrame: {fileID: 0}
   m_Velocity: 16
