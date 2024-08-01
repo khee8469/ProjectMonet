@@ -42,8 +42,7 @@ namespace JJH
 
         protected override void Start()
         {
-            base.Start();
-      
+            base.Start();      
         }
 
         // doorkey의 itemID를 통해서 체크한다. 
@@ -69,14 +68,6 @@ namespace JJH
 
         // door는 ipuzzle 대신에 여기서 아이템을 사용했는지를 체크해서
         // 아이템을 제대로 사용한 상태면 문을 계속 열어놓기.
-
-        private IEnumerator DelayCoroutine(ItemObject item)
-        {
-            Debug.Log("도어오픈");
-            DoorOpen();
-            yield return new WaitForSeconds(0.5f);
-            item.interactionLayers = 0; // nothing
-        }
 
         public void DoorOpen() 
         {

@@ -71,20 +71,15 @@ namespace JJH
 
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
+            
             base.OnSelectExited(args);
 
             // 이거 exit 되면서 뭔가 List가 Clear 되는 거 같음. 
-            Debug.Log("기본 슬롯 엑시트");
             GearObject obj = args.interactableObject as GearObject;
 
             if(gearPuzzle.notExitBool!=true)
             {
                 gearPuzzle.gearList.Remove(obj);
-                Debug.Log("슬롯 Exit Remove List");
-            }
-            else
-            {
-                Debug.Log("현재 True 상태라 remove 되지 않음");
             }
            
             if (TargetGear.gearID == obj.gearID) // 정답 기어 라면 
@@ -93,6 +88,13 @@ namespace JJH
             }
 
         }
+
+        public void OnGear()
+        {
+            gearGameObject.gameObject.SetActive(true); // 미리 넣어두고 꺼놓은 기어 켜주기. 
+        }
+
+
 
         // 활성화 상태면 콜라이더 켜주기.
         public void ActiveSetting()

@@ -4948,7 +4948,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1253
+  m_VersionIndex: 1256
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -5046,6 +5046,7 @@ GameObject:
   - component: {fileID: 7367333733863048625}
   - component: {fileID: 126240463449111857}
   - component: {fileID: 5383421916083261471}
+  - component: {fileID: 5339006432619905706}
   m_Layer: 29
   m_Name: BigGear
   m_TagString: Untagged
@@ -5095,7 +5096,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!114 &5383421916083261471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5254,6 +5255,10 @@ MonoBehaviour:
   grabDistanceThreshold: 0
   grabDistance: 1
   interactors: []
+  hoverList: []
+  myOutline: {fileID: 0}
+  uiImage: {fileID: 0}
+  outlineType: 0
   itemID: 1410006
   scalingSpeed: 4
   inventoryScale: {x: 0.5, y: 0.5, z: 0.5}
@@ -5262,6 +5267,65 @@ MonoBehaviour:
   rotationDirection: 60
   nut: {fileID: 781225980603343543}
   col: {fileID: 8710067753119526416}
+  rb: {fileID: 0}
+  isOnClear: 0
+--- !u!114 &5339006432619905706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4976486056294110708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fe91dc294731a9428c0941ea7579110, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  complexMaskingMode: 0
+  drawingMode: 1
+  outlineLayer: 0
+  outlineTargets:
+  - IsVisible: 0
+    CutoutMask: 8
+    edgeDilateAmount: 5
+    frontEdgeDilateAmount: 5
+    backEdgeDilateAmount: 5
+    renderer: {fileID: 8292424610703113784}
+    SubmeshIndex: 0
+    BoundsMode: 0
+    Bounds:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0.5, y: 0.5, z: 0.5}
+    CutoutThreshold: 0.5
+    CullMode: 2
+    cutoutTextureName: 
+    DilateRenderingMode: 0
+    cutoutTextureIndex: 0
+  renderStyle: 1
+  outlineParameters:
+    enabled: 1
+    color: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    dilateShift: 1
+    blurShift: 1
+    fillPass:
+      shader: {fileID: 0}
+      serializedProperties: []
+  backParameters:
+    enabled: 1
+    color: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    dilateShift: 1
+    blurShift: 1
+    fillPass:
+      shader: {fileID: 0}
+      serializedProperties: []
+  frontParameters:
+    enabled: 1
+    color: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+    dilateShift: 1
+    blurShift: 1
+    fillPass:
+      shader: {fileID: 0}
+      serializedProperties: []
 --- !u!1 &5334529352703304171
 GameObject:
   m_ObjectHideFlags: 0
@@ -5274,6 +5338,7 @@ GameObject:
   - component: {fileID: 8143632331916050567}
   - component: {fileID: 8292424610703113784}
   - component: {fileID: 8710067753119526416}
+  - component: {fileID: 1094654705737585571}
   m_Layer: 29
   m_Name: BigSizeP
   m_TagString: Untagged
@@ -5369,3 +5434,15 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.05, y: 0.05, z: 0.004}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1094654705737585571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5334529352703304171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 034bc47afcbf5e141a58d5c20b7808e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

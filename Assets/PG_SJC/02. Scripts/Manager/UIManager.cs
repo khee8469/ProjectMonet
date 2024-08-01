@@ -51,6 +51,8 @@ namespace Jc
             infoGruop.SetActive(false);
         }
 
+        // 카메라 앞에 고정하는게 아닌 월드에 고정 하는 방식으로 변경 해보기 
+
         public void CameraInit()
         {
             Camera renderCamera = Camera.main;
@@ -89,12 +91,20 @@ namespace Jc
             }
         }
 
+        public Transform playerTr;
+        
         // 인벤토리/퀘스트 창 열기
         public void OpenInfoGroup()
         {
             infoGruop.transform.parent = Camera.main.transform;
             infoGruop.transform.localPosition = Vector3.zero;
             infoGruop.transform.localRotation = Quaternion.identity;
+            /*if (playerTr!=null)
+            {
+                infoGruop.transform.parent = playerTr;
+                infoGruop.transform.localPosition = Vector3.zero;
+                infoGruop.transform.localRotation = Quaternion.identity;
+            }*/
 
             infoGruop.SetActive(true);
 
@@ -104,7 +114,7 @@ namespace Jc
         public void CloseInfoGroup()
         {
             //Manager.PlableData.SaveSlotData();
-            infoGruop.transform.parent = this.transform;
+            infoGruop.transform.parent = this.transform; // 부모 해제 인듯 . 
             infoGruop.SetActive(false);
             OnPopup = false;
         }
