@@ -110,10 +110,11 @@ namespace JJH
                 FinishedDraw.FinishAlphaUp.Invoke(drawingNumber); // 각 씬 마다 UnityEvent 를 부르는데
 
                 // 챕터 해금 부분을 퀘스트로 이동 -> UnLockStage 
-                if (drawingNumber <= 2)
+                // 퀘스트와 연계 했으므로 더이상 여기서 언락해주지 않는다. 
+                /*if (drawingNumber <= 2)
                 {
                     ChapterManager.Instance.UnlockStage(drawingNumber + 1, true); // 3 부터는 인덱스 터짐. -> 여기서 stage 개방 json 저장 실행한다.  
-                }
+                }*/
             }
         }
 

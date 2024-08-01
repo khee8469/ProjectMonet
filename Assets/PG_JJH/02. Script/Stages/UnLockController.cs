@@ -37,6 +37,7 @@ namespace JJH
                 doors[i].interactionLayers = isUnlocked ? -1 : 0; // true면 만질 수 있도록 아니면 unlock 상태 . 
             }
 
+            // 씬 start 에서 이젤 커버 벗겨줄지 말지를 결정함. 
             for(int i=1;i<doors.Length;i++)
             {
                 if (Manager.PlayableData.CanvasData.stageUnlockStatus[i]==true) // 스테이지가 열려 있다면. --> cover 해제 
@@ -48,7 +49,6 @@ namespace JJH
                 }
             }
         }
-
         /*// interaction layer 를 바꿔줘서 더이상 select 하지 못하도록 만든다. 
         public void SaveStageData()  // 야 이거 Save 인데 왜 참조가 0 개인지?? 
         {
@@ -66,12 +66,10 @@ namespace JJH
                 ChapterManager.Instance.runtimeStageData.stageUnlockStatus[stageIndex] = true;
             }
         }*/
-
         private void StageUnLock(int number, bool unLock) // 여기 자체를 지금 ChapterManager로 옮겨줘야 할 것 같음.. 다른 씬에서도 써서 Json 저장 할 수 있도록. 
         {           
             if (number >= 0 && number < doors.Length)
             { 
-                //ChapterManager.Instance.runtimeStageData.stageUnlockStatus[number] = unLock; // bool 값을 변경 시켜줌. 
                 Manager.PlayableData.CanvasData.stageUnlockStatus[number] = unLock; // 사실 이거 어차피 무조건 트루긴 함.. 
                 doors[number].interactionLayers = unLock ? -1 : 0; // Chapter에 이 부분은 빼고 옮겨줘도 될 것 같은데 어차피 unlock 에서 다시 start 에서 돌 고 있으니까.
                 Manager.PlayableData.SaveCanvasData(); // 값 변경 시키고 여기서 저장. 
