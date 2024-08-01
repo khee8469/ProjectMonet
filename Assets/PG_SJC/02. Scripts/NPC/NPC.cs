@@ -188,7 +188,7 @@ namespace Jc
 
                 dialogText.text = Manager.Data.NarrationDataDic[basicNarrations[curBasicDialogIndex++]].text;
                 removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
-                textBackImage.enabled = false;
+                
                 return;
             }
 
