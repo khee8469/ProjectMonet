@@ -25,14 +25,6 @@ namespace JJH
             col = GetComponent<Collider>(); 
         }
 
-        // 퀘스트 딕셔너리에서 해당하는 id 찾아서 진행중인지 확인하고 콜라이더 on off 하기
-        // proced 일 때만 콜라이더 on 
-
-        // 다음 맵 열어주는 것도 똑같이 
-        // 퀘스트 깨면 열리게 해야 된다.
-        // 
-
-
         private void Start()
         {
             /*for(int i=0; i < Manager.PlayableData.CanvasData.colStatus.Length; i++)
@@ -43,7 +35,9 @@ namespace JJH
                 }
             }*/
 
+            // 인스펙터 창에서 col 오브젝트마다 자신에게 해당되는 questID 할당해주기. 
             // proceed 또는 complete 상태면 collider 열어주기
+
 
 
 
