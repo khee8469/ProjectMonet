@@ -9,6 +9,9 @@ public class Pooling : MonoBehaviour
     [SerializeField]
     private PooledObject lineRenderer;
 
+    [Tooltip("진짜 pooledObject")]
+    private PooledObject pooledObject;
+
     //  pen에서 가져다 쓸 프로퍼티 
     public PooledObject LineRenderer {  get { return lineRenderer; } }
 
@@ -21,8 +24,5 @@ public class Pooling : MonoBehaviour
         {
             Manager.Pool.CreatePool(lineRenderer, count, count);
         }
-
-
-
     }
 }
