@@ -57,6 +57,9 @@ namespace Jc
         [Header("퍼즐 클리어 시 사용완료 아이템 ID 리스트")]
         public List<int> successItemIDList = new List<int>();
 
+        [Header("초기 세팅 완료 확인")]
+        public bool initSetting;
+
         [Space(5)]
         [Header("밸런싱")]
         [SerializeField]
@@ -135,6 +138,8 @@ namespace Jc
                     this.state = PuzzleState.Clear;
                     break;
             }
+
+            initSetting = true;
         }
 
         // 퍼즐 세팅 (퀘스트 객체에서 호출)
@@ -248,11 +253,14 @@ namespace Jc
             {
                 Manager.Item.GetItem(rewardItemIDList, true);
 
-                //보상아이템 토스트 텍스트 출력
-                for(int i = 0; i <  rewardItemIDList.Count; i++)
+                if (initSetting)
                 {
-                    string itemName = Manager.Item.ItemDataDic[rewardItemIDList[i]].itemName;
-                    Manager.UI.OpenToast(itemName);
+                    //보상아이템 토스트 텍스트 출력
+                    for (int i = 0; i < rewardItemIDList.Count; i++)
+                    {
+                        string itemName = Manager.Item.ItemDataDic[rewardItemIDList[i]].itemName;
+                        Manager.UI.OpenToast(itemName);
+                    }
                 }
             }
                 
