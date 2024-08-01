@@ -257,6 +257,10 @@ namespace Jc
         private CanvasData canvasData; // 채색 관련 데이터가 저장된 data 스크립트 
         public CanvasData CanvasData { get { return canvasData; } set{ canvasData = value; } }
 
+        private CinematicData cinematicData;
+
+        public CinematicData CinematicData;
+       
 
         public void SaveCanvasData()
         {
