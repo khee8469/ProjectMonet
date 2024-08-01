@@ -48,11 +48,15 @@ namespace JJH
                 Debug.Log("플레이어가 설정되지 않았습니다.");
             }
 */
-
+            Debug.Log("로비 씬 로딩루틴");
+            PlayerMovement.instance.IsPlayerEnable = true;
             yield return null;
 
         }
-
+        public override IEnumerator LoadEnvironment()
+        {
+            yield return null;
+        }
     }
 
 }

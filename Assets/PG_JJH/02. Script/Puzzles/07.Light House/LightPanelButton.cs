@@ -342,7 +342,7 @@ namespace JJH
             
             if (lightHouseSound != null) // manager를 통한 사운드 출력 --> 등대 움직이는 소리
             {
-                Manager.Sound.PlaySFX(lightHouseSound);
+                //Manager.Sound.PlaySFX(lightHouseSound);
             }
 
             isRotating = true; // 로테이팅 중이면 버튼 안 눌리도록 
