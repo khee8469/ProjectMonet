@@ -174,7 +174,7 @@ namespace Jc
 
             builboardUI.EnableBuilboard = true;
             dialogText.enabled = true;
-
+            textBackImage.enabled = true;
             // 현재 할당된 퀘스트가 없는 경우
             if (currentQuest == null)
             {
@@ -188,6 +188,7 @@ namespace Jc
 
                 dialogText.text = Manager.Data.NarrationDataDic[basicNarrations[curBasicDialogIndex++]].text;
                 removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
+                textBackImage.enabled = false;
                 return;
             }
 

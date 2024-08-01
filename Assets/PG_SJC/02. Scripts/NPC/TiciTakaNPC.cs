@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Jc
 {
@@ -24,13 +25,16 @@ namespace Jc
         [SerializeField]
         private BuilboardUI secondBuilboard;
 
+        [SerializeField]
+        private Image ticitakeBackImage;  // 티키타카하는 npc 텍스트 백그라운드
+
         protected override void UpdateDialog(PlayerQuestController questController)
         {
             builboardUI.EnableBuilboard = true;
             dialogText.enabled = true;
             secondDialogText.enabled = false;
             textBackImage.enabled = true;
-            Debug.Log(1);
+
             dialogText.text = "";
             secondDialogText.text = "";
             
@@ -39,19 +43,15 @@ namespace Jc
             {
                 // 플로팅 애니메이션
                 floatingAnim.Play("OnFloating");
-                Debug.Log(2);
+                
                 if (curBasicDialogIndex >= basicNarrations.Count)
                 {
-                    Debug.Log(3);
                     dialogText.enabled = false;
                     builboardUI.EnableBuilboard = false;
                     textBackImage.enabled = false;
                 }
                 else
-                {
                     dialogText.text = Manager.Data.NarrationDataDic[basicNarrations[curBasicDialogIndex++]].text;
-                    Debug.Log(4);
-                }
                     
                 return;
             }
@@ -68,6 +68,8 @@ namespace Jc
                         Debug.Log(3);
                         builboardUI.EnableBuilboard = false;
                         dialogText.enabled = false;
+                        textBackImage.enabled = false;
+                        ticitakeBackImage.enabled = false;
                         // 최초 등록 (수주 시에만 최초로 등록)
                         // 플레이어에 퀘스트 등록
                         questController.ReceiveQuest(currentQuest);
@@ -84,7 +86,8 @@ namespace Jc
                         builboardUI.EnableBuilboard = false;
                         secondDialogText.enabled = true;
                         secondBuilboard.EnableBuilboard = true;
-
+                        textBackImage.enabled = false;
+                        ticitakeBackImage.enabled = true;
                         // 플로팅 애니메이션
                         secondFloatingAnim.Play("OnFloating");
                         secondDialogText.text = currentQuest.receiveNarrations[curQuestDialogIndex++].text;
@@ -97,6 +100,8 @@ namespace Jc
                         builboardUI.EnableBuilboard = true;
                         secondDialogText.enabled = false;
                         secondBuilboard.EnableBuilboard = false;
+                        textBackImage.enabled = true;
+                        ticitakeBackImage.enabled = false;
 
                         // 플로팅 애니메이션
                         floatingAnim.Play("OnFloating");
@@ -131,6 +136,7 @@ namespace Jc
                         Debug.Log(8);
                         builboardUI.EnableBuilboard = false;
                         dialogText.enabled = false;
+                        textBackImage.enabled = false;
                         // 퀘스트 완료 상태로 변경
                         currentQuest.ChangeState(QuestState.Complete);
                         // 리워드 지급은 퀘스트 자체에서 진행
