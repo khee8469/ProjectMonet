@@ -27,25 +27,21 @@ namespace JJH
 
         private void Start()
         {
-            /*for(int i=0; i < Manager.PlayableData.CanvasData.colStatus.Length; i++)
+            // 퀘스트 ID가 없으면 RETURN 
+            if(!Manager.Quest.QuestDic.ContainsKey(questID))
             {
-                if (Manager.PlayableData.CanvasData.colStatus[colID]==true)
-                {
-                    col.enabled = false;
-                }
-            }*/
+                Debug.Log("퀘스트 아이디가 없습니다.");
+                return;
+            }
 
-            // 인스펙터 창에서 col 오브젝트마다 자신에게 해당되는 questID 할당해주기. 
-            // proceed 또는 complete 상태면 collider 열어주기
-
-
-
-
-
-
-
-
-
+            // 진행중 이거나 clear 전일 때 까지 col 해제
+            // complete 시 다시 콜라이더 켜줘서 다시 안그려도 되도록? 
+            if (Manager.Quest.QuestDic[questID].State == QuestState.Clear ||
+                Manager.Quest.QuestDic[questID].State == QuestState.Proceed ||
+                Manager.Quest.QuestDic[questID].State == QuestState.Complete)
+            {
+                col.enabled = false;
+            }
         }
 
 
