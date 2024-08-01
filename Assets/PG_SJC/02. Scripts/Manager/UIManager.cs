@@ -92,14 +92,7 @@ namespace Jc
         }
 
         public Transform playerTr;
-        public void transformInit()
-        {
-            // 다른 오브젝트에서 이 오브젝트의 변수에 접근해서 그 변수에 자신의 transform 을 할당시킴. 
-            // 카메라의 자식이 아닌 월드 고정 or 스냅턴에 고정되도록 camera의 Transform
-            // 이 아닌 몸통의 transform 으로 변경해보기 
-            
-        }
-
+        
         // 인벤토리/퀘스트 창 열기
         public void OpenInfoGroup()
         {

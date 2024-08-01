@@ -193,12 +193,9 @@ namespace Jc
  
             base.OnHoverEntered(args);
             XRBaseInteractor interactor = args.interactorObject as XRBaseInteractor;
-            Debug.Log(interactor.interactablesHovered.Count);
             var lastHovered = interactor.interactablesHovered[interactor.interactablesHovered.Count - 1];
             var firstHovered = interactor.interactablesHovered[0];
             UpdateOutLine(args.interactorObject as IXRSelectInteractor, firstHovered);
-
-
         }
 
         private void UpdateOutLine(IXRSelectInteractor interactor, IXRHoverInteractable firstHoverd)
