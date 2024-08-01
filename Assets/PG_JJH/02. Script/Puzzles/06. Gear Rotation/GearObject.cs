@@ -1,6 +1,7 @@
 using Jc;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 
 namespace JJH
 {
@@ -19,11 +20,14 @@ namespace JJH
         [Tooltip("정답 판정 시 생성해줄 너트")]
         public GameObject nut;
 
-        [Tooltip("꺼줄? 기어 콜라이더--> 안쓸듯")]
+        [Tooltip("꺼줄 콜라이더")]
         [SerializeField] public Collider col;
 
         [Tooltip("리지드바디 ")]
         [SerializeField] private Rigidbody rb;
+
+        [Tooltip("온 클리어 시 기어 빠짐 방지 변수")]
+        public bool isOnClear = false;
 
         private void Start()
         {
@@ -42,6 +46,7 @@ namespace JJH
             StartCoroutine(RotationRoutine(rotationDirection));
         }
 
+
         public void OnNutActive()
         {
             nut.gameObject.SetActive(true);
@@ -55,16 +60,31 @@ namespace JJH
                 yield return null;
             }
         }
+
+        public void MyDestroy()
+        {
+            Destroy(gameObject);
+        }
+
+
+
         public void RigidChange()
         {
-            Debug.Log("Rigid Change");
+            Vector3 currentPosition = transform.position;
+            Quaternion currentRotation = transform.rotation;
+
             rb.useGravity = false;
             rb.isKinematic = true;
+
             if (col != null)
             {
-                //col.enabled = false;
+                col.enabled = false; // key랑 똑같은데 왜 고정이 안되지? 
             }
 
+            Debug.Log($"{rb.useGravity}");
+            Debug.Log($"{rb.isKinematic}");
+            /*transform.position = currentPosition;
+            transform.rotation = currentRotation;*/
 
         }
     }

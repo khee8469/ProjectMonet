@@ -10,7 +10,7 @@ namespace JJH
         [SerializeField] AudioSource sfxSource;
         
 
-        public float BGMVolme { get { return bgmSource.volume; } set { bgmSource.volume = value; } }
+        public float BGMVolme { get { return bgmSource.volume; } set { bgmSource.volume = value; } } 
         public float SFXVolme { get { return sfxSource.volume; } set { sfxSource.volume = value; } }
 
         public void PlayBGM(AudioClip clip)

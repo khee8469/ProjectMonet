@@ -72,11 +72,6 @@ namespace JJH
             {
                 Manager.Scene.LoadScene(SceneName);
             }
-            else
-            {
-                
-            }
-
         }
 
         public float GetInteractDistance()

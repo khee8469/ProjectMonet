@@ -245,7 +245,17 @@ namespace Jc
 
             // 아이템 보상 지급
             if (rewardItemIDList != null && rewardItemIDList.Count > 0)
-                Manager.Item.GetItem(rewardItemIDList,true);
+            {
+                Manager.Item.GetItem(rewardItemIDList, true);
+
+                //보상아이템 토스트 텍스트 출력
+                for(int i = 0; i <  rewardItemIDList.Count; i++)
+                {
+                    string itemName = Manager.Item.ItemDataDic[rewardItemIDList[i]].itemName;
+                    Manager.UI.OpenToast(itemName);
+                }
+            }
+                
 
             // 아이템 성공 처리
             if (successItemIDList != null && successItemIDList.Count > 0)

@@ -15,9 +15,6 @@ public class FinishedDraw : MonoBehaviour
     [Tooltip("채색이 완료 될 시에 완료 될 퀘스트 아이디 할당.")]
     public int CompleteQuestID;
 
-    [Tooltip("그냥 일단 얘가 다음 파트의 커버 가지고 있다가 얘가 커버 없애주자 그냥")]
-    [SerializeField] public GameObject cover;
-
     // 챕터에 있는 완성 그림에 이거 있어야함. 
 
     private void Awake()
@@ -28,18 +25,20 @@ public class FinishedDraw : MonoBehaviour
     void Start()
     {
         Color color = spriteRenderer.color;
-        if (ChapterManager.is_Colored[drawID] == true)
+        if (ChapterManager.is_Colored[drawID] == true)  // 그런데 왜 이즈 컬러드로 이즈컬러드는 자기 자신의 알파값임.. 체크를 하는거지??? --> 그야 자기가 완성되면 다음 커버를 참조하고 있으니까 
         {
             alphaValue = 1f; //켜져있으면.           
-            if(cover !=null)
-            {
-                cover.gameObject.SetActive(false); // 꺼주기. --> 커버 
-            }
         }
         else
         {
             alphaValue = 0f; // 꺼져있으면
         }
+
+        if (drawID==3) //4번 스테이지는 그냥 켜주자. 
+        {
+            alphaValue = 1f;
+        }
+
         color.a = alphaValue;
         spriteRenderer.color = color; // 변경된 알파 값을 반영합니다.
         FinishAlphaUp.AddListener(finishedPaint_AlphaUp);
@@ -54,10 +53,6 @@ public class FinishedDraw : MonoBehaviour
             color.a = 1f; // 1로 돌려주기.
             spriteRenderer.color = color; //구조체라 다시 대입 필요
             QuestComplete(CompleteQuestID);  // 해당하는 그림이 알파 업 될 때 해당 퀘스트도 진행 상태로 변경해주기.
-            if (cover != null)
-            {
-                cover.gameObject.SetActive(false); // 꺼주기. --> 커버 
-            }
 
         }
     }

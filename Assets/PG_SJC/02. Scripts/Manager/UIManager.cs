@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.Events;
@@ -21,6 +22,7 @@ namespace Jc
         [SerializeField]
         private GameObject infoGruop;
 
+
         [Header("퀘스트 엔트리 프리팹")]
         [SerializeField]
         private QuestEntry questEntryPrefab;
@@ -32,6 +34,19 @@ namespace Jc
         [Header("퀘스트 엔트리 그룹 트랜스폼")]
         [SerializeField]
         private RectTransform questEntryTr;
+
+
+        [Header("팝업 그룹 (아이템 획득)")]
+        [SerializeField]
+        private GameObject toastPopUp;
+        [Header("아이템 획득 텍스트")]
+        [SerializeField]
+        private TextMeshProUGUI textPrefab;
+        [Header("아이템 획득 텍스트 부모")]
+        [SerializeField]
+        public Transform notificationsPanel;
+        [Header("")]
+
 
         private bool onPopup = false;
         public bool OnPopup 
@@ -49,7 +64,10 @@ namespace Jc
         private void Start()
         {
             infoGruop.SetActive(false);
+            toastPopUp.SetActive(false);
         }
+
+        // 카메라 앞에 고정하는게 아닌 월드에 고정 하는 방식으로 변경 해보기 
 
         public void CameraInit()
         {
@@ -89,12 +107,20 @@ namespace Jc
             }
         }
 
+        public Transform playerTr;
+        
         // 인벤토리/퀘스트 창 열기
         public void OpenInfoGroup()
         {
             infoGruop.transform.parent = Camera.main.transform;
             infoGruop.transform.localPosition = Vector3.zero;
             infoGruop.transform.localRotation = Quaternion.identity;
+            /*if (playerTr!=null)
+            {
+                infoGruop.transform.parent = playerTr;
+                infoGruop.transform.localPosition = Vector3.zero;
+                infoGruop.transform.localRotation = Quaternion.identity;
+            }*/
 
             infoGruop.SetActive(true);
 
@@ -104,7 +130,7 @@ namespace Jc
         public void CloseInfoGroup()
         {
             //Manager.PlableData.SaveSlotData();
-            infoGruop.transform.parent = this.transform;
+            infoGruop.transform.parent = this.transform; // 부모 해제 인듯 . 
             infoGruop.SetActive(false);
             OnPopup = false;
         }
@@ -130,5 +156,63 @@ namespace Jc
             Destroy(questEntryDic[quest.QuestID]);
             questEntryDic.Remove(quest.QuestID);
         }
+
+
+
+
+
+        Queue toastQueue = new Queue();
+        //토스트 창 실행
+        public void OpenToast(string itemName)
+        {
+            //캔버스 위치 카메라 앞으로
+            toastPopUp.transform.parent = Camera.main.transform;
+            toastPopUp.transform.localPosition = Vector3.zero;
+            toastPopUp.transform.localRotation = Quaternion.identity;
+            //활성화
+            toastPopUp.SetActive(true);
+            //텍스트 생성 및 입력
+            AddNotification(itemName);
+        }
+        //토스트 창 닫기
+        public void CloseToast()
+        {
+            toastPopUp.transform.parent = this.transform;
+            toastPopUp.SetActive(false);
+        }
+
+        // 새로운 알림 메시지 추가
+        public void AddNotification(string itemName)
+        {
+            TextMeshProUGUI newText = Instantiate(textPrefab, notificationsPanel);
+            newText.text = $"{itemName} 을/를 얻었습니다.";
+            toastQueue.Enqueue(newText);
+            StartCoroutine(ToastCorutine(newText));
+        }
+
+        IEnumerator ToastCorutine(TextMeshProUGUI text)
+        {
+            yield return new WaitForSeconds(3);
+            Destroy(text.gameObject);
+            toastQueue.Dequeue();
+            
+            //큐가 없으면 닫기
+            if(toastQueue.Count == 0)
+            {
+                CloseToast();
+            }
+        }
+
+        /*private void Update()
+        {
+            if(Input.GetKeyDown(KeyCode.C))
+            {
+                OpenToast("테스트");
+            }   
+            if(Input.GetKeyDown(KeyCode.V)) 
+            { 
+                CloseToast(); 
+            }
+        }*/
     }
 }

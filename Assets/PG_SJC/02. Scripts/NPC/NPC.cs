@@ -251,18 +251,15 @@ namespace Jc
 
                         removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
                         disableBuilboardRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => builboardUI.EnableBuilboard = false));
-
-                        currentQuest.ChangeState(QuestState.Complete);
-                        // ****************************************************
-                        // ****************************************************
-                        #region 토스트 메세지 공간
                         // 퀘스트 완료 상태로 변경
+                        currentQuest.ChangeState(QuestState.Complete);
 
-                        // 리워드 지급은 퀘스트 자체에서 진행
-                        #endregion
-                        // ****************************************************
-                        // ****************************************************
-
+                        //보상아이템이있으면 토스트 텍스트 출력
+                        if (!(currentQuest.QuestData.rewardItemID == -1))
+                        {
+                            string itemName = Manager.Item.ItemDataDic[currentQuest.QuestData.rewardItemID].itemName;
+                            Manager.UI.OpenToast(itemName);
+                        }
 
                         // NPC 상태 변경
                         curQuestDialogIndex = 0;
