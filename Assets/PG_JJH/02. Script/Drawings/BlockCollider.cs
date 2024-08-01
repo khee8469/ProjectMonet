@@ -20,9 +20,6 @@ namespace JJH
         [Tooltip("퀘스트 아이디 ->해당 챕터 그리기 해금 ")]
         [SerializeField] private int questID;
 
-
-
-
         private void Awake()
         {
             col = GetComponent<Collider>(); 
