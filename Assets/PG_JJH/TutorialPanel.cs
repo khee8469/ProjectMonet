@@ -39,7 +39,6 @@ namespace JJH
             ShowPage(currentPageIndex);
             if (playerTr != null)
             {
-                Debug.Log("튜토리얼창 켜짐.");
                 gameObject.transform.parent = playerTr.transform;
                 gameObject.transform.localPosition = new Vector3(0, 0, 1.5f);
                 gameObject.transform.localRotation = Quaternion.identity;
@@ -59,7 +58,6 @@ namespace JJH
         {
             if (currentPageIndex < pages.Count-1 ) 
             {
-                Debug.Log("다음");
                 currentPageIndex++; // 페이지 숫자 업데이트 
                 ShowPage(currentPageIndex); // 0번 페이지를 보여준 이후
 
