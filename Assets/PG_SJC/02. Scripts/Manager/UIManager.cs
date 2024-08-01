@@ -113,15 +113,17 @@ namespace Jc
         // 인벤토리/퀘스트 창 열기
         public void OpenInfoGroup()
         {
-            infoGruop.transform.parent = Camera.main.transform;
+            /*infoGruop.transform.parent = Camera.main.transform;
             infoGruop.transform.localPosition = Vector3.zero;
-            infoGruop.transform.localRotation = Quaternion.identity;
-            /*if (playerTr!=null)
+            infoGruop.transform.localRotation = Quaternion.identity;*/
+
+            // 카메라 고정이 아닌 몸통 고정 
+            if (playerTr != null)
             {
                 infoGruop.transform.parent = playerTr;
                 infoGruop.transform.localPosition = Vector3.zero;
                 infoGruop.transform.localRotation = Quaternion.identity;
-            }*/
+            }
 
             infoGruop.SetActive(true);
 
