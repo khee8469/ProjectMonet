@@ -16,7 +16,6 @@ public static class Manager
     public static Jc.DataManager Data { get { return Jc.DataManager.Instance; } }
     public static QuestManager Quest { get { return QuestManager.Instance; } }
     public static PlayableDataManager PlayableData { get { return PlayableDataManager.Instance;}}
-    public static SoundManager Sound { get { return SoundManager.Instance; }}
     public static ItemManager Item { get { return ItemManager.Instance;}}    
 
 
@@ -33,7 +32,6 @@ public static class Manager
         PlayableDataManager.ReleaseInstance();
         ItemManager.ReleaseInstance();
         CameraManager.ReleaseInstance();
-        SoundManager.ReleaseInstance();
         Jc.UIManager.ReleaseInstance();
 
         // 싱글턴 객체생성
@@ -46,7 +44,6 @@ public static class Manager
         PlayableDataManager.CreateInstance();
         ItemManager.CreateInstance();
         CameraManager.CreateInstance();
-        SoundManager.CreateInstance();
         Jc.UIManager.CreateInstance();
     }
 }

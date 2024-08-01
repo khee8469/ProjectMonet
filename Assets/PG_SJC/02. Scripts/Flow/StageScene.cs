@@ -5,6 +5,8 @@ using JJH;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.Rendering;
 using Jc;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace JJH
 {
@@ -28,6 +30,12 @@ namespace JJH
         // 임시 체크
 
         // PC 연결 -> 완전히 괜찮으면 
+        [Space(10)]
+        [Header("-------- 어드레서블 세팅 --------")]
+        [Space(3)]
+        [Header("씬 환경 에셋 레퍼런스 (Addressable Assets)")]
+        [SerializeField]
+        private AssetReference envRef;
 
         private void Awake()
         {
@@ -69,7 +77,13 @@ namespace JJH
                 }
             }
 
+            PlayerMovement.instance.IsPlayerEnable = true;
             yield return null;
+        }
+
+        public override IEnumerator LoadEnvironment()
+        {
+            yield return envRef.InstantiateAsync();
         }
 
         private void ChangeFeature(bool isEnabled)

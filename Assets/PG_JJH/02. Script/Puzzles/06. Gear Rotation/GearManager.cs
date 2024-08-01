@@ -92,7 +92,7 @@ namespace JJH
         public void SoundPlay()
         {
             // loop 재생 정상적인 상태인지? 
-            Manager.Sound.PlaySFXLoop(gearRotationSound);
+            //Manager.Sound.PlaySFXLoop(gearRotationSound);
         }
     }
 }
