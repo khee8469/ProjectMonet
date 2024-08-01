@@ -28,6 +28,9 @@ public class Door : XRSocketInteractor
     {
         base.OnEnable();
 
+        if (!Manager.Quest.QuestDic.ContainsKey(questID))
+            return;
+
         if (Manager.Quest.QuestDic[questID].State == QuestState.Complete || Manager.Quest.QuestDic[questID].State == QuestState.Clear)
         {
             Debug.Log(123123);
