@@ -20,6 +20,9 @@ namespace Jc
         [SerializeField]
         private Slider loadSlider;
 
+        [SerializeField]
+        private Image fadeImage;
+
         [Space(5)]
         [Header("Addressable Assets 세팅")]
         [SerializeField]
@@ -176,6 +179,21 @@ namespace Jc
                 rate += Time.deltaTime / loadTime;
                 loadSlider.value = Mathf.Lerp(0.8f, 1f, rate);
                 loadTxt.text = $"({(int)(loadSlider.value * 100)}%)";
+                yield return null;
+            }
+
+            yield return FadeRoutine();
+        }
+
+        IEnumerator FadeRoutine()
+        {
+            Color startColor = new Color(0, 0, 0, 0);
+            Color endColor = Color.black;
+            float rate = 0f;
+            while(rate < 1f)
+            {
+                fadeImage.color = Color.Lerp(startColor, endColor, rate);
+                rate += Time.deltaTime / 2f;
                 yield return null;
             }
         }
