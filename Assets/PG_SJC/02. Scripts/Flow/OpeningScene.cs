@@ -3,16 +3,36 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.AddressableAssets;
+using System.Linq;
 
 namespace Jc
 {
     public class OpeningScene : MonoBehaviour
     {
+        [Header("UI 세팅")]
+        [SerializeField]
+        private TextMeshProUGUI titleTxt;
         [SerializeField]
         private TextMeshProUGUI loadTxt;
         [SerializeField]
+        private TextMeshProUGUI fileSizeTxt;
+        [SerializeField]
         private Slider loadSlider;
 
+        [Space(5)]
+        [Header("Addressable Assets 세팅")]
+        [SerializeField]
+        private AssetLabelReference itemLabel;
+        [SerializeField]
+        private AssetLabelReference environmentLabel;
+        [SerializeField]
+        private AssetLabelReference objectLabel;
+
+        private long patchSize;
+        private Dictionary<string, long> patchMap = new Dictionary<string, long>();
+
+        private bool isDownloadFile = true;
 
         private void Start()
         {
@@ -21,9 +41,143 @@ namespace Jc
 
         IEnumerator OpeningRoutine()
         {
-            yield return new WaitForSeconds(0.5f);
-            Manager.Scene.LoadScene("Lobby");
+            yield return Addressables.InitializeAsync();
+            titleTxt.text = "업데이트 확인중";
+            yield return CheckUpdate();
 
+            if (!isDownloadFile)
+                yield break;
+
+            titleTxt.text = "업데이트 진행중";
+            yield return PatchFiles();
+        }
+        #region 다운로드 체크
+        IEnumerator CheckUpdate()
+        {
+            List<string> labels = new List<string>() { itemLabel.labelString, environmentLabel.labelString, objectLabel.labelString };
+
+            foreach (string label in labels)
+            {
+                var handle = Addressables.GetDownloadSizeAsync(label);
+                yield return handle;
+
+                patchSize += handle.Result;
+            }
+
+            // 업데이트 할 파일이 존재할 경우
+            if (patchSize > decimal.Zero)
+            {
+                isDownloadFile = true;
+
+                fileSizeTxt.text = $"({GetFileSize(patchSize)})";
+            }
+            // 업데이트 할 파일이 존재하지 않는 경우
+            else
+            {
+                isDownloadFile = false;
+                yield return FakeLoading(2f);
+                titleTxt.text = "게임에 입장합니다.";
+                loadTxt.text = "(100%)";
+                loadSlider.value = 1f;
+                fileSizeTxt.text = $"(0 Bytes)";
+                yield return new WaitForSeconds(1f);
+                Manager.Scene.LoadScene("Lobby");
+            }
+        }
+        private string GetFileSize(long byteCnt)
+        {
+            string size = "0 Bytes";
+
+            if(byteCnt >= 1073741824.0)
+            {
+                size = string.Format("{0:##.##}", byteCnt / 1073741824.0) + " GB";
+            }
+            else if (byteCnt >= 1048576.0)
+            {
+                size = string.Format("{0:##.##}", byteCnt / 1048576.0) + " MB";
+            }
+            else if (byteCnt >= 1024.0)
+            {
+                size = string.Format("{0:##.##}", byteCnt / 1024.0) + " KB";
+            }
+            else if (byteCnt > 0 && byteCnt < 1024.0)
+            {
+                size = byteCnt.ToString() + " Bytes";
+            }
+
+            return size;
+        }
+        #endregion
+
+        #region 다운로드
+        IEnumerator PatchFiles()
+        {
+            List<string> labels = new List<string>() { itemLabel.labelString, environmentLabel.labelString, objectLabel.labelString };
+
+            foreach (string label in labels)
+            {
+                var handle = Addressables.GetDownloadSizeAsync(label);
+                yield return handle;
+
+                if(handle.Result != decimal.Zero)
+                {
+                    StartCoroutine(DownLoadLabel(label));
+                }
+            }
+
+            yield return CheckDownLoad();
+        }
+        IEnumerator DownLoadLabel(string label)
+        {
+            patchMap.Add(label, 0);
+
+            var handle = Addressables.DownloadDependenciesAsync(label, false);
+
+            while(!handle.IsDone)
+            {
+                patchMap[label] = handle.GetDownloadStatus().DownloadedBytes;
+                yield return new WaitForEndOfFrame();
+            }
+
+            patchMap[label] = handle.GetDownloadStatus().TotalBytes;
+            Addressables.Release(handle);
+        }
+        IEnumerator CheckDownLoad()
+        {
+            var total = 0f;
+            loadTxt.text = "(0%)";
+            while(true)
+            {
+                total += patchMap.Sum(tmp => tmp.Value);
+
+                loadSlider.value = total / patchSize;
+                loadTxt.text = $"({(int)(loadSlider.value * 100)}%)";
+
+                if(total == patchSize)
+                {
+                    yield return FakeLoading(2f);
+                    titleTxt.text = "게임에 입장합니다.";
+                    yield return new WaitForSeconds(0.5f);
+                    Manager.Scene.LoadScene("Lobby");
+                    break;
+                }
+
+                total = 0f;
+                yield return new WaitForEndOfFrame();   
+            }
+        }
+        #endregion
+
+        IEnumerator FakeLoading(float loadTime)
+        {
+            float rate = 0f;
+            while(rate < 1f)
+            {
+                rate += Time.deltaTime / loadTime;
+                loadSlider.value = Mathf.Lerp(0.8f, 1f, rate);
+                loadTxt.text = $"({(int)(loadSlider.value * 100)}%)";
+                yield return null;
+            }
         }
     }
 }
