@@ -29,23 +29,30 @@ namespace Jc
             builboardUI.EnableBuilboard = true;
             dialogText.enabled = true;
             secondDialogText.enabled = false;
-
+            textBackImage.enabled = true;
+            Debug.Log(1);
             dialogText.text = "";
             secondDialogText.text = "";
-
+            
             // 현재 할당된 퀘스트가 없는 경우
             if (currentQuest == null)
             {
                 // 플로팅 애니메이션
                 floatingAnim.Play("OnFloating");
-
+                Debug.Log(2);
                 if (curBasicDialogIndex >= basicNarrations.Count)
                 {
+                    Debug.Log(3);
                     dialogText.enabled = false;
                     builboardUI.EnableBuilboard = false;
+                    textBackImage.enabled = false;
                 }
                 else
+                {
                     dialogText.text = Manager.Data.NarrationDataDic[basicNarrations[curBasicDialogIndex++]].text;
+                    Debug.Log(4);
+                }
+                    
                 return;
             }
 
@@ -58,6 +65,7 @@ namespace Jc
                     // 대화 종료 체크
                     if (curQuestDialogIndex >= currentQuest.receiveNarrations.Count)
                     {
+                        Debug.Log(3);
                         builboardUI.EnableBuilboard = false;
                         dialogText.enabled = false;
                         // 최초 등록 (수주 시에만 최초로 등록)
@@ -71,6 +79,7 @@ namespace Jc
                     // 첫 퀘스트에만
                     if (currentQuest.QuestID == 1510001 && curQuestDialogIndex == secondDialogIndex)
                     {
+                        Debug.Log(4);
                         dialogText.enabled = false;
                         builboardUI.EnableBuilboard = false;
                         secondDialogText.enabled = true;
@@ -83,6 +92,7 @@ namespace Jc
                     // 일반 NPC
                     else
                     {
+                        Debug.Log(5);
                         dialogText.enabled = true;
                         builboardUI.EnableBuilboard = true;
                         secondDialogText.enabled = false;
@@ -96,6 +106,7 @@ namespace Jc
                 // 퀘스트 진행중
                 case QuestState.Proceed:
                     // 플로팅 애니메이션
+                    Debug.Log(6);
                     floatingAnim.Play("OnFloating");
                     dialogText.text = currentQuest.receiveNarrations[currentQuest.receiveNarrations.Count - 1].text;
                     break;
@@ -105,6 +116,7 @@ namespace Jc
                     // 수주 NPC의 마지막 대사 진행
                     if (currentQuest.QuestData.clearNPCID != id)
                     {
+                        Debug.Log(7);
                         Debug.Log("마지막 대사 출력");
                         // 대화 진행
                         // 플로팅 애니메이션
@@ -116,6 +128,7 @@ namespace Jc
                     // 대화 종료 체크
                     if (curQuestDialogIndex >= currentQuest.clearNarrations.Count)
                     {
+                        Debug.Log(8);
                         builboardUI.EnableBuilboard = false;
                         dialogText.enabled = false;
                         // 퀘스트 완료 상태로 변경
@@ -126,10 +139,12 @@ namespace Jc
                     }
                     // 대화 진행
                     // 플로팅 애니메이션
+                    Debug.Log(9);
                     floatingAnim.Play("OnFloating");
                     dialogText.text = currentQuest.clearNarrations[curQuestDialogIndex++].text;
                     break;
                 default:
+                    Debug.Log(10);
                     break;
             }
         }

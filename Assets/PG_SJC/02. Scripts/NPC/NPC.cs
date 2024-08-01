@@ -34,6 +34,8 @@ namespace Jc
         [SerializeField]
         protected TextMeshProUGUI dialogText;     // 다이얼로그 텍스트
         [SerializeField]
+        protected Image textBackImage;            // 다이얼로그 텍스트 백 이미지
+        [SerializeField]
         protected BuilboardUI builboardUI;        // 빌보드 UI
 
         [SerializeField]
@@ -63,9 +65,6 @@ namespace Jc
         private Coroutine removeTextRoutine;
         private Coroutine disableBuilboardRoutine;
 
-
-        [SerializeField]
-        private Image textBackImage;
 
         protected virtual void Start()
         {
@@ -137,7 +136,7 @@ namespace Jc
         public virtual void OnExitInteract()
         {
             dialogText.enabled = false;
-
+            textBackImage.enabled = false;
             // 다이얼로그 인덱스 수정
             curQuestDialogIndex = 0;
             curBasicDialogIndex = 0;
