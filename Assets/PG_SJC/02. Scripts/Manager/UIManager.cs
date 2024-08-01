@@ -107,6 +107,7 @@ namespace Jc
             }
         }
 
+        
         public Transform playerTr;
         
         // 인벤토리/퀘스트 창 열기
