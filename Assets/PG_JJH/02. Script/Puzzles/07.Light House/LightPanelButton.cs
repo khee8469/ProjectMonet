@@ -1,10 +1,7 @@
 using EPOOutline;
-using Jc;
 using System.Collections;
-using UnityEditor.Search;
 using UnityEngine;
 using UnityEngine.XR.Content.Interaction;
-using UnityEngine.XR.Interaction.Toolkit;
 
 namespace JJH
 {
