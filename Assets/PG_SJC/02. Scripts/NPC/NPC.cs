@@ -8,6 +8,7 @@ using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 namespace Jc
 {
@@ -61,6 +62,10 @@ namespace Jc
 
         private Coroutine removeTextRoutine;
         private Coroutine disableBuilboardRoutine;
+
+
+        [SerializeField]
+        private Image textBackImage;
 
         protected virtual void Start()
         {
@@ -166,7 +171,7 @@ namespace Jc
                 StopCoroutine(disableBuilboardRoutine);
                 disableBuilboardRoutine = null;
             }
-
+            
 
             builboardUI.EnableBuilboard = true;
             dialogText.enabled = true;
