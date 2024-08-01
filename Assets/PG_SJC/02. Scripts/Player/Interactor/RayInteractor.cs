@@ -233,7 +233,7 @@ namespace Jc
             // 설정되어있지 않다면 레이의 최대거리로 고정
             if (maxDistance != 0 && (transform.position - itrObject.GetTransform().position).sqrMagnitude > maxDistance * maxDistance)
                 return false;
-            
+
             return base.CanHover(interactable);
         }
         public override bool CanSelect(IXRSelectInteractable interactable)

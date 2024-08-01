@@ -97,6 +97,10 @@ namespace JJH
                 ChangeRoutine(); // 등대 빛 일단 끄자 이상해 보임.. 
                 MyCompleteRotation();
                 sunHole.UpdateCondition(puzzleIndex);
+                for (int i = 0; i < buttons.Length; i++)
+                {
+                    buttons[i].outlineOff(); // 디스 액티브 중 아웃라인은 꺼주기 
+                }
             }
         }
 
@@ -180,7 +184,10 @@ namespace JJH
             PillarChange(false);
             MyCompleteRotation(); // 클리어 세팅에서 자신의 등대 저장 
             sunHole.UpdateCondition(puzzleIndex);
-
+            for (int i = 0; i < buttons.Length; i++)
+            {
+                buttons[i].outlineOff(); // 디스 액티브 중 아웃라인은 꺼주기 
+            }
         }
 
         public void DisActiveSetting()  // 진행 불가능 한 상태의 세팅 --> 퍼즐 진입 전 상태 
@@ -190,6 +197,11 @@ namespace JJH
             sunHole.DarkSkyBox();
             // 달 태양 모두 꺼둬야함. 
             Debug.Log("등대의 디스액티브세팅");
+
+            for(int i=0;i < buttons.Length;i++)
+            {
+                buttons[i].outlineOff(); // 디스 액티브 중 아웃라인은 꺼주기 
+            }
 
         }
 
