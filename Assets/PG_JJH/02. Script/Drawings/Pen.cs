@@ -8,9 +8,6 @@ namespace JJH
 {
     public class Pen : InteractObject
     {
-        // 어차피 한 번에 하나의 색 밖에 안되니까 크게 문제 없을것 같기는함. 
-        // 새로운 line을 생성해주는거니까. 나중에 문제 생기면 마테리얼이 같이 바뀌는거는 그때 해결해주자. 
-
         [Header("펜의 속성")]
         [Tooltip("펜의 펜촉 (그려지는 부분)")]
         public Transform tip;
@@ -27,7 +24,6 @@ namespace JJH
         [Header("렌더러와 컬러 관리")]
         [Tooltip("그려줄 라인 렌더러")]
         [SerializeField] public LineRenderer currentDrawing; // 드로우 오브젝트들과 비교해줄 펜의 현재 라인렌더러
-
 
         [Header("스크립터블 오브젝트 관련")]
         [Tooltip("현재 컬러 타입")]
@@ -63,18 +59,14 @@ namespace JJH
         [Tooltip("라인렌더러의 포지션 위한 인덱스")]
         [SerializeField] private int index;
 
-       
-
         [Tooltip("update 여러번 진입 방지를 위한 bool 변수")]
         [SerializeField] private bool isNotEntered;
-
 
         [Tooltip("자신의 시작 시의 위치")]
         public Vector3 startPosition;
 
         [Tooltip("자신의 로테이션 위치")]
         public Quaternion startRotation;
-
 
         private void Start() // 시작 시에는 무조건 하얀색. 
         {
@@ -93,8 +85,7 @@ namespace JJH
         }
 
         private void Update()
-        {
-            
+        {           
             if (isSelected == true)
             {
                 StartDrawing(); // 오브젝트가 잡혀 있는 상황이라면 true로 지속 
@@ -105,10 +96,8 @@ namespace JJH
                 Draw();
             }
         }
-
         public void Draw()
         {
-
             RaycastHit hit;
 
             if (Physics.Raycast(tip.position, tip.forward, out hit, distance, drawingLayer))
@@ -123,19 +112,14 @@ namespace JJH
                     DrawingStop();
                     return;
                 }
+
                 if (currentDrawing == null) //이 부분에서 현재 물감에 알맞는 색상으로 만들어줘야 할 것 같아. 
                 {
                     index = 0;
-
-                    // 여기부분을 미리 준비해둔 LineRenderer 붙인 프리팹을 pooling 해둔다음에
-                    // material 이나 color나 이런것들 세팅 해주고
-                    // 생성 위치 같은 경우는 어차피 SetPosition 그대로 하고 있으니까 pooling 으로 바꿔보자. 
-
                     GameObject lineObj = new GameObject("Line");
 
                     lineObj.transform.position = tip.position;
                     currentDrawing = lineObj.AddComponent<LineRenderer>();
-
                     currentDrawing.material = new Material(drawingMaterial);
 
                     // 현재 색상 설정
@@ -154,7 +138,6 @@ namespace JJH
 
                     lineList.Add(lineObj);
 
-                    //Vector2Int pixelPosition = drawManager.WorldToPixel(drawPosition);
                 }
                 else // 즉 이미 생성된 경우. 
                 {
@@ -168,29 +151,22 @@ namespace JJH
 
                         currentDrawing.SetPosition(index, drawPosition);
                         drawManager.AddLineRenderer(currentDrawing, penWidth);
-
-                        //Vector2Int pixelPosition = drawManager.WorldToPixel(drawPosition);
                     }
                 }
                 // 이 부분이 완성된 상태니까. 여기서 추가 함수를 불러서 실제 이미지를 On 해주고 
                 // 더이상 그려지지 않는 작업을 추가해주고
-                // 
                 if (drawManager.GetFillPercentage() >= percent) // 다 찬 상황일 때 플레이어를 해방시켜 줘야함. (어차피 한 부분만 해결해도 탈출 가능함 ) 
                 {
                     if (isNotEntered)
                     {
                         return;
                     }
-
                     CompleteDrawing();
                 }
             }
             else  // RayCast가 닿지 않을 때도 stop 이후에 다시 그리게 되면 너무 line Renderer가 많이 생성되는 문제가 발생한다. 
             {
-                // 이게 다른 콜라이더에 닿으면 당연히 ELSE 인 상황이라서 많이 생성될 수 밖에 없음 --> 이건 무조건 풀링 써야 함. 
-
-                DrawingStop();
-                
+                DrawingStop();             
             }
         }
         private void CompleteDrawing()
@@ -202,32 +178,24 @@ namespace JJH
             drawManager.DrawFinished();
             StartCoroutine(blockRoutine());
         }
-
         private IEnumerator blockRoutine()
         {
-
             yield return new WaitForSeconds(1f);
             isNotEntered = false;
             yield return null;
-
         }
-
         private bool CheckColorType(DrawObjectManager drawObjectManager)
         {
             if (drawObjectManager == null)
             {
                 return false;
             }
-
             return drawObjectManager.ObjectMyColor == paintTypeManager.GetColorByType(currentPaintType);
-
         }
-
         public void StartDrawing()
         {
             isDrawing = true; // 그리기 상태로 전환
         }
-
         public void DrawingStop()
         {
             isDrawing = false; //그리기 상태 중지로 설정
@@ -237,7 +205,6 @@ namespace JJH
                 currentDrawing = null;
             }
         }
-
         // 이 부분은 그냥 잘 바뀌나 확인용으로 둔 함수 --> 실제 사용 x 
         /*public void SwitchColor()  // 색상 전환은 일단 나중에.
         {
@@ -270,7 +237,6 @@ namespace JJH
             DrawObjectManager.colorChangeEvent.Invoke(currentPaintType);
             
             // 이게 컬러가 체인지 될 때 이미 있는 라인 렌더러가 색이 변해버리는데 그거를 해결하려면 어떻게 해야할지 생각해보자. 
-
         }
 
         //한 라인 씩 Undo 할 필요는 없을 듯 함. --> 한 번에 라인 삭제 가능한 함수. 
@@ -306,16 +272,13 @@ namespace JJH
             DrawingStop();
             RemoveALLLine(); //라인 다 지우고
                              // 해당하고 있는 DrawObject의 퍼센트를 초기화한다. --> 라인이 그려져 있는 DrawManager가 뭔지를 알고 있어야 하는데... 
-
             // 채워진 양 초기화 시키기. --> 어차피 놓는 순간까지는 잡고 있을 거니까.. 아마도 그냥 빼면 될 듯 
             // ray를 소던 마지막 drawmanager의 함수 발동
             if (drawManager != null)
             {
                 drawManager.PercentReset();
-            }
-            
+            }       
         }
-
         // ChangeColor 할 때 불러줄 함수 
         public void ChangeColorAllStop() // 어차피 지금 같은 색깔 일 때만 drawmanager에 저장이 되니까 이거를 
         {

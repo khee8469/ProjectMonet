@@ -17,6 +17,7 @@ public static class Manager
     public static QuestManager Quest { get { return QuestManager.Instance; } }
     public static PlayableDataManager PlayableData { get { return PlayableDataManager.Instance;}}
     public static ItemManager Item { get { return ItemManager.Instance;}}    
+    public static PoolManager Pool { get { return PoolManager.Instance; }}
 
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -33,6 +34,7 @@ public static class Manager
         ItemManager.ReleaseInstance();
         CameraManager.ReleaseInstance();
         Jc.UIManager.ReleaseInstance();
+        PoolManager.ReleaseInstance();
 
         // 싱글턴 객체생성
         JJH.SceneManager.CreateInstance();
@@ -45,5 +47,6 @@ public static class Manager
         ItemManager.CreateInstance();
         CameraManager.CreateInstance();
         Jc.UIManager.CreateInstance();
+        PoolManager.CreateInstance(); 
     }
 }

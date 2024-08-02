@@ -17,13 +17,12 @@ namespace JJH
         private void Start()
         {
             ChapterManager.Instance.stageEvent.AddListener(StageUnLock); //lobby 에서 씬의 해금 상태를 start 에서 체크 이벤트 등록???? 
-            //Manager.PlayableData.LoadCanvasData();
             LoadStageData();
         }
 
         private void LoadStageData() // 저장된 스테이지 데이터 로드 
         {
-            //Array.Sort(doors); //DoorId를 기준으로 정렬시도.
+            //Array.Sort(doors); //DoorId를 기준으로 정렬시도. --> 어차피 할당 순서대로 해놨음. 
 
             for (int i = 0; i < doors.Length; i++)    // 이게 List 라서 이렇게 하고 있는데 이거 배열로 바꿔서 한다면? 
             {
@@ -38,6 +37,7 @@ namespace JJH
             }
 
             // 씬 start 에서 이젤 커버 벗겨줄지 말지를 결정함. 
+            
             for(int i=1;i<doors.Length;i++)
             {
                 if (Manager.PlayableData.CanvasData.stageUnlockStatus[i]==true) // 스테이지가 열려 있다면. --> cover 해제 

@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18214884, g: 0.2278469, b: 0.3073772, a: 1}
+  m_IndirectSpecularColor: {r: 0.18214864, g: 0.22784664, b: 0.30737644, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -422,6 +422,11 @@ PrefabInstance:
       propertyPath: drawingCompleteManager
       value: 
       objectReference: {fileID: 1468369437}
+    - target: {fileID: 3047742662001120245, guid: aa4932b077d412549a17efd1f4eed182,
+        type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3439460725543135845, guid: aa4932b077d412549a17efd1f4eed182,
         type: 3}
       propertyPath: pen
@@ -442,6 +447,11 @@ PrefabInstance:
       propertyPath: drawingCompleteManager
       value: 
       objectReference: {fileID: 1468369437}
+    - target: {fileID: 3445586716814622249, guid: aa4932b077d412549a17efd1f4eed182,
+        type: 3}
+      propertyPath: distance
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3445586716814622249, guid: aa4932b077d412549a17efd1f4eed182,
         type: 3}
       propertyPath: unLockController
@@ -4654,6 +4664,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: VR
       objectReference: {fileID: 0}
+    - target: {fileID: 3170117524373123758, guid: 85f62ae489149e14893cca4524a7e784,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3170117524373123758, guid: 85f62ae489149e14893cca4524a7e784,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.000000016763806
+      objectReference: {fileID: 0}
     - target: {fileID: 3706846318943314075, guid: 85f62ae489149e14893cca4524a7e784,
         type: 3}
       propertyPath: TutorialPanel.Array.data[0]
@@ -8443,7 +8463,7 @@ Transform:
   m_GameObject: {fileID: 842837417}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.30366972, z: -0, w: 0.9527773}
-  m_LocalPosition: {x: 0.559, y: 3.909296, z: 2.072}
+  m_LocalPosition: {x: 2.193, y: 2.335, z: 1.742}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8468,8 +8488,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.0679332, y: 1.025781, z: 0.6634749}
+  m_Center: {x: 0.033966605, y: -0.21947211, z: 0.16826256}
 --- !u!114 &842837420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8484,6 +8504,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   colID: 0
   col: {fileID: 0}
+  questID: 1510004
 --- !u!1 &843899468 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4152814198249690655, guid: 916d958e399451448a562b4c07cf099b,
@@ -8643,6 +8664,11 @@ PrefabInstance:
       propertyPath: cover
       value: 
       objectReference: {fileID: 8614476120883415722}
+    - target: {fileID: 3554584469159309994, guid: d9870730c7bfdf8458976eb0371fd763,
+        type: 3}
+      propertyPath: distance
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3554584469159309994, guid: d9870730c7bfdf8458976eb0371fd763,
         type: 3}
       propertyPath: unLockController
@@ -9127,7 +9153,7 @@ Transform:
   m_GameObject: {fileID: 907323025}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.30366972, z: -0, w: 0.9527773}
-  m_LocalPosition: {x: 0.559, y: 3.909296, z: 2.072}
+  m_LocalPosition: {x: -1.705, y: 2.266, z: -2.976}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9152,8 +9178,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 0.87929773, z: 0.86190796}
+  m_Center: {x: 3.2548497e-10, y: -0.060351133, z: -0.06904592}
 --- !u!114 &907323028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9168,6 +9194,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   colID: 1
   col: {fileID: 0}
+  questID: 1510007
 --- !u!1001 &915062145
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9458,7 +9485,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 0
   m_VelocityDamping: 1
   m_VelocityScale: 1
   m_AngularVelocityDamping: 1
@@ -11957,7 +11984,7 @@ LightingSettings:
   serializedVersion: 6
   m_GIWorkflowMode: 1
   m_EnableBakedLightmaps: 1
-  m_EnableRealtimeLightmaps: 0
+  m_EnableRealtimeLightmaps: 1
   m_RealtimeEnvironmentLighting: 1
   m_BounceScale: 1
   m_AlbedoBoost: 1
@@ -12096,27 +12123,27 @@ PrefabInstance:
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Size.y
-      value: 2.9837008
+      value: 2.804043
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Size.z
-      value: 0.59462076
+      value: 0.59461987
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Center.x
-      value: -0.052156594
+      value: -0.052165493
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Center.y
-      value: -1.5131216
+      value: -1.6029505
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Center.z
-      value: 1.7004186
+      value: 1.7004168
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
@@ -12310,12 +12337,12 @@ PrefabInstance:
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Size.x
-      value: 2.220496
+      value: 3.4528978
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Size.y
-      value: 2.7923312
+      value: 2.7452621
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
@@ -12325,17 +12352,17 @@ PrefabInstance:
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Center.x
-      value: 0.5601724
+      value: 0.7781689
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Center.y
-      value: -1.3244731
+      value: -1.3480076
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Center.z
-      value: 2.8949327
+      value: 2.8949308
       objectReference: {fileID: 0}
     - target: {fileID: 4021487838176017004, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
@@ -15251,7 +15278,7 @@ Transform:
   m_GameObject: {fileID: 1606686054}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.30366972, z: -0, w: 0.9527773}
-  m_LocalPosition: {x: 0.559, y: 3.909296, z: 2.072}
+  m_LocalPosition: {x: 4.252, y: 2.404, z: -0.053}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15276,8 +15303,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1.0074128, z: 0.61499345}
+  m_Center: {x: -6.9769746e-10, y: -0.26559204, z: 0.19250315}
 --- !u!114 &1606686057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15292,6 +15319,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   colID: 2
   col: {fileID: 0}
+  questID: 1510014
 --- !u!1 &1612792541
 GameObject:
   m_ObjectHideFlags: 0
@@ -15545,7 +15573,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 0
   m_VelocityDamping: 1
   m_VelocityScale: 1
   m_AngularVelocityDamping: 1
@@ -20513,7 +20541,7 @@ Transform:
   m_GameObject: {fileID: 6183549310000239574}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.13, y: 0.547, z: -0.3}
+  m_LocalPosition: {x: -0.13, y: 0.547, z: -0.53}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21131,8 +21159,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.2898874, y: 2.9915123, z: 2.0722811}
-  m_Center: {x: 0.043845557, y: -1.4428954, z: 2.1823673}
+  m_Size: {x: 2.9724061, y: 2.852815, z: 2.1596901}
+  m_Center: {x: 0.31011894, y: -1.5122441, z: 1.7855}
 --- !u!1 &2205708086954511907
 GameObject:
   m_ObjectHideFlags: 0
@@ -21690,6 +21718,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: TutorialPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 5249500942994545675, guid: d4c839d82ec0d8541961794946109302,
+        type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 0c97bc226b1fba44cb3257ca807796fa, type: 2}
     - target: {fileID: 5723900383195948288, guid: d4c839d82ec0d8541961794946109302,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -22761,6 +22794,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1726554920}
     m_Modifications:
+    - target: {fileID: 146859264794186878, guid: 0192a1584fbe31946a11be62a5e551d7,
+        type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4255815730532096144, guid: 0192a1584fbe31946a11be62a5e551d7,
         type: 3}
       propertyPath: pen
@@ -22866,6 +22904,11 @@ PrefabInstance:
       propertyPath: cover
       value: 
       objectReference: {fileID: 1656070724}
+    - target: {fileID: 7359191003048057380, guid: 0192a1584fbe31946a11be62a5e551d7,
+        type: 3}
+      propertyPath: distance
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7359191003048057380, guid: 0192a1584fbe31946a11be62a5e551d7,
         type: 3}
       propertyPath: unLockController
@@ -23646,7 +23689,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 0
   m_VelocityDamping: 1
   m_VelocityScale: 1
   m_AngularVelocityDamping: 1
@@ -24355,6 +24398,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2100934114}
     m_Modifications:
+    - target: {fileID: 1335587075326134428, guid: 7389f22bd42077240b0ae43f9c99d5fa,
+        type: 3}
+      propertyPath: distance
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 1335587075326134428, guid: 7389f22bd42077240b0ae43f9c99d5fa,
         type: 3}
       propertyPath: SceneName
@@ -25465,7 +25513,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

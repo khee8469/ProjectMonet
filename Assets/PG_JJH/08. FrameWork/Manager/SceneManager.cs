@@ -66,8 +66,7 @@ namespace JJH
             BaseScene curScene = GetCurScene();
 
             if (playerCamera == null)
-            {
-                Debug.Log("플레이어 카메라는 null이다.");
+            {               
                 playerCamera = Camera.main;
             }
                 
@@ -100,8 +99,7 @@ namespace JJH
             }
         }
         IEnumerator FadeIn()
-        {
-            float rate = 0;
+        {           float rate = 0;
             Color fadeOutColor = new Color(fade.color.r, fade.color.g, fade.color.b, 1f);
             Color fadeInColor = new Color(fade.color.r, fade.color.g, fade.color.b, 0f);
 
