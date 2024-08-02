@@ -12,13 +12,6 @@ namespace JJH
 
         private VideoPlayer videoPlayer;
 
-        [Tooltip("이미지를 재생 해 줄 렌더텍스처")]
-        private RenderTexture renderTexture;
-
-        [Tooltip("플레이어의 pos 트랜스폼")]
-        [SerializeField]
-        private PlayerPosition playerPos;
-
         [Tooltip("비디오 끝 난 상황 체크 -> true면 끝 ")]
         public bool isEnd = false;
 
@@ -36,8 +29,10 @@ namespace JJH
             gameObject.transform.localPosition = new Vector3(0, 0, 7f);
             gameObject.transform.localRotation = Quaternion.Euler(90, 180, 0);
 
-            //videoPlayer.Play();
-
+            if(videoPlayer.clip.name == "Ending") // 엔딩은 씬 넘어가면 자동재생.
+            {
+                videoPlayer.Play();                
+            }
             // 비디오가 끝났을 때 진행될 이벤트 
             videoPlayer.loopPointReached += VideoEnd;
         }
