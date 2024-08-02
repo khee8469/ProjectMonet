@@ -153,7 +153,8 @@ namespace Jc
 
                 // 현재 진행해줄 수 있는 퀘스트를 할당
                 if ((quest.State != QuestState.Complete && quest.State != QuestState.DisActive) 
-                    && (quest.QuestData.acceptNPCID == this.id || quest.QuestData.clearNPCID == this.id))
+                    && ((quest.State == QuestState.Active || quest.State == QuestState.Proceed) && quest.QuestData.acceptNPCID == this.id)
+                    || (quest.State == QuestState.Clear && quest.QuestData.clearNPCID == this.id))
                     return quest;
             }
             return null;
