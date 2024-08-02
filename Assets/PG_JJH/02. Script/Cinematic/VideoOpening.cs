@@ -46,12 +46,6 @@ namespace JJH
             }
             else
             {
-                /*renderTexture = new RenderTexture(1920, 1080, 0);
-                renderTexture.Create();
-                // VideoPlayer의 TargetTexture를 생성한 RenderTexture로 변경
-                videoPlayer.targetTexture = renderTexture;
-                displayObject.GetComponent<Renderer>().material.mainTexture = renderTexture;*/
-
                 gameObject.transform.parent = playerPos.transform;
                 gameObject.transform.localPosition = new Vector3(0, 0, 7f);
                 gameObject.transform.localRotation = Quaternion.Euler(90, 180, 0);
@@ -68,7 +62,7 @@ namespace JJH
 
             // Json save 로 영상 다시 안 틀기.
             Manager.PlayableData.CinematicData.isOpening = true; // true로 값 변경 
-            // Manager.PlayableData.SaveCineData(); --> 일단 영상 확인 계속 해야 하니까 주석처리 해놓고 나중에풀기 
+            Manager.PlayableData.SaveCineData();  // 일단 영상 확인 계속 해야 하니까 주석처리 해놓고 나중에풀기 
             Manager.Scene.LoadScene("Lobby");
         }
 
