@@ -20,9 +20,6 @@ public class Door : XRSocketInteractor
     [SerializeField]
     int questID = 1510010;
 
-    [Tooltip("비활성화 할 오브젝트")]
-    [SerializeField]
-    GameObject[] activeObject;
 
     protected override void OnEnable()
     {
@@ -30,19 +27,12 @@ public class Door : XRSocketInteractor
 
         if (!Manager.Quest.QuestDic.ContainsKey(questID))
             return;
-
-        if (Manager.Quest.QuestDic[questID].State == QuestState.Complete || Manager.Quest.QuestDic[questID].State == QuestState.Clear)
+        //열쇠를 이미 사용했으면
+        if (Manager.PlayableData.itemInfoDataDic[openKeyID].isClear)
         {
-            Debug.Log(123123);
-            //이미 클리어했다면 문을 열고, 비활성화할 오브젝트 세팅
+            //이미 클리어했다면 문을 열기
             if (rb != null) rb.isKinematic = false;
-            if (activeObject.Length != 0)
-            {
-                for(int i = 0; i < activeObject.Length; i++)
-                {
-                    activeObject[i].SetActive(false);
-                }
-            }
+            transform.parent.rotation = Quaternion.Euler(0, 180, 0);
         }
     }
 
@@ -53,7 +43,6 @@ public class Door : XRSocketInteractor
         //맞는 아이템이 아니면 셀렉트 취소
         if (args.interactableObject.transform.GetComponent<ItemObject>().ItemID != openKeyID)
         {
-            Debug.Log(123);
             this.interactionManager.SelectExit(args.interactorObject, args.interactableObject);
         }
         else
@@ -62,6 +51,9 @@ public class Door : XRSocketInteractor
             if (rb != null) rb.isKinematic = false;
 
             args.interactableObject.transform.GetComponent<Collider>().enabled = false;
+
+            //인벤토리에서 열쇠사용완료..
+            Manager.Item.UseSuccessItem(openKeyID);
         }
     }
 }
