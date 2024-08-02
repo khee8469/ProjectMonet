@@ -34,9 +34,9 @@ public class MainCameraController : MonoBehaviour
 
         outliner = GetComponent<Outliner>();
         // 카메라의 아웃라인 효과 크게 만들기 
-        outliner.BlurShift = 2f;
-        outliner.DilateShift = 2f;
-        outliner.DilateIterations = 2;
+        outliner.BlurShift = 1.5f;
+        outliner.DilateShift = 1.5f;
+        outliner.DilateIterations = 1;
 
     }
 
