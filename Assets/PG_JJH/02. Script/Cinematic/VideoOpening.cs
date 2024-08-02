@@ -28,6 +28,9 @@ namespace JJH
         [SerializeField]
         private PlayerPosition playerPos;
         
+        // 에셋번들도 시작 할 때 한 번만 다운 받기 때문에 
+        // 이것도 그냥 한 번만 해주기 인데
+
 
         private void Awake()
         {
@@ -41,6 +44,9 @@ namespace JJH
             // json 체크로 play 하거나 또는 바로 다음 씬 로딩 해주기.
             if(Manager.PlayableData.CinematicData.isOpening == true)
             {
+                // 씬 로딩은 에셋 번들 쪽에서 해주는거임 . 
+                // 대신 영상을 보여주지는 않음. 
+
                 gameObject.SetActive(false); // 안보이게 없애주기 
                 Manager.Scene.LoadScene("Lobby");
             }
@@ -62,7 +68,7 @@ namespace JJH
 
             // Json save 로 영상 다시 안 틀기.
             Manager.PlayableData.CinematicData.isOpening = true; // true로 값 변경 
-            Manager.PlayableData.SaveCineData();  // 일단 영상 확인 계속 해야 하니까 주석처리 해놓고 나중에풀기 
+            // Manager.PlayableData.SaveCineData();  // 일단 영상 확인 계속 해야 하니까 주석처리 해놓고 나중에풀기 
             Manager.Scene.LoadScene("Lobby");
         }
 
