@@ -60,6 +60,8 @@ namespace Jc
         public const string LocalQuestData = "UserData/Quest_ListDT.csv";
         // Json Miniature 위치 데이터
         public const string LocalMiniatureData = "UserData/MiniatureDT.csv";
+        // Json Cinematic 데이터
+        public const string LocalCinematicData = "UserData/CinematicData.txt";
     }
 
     public static class ResourcesPath

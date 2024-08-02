@@ -61,9 +61,10 @@ namespace JJH
             }
         }
 
+        // 문제가 없다가 왜 문제가 생기지? 
         public void MyDestroy()
         {
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
 
 

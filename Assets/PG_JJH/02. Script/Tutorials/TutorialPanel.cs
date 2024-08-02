@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using JJH;
+using Jc;
 
 namespace JJH
 {
@@ -39,7 +41,7 @@ namespace JJH
             ShowPage(currentPageIndex);
             if (playerTr != null)
             {
-                gameObject.transform.parent = playerTr.transform;
+                gameObject.transform.SetParent(playerTr.transform);
                 gameObject.transform.localPosition = new Vector3(0, 0, 1.5f);
                 gameObject.transform.localRotation = Quaternion.identity;
             }
@@ -48,7 +50,7 @@ namespace JJH
         {
             if (playerTr != null)
             {
-                gameObject.transform.parent = this.transform;
+                gameObject.transform.SetParent(null);
                 gameObject.SetActive(false);
                 currentPageIndex = 0; // 첫 페이지로 돌려주기.
                 text.text = "다음";

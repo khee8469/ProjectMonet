@@ -97,8 +97,10 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
-  m_LightingSettings: {fileID: 1243274029}
+  m_LightingDataAsset: {fileID: 112000000, guid: 5ac12c50e2041a14eaac1dc49da20aec,
+    type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: b85c2eaa30100494cbbfa3f5981392c8,
+    type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -422,6 +424,11 @@ PrefabInstance:
       propertyPath: drawingCompleteManager
       value: 
       objectReference: {fileID: 1468369437}
+    - target: {fileID: 3047742662001120245, guid: aa4932b077d412549a17efd1f4eed182,
+        type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3439460725543135845, guid: aa4932b077d412549a17efd1f4eed182,
         type: 3}
       propertyPath: pen
@@ -442,6 +449,11 @@ PrefabInstance:
       propertyPath: drawingCompleteManager
       value: 
       objectReference: {fileID: 1468369437}
+    - target: {fileID: 3445586716814622249, guid: aa4932b077d412549a17efd1f4eed182,
+        type: 3}
+      propertyPath: distance
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3445586716814622249, guid: aa4932b077d412549a17efd1f4eed182,
         type: 3}
       propertyPath: unLockController
@@ -997,7 +1009,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &81767706
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -1089,6 +1101,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5704161983367508274, guid: 3cc9f83356141db4bbdb4ff95060a890,
         type: 3}
+      propertyPath: isSingleGrab
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704161983367508274, guid: 3cc9f83356141db4bbdb4ff95060a890,
+        type: 3}
       propertyPath: SpawnPosition
       value: 
       objectReference: {fileID: 124873645}
@@ -1101,6 +1118,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_UseDynamicAttach
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5995922449076401950, guid: 3cc9f83356141db4bbdb4ff95060a890,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 0.16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2936,8 +2958,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.096434936, y: 0.0027544703, z: 0.12272394}
-  m_Center: {x: 0.027124992, y: -0.008141247, z: -0.030221792}
+  m_Size: {x: 0.096434936, y: 0.010762694, z: 0.12272394}
+  m_Center: {x: 0.027124992, y: -0.0112079065, z: -0.030221792}
 --- !u!54 &337646863
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3118,7 +3140,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -4654,6 +4676,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: VR
       objectReference: {fileID: 0}
+    - target: {fileID: 3170117524373123758, guid: 85f62ae489149e14893cca4524a7e784,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3170117524373123758, guid: 85f62ae489149e14893cca4524a7e784,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.000000016763806
+      objectReference: {fileID: 0}
     - target: {fileID: 3706846318943314075, guid: 85f62ae489149e14893cca4524a7e784,
         type: 3}
       propertyPath: TutorialPanel.Array.data[0]
@@ -4762,7 +4794,7 @@ PrefabInstance:
     - target: {fileID: 8313518568061495949, guid: 85f62ae489149e14893cca4524a7e784,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8781662082602829874, guid: 85f62ae489149e14893cca4524a7e784,
         type: 3}
@@ -5217,7 +5249,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &553841891
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -5642,7 +5674,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -5704,7 +5736,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.100000024, y: 0.10000002, z: 0.2}
+  m_Size: {x: 0.100000024, y: 0.16, z: 0.2}
   m_Center: {x: 0.000000004327601, y: 0, z: 0.055873547}
 --- !u!1 &581839936 stripped
 GameObject:
@@ -5975,6 +6007,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1060976967258861187, guid: bb612e4aebaaa784d96e8c69252c55f5,
         type: 3}
+      propertyPath: isSingleGrab
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1060976967258861187, guid: bb612e4aebaaa784d96e8c69252c55f5,
+        type: 3}
       propertyPath: SpawnPosition
       value: 
       objectReference: {fileID: 593099415}
@@ -6047,6 +6084,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2691276961287172679, guid: bb612e4aebaaa784d96e8c69252c55f5,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 0.16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7012,7 +7054,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &670407639
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -7078,8 +7120,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.52800053, y: 0.43580168, z: 6.81799}
-  m_Center: {x: 0.0011364926, y: 0.00019835363, z: -1.14709}
+  m_Size: {x: 0.8670489, y: 1.3857621, z: 6.817991}
+  m_Center: {x: -0.014839782, y: 0.035527907, z: -1.1470901}
 --- !u!1 &694285639
 GameObject:
   m_ObjectHideFlags: 0
@@ -7687,7 +7729,7 @@ PrefabInstance:
     - target: {fileID: 2938429471888621251, guid: 916d958e399451448a562b4c07cf099b,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.149
+      value: 0.084
       objectReference: {fileID: 0}
     - target: {fileID: 2938429471888621251, guid: 916d958e399451448a562b4c07cf099b,
         type: 3}
@@ -7697,7 +7739,7 @@ PrefabInstance:
     - target: {fileID: 2938429471888621251, guid: 916d958e399451448a562b4c07cf099b,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.192
+      value: 0.108
       objectReference: {fileID: 0}
     - target: {fileID: 2938429471888621251, guid: 916d958e399451448a562b4c07cf099b,
         type: 3}
@@ -7932,7 +7974,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -7994,7 +8036,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.100000024, y: 0.10000002, z: 0.2}
+  m_Size: {x: 0.100000024, y: 0.16, z: 0.2}
   m_Center: {x: 0.0000000068898474, y: 0, z: 0.055871043}
 --- !u!1 &750525690
 GameObject:
@@ -8443,7 +8485,7 @@ Transform:
   m_GameObject: {fileID: 842837417}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.30366972, z: -0, w: 0.9527773}
-  m_LocalPosition: {x: 0.559, y: 3.909296, z: 2.072}
+  m_LocalPosition: {x: 2.193, y: 2.335, z: 1.742}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8468,8 +8510,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1.0679332, y: 1.025781, z: 0.6634749}
+  m_Center: {x: 0.033966605, y: -0.21947211, z: 0.16826256}
 --- !u!114 &842837420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8484,6 +8526,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   colID: 0
   col: {fileID: 0}
+  questID: 1510004
 --- !u!1 &843899468 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4152814198249690655, guid: 916d958e399451448a562b4c07cf099b,
@@ -8643,6 +8686,11 @@ PrefabInstance:
       propertyPath: cover
       value: 
       objectReference: {fileID: 8614476120883415722}
+    - target: {fileID: 3554584469159309994, guid: d9870730c7bfdf8458976eb0371fd763,
+        type: 3}
+      propertyPath: distance
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3554584469159309994, guid: d9870730c7bfdf8458976eb0371fd763,
         type: 3}
       propertyPath: unLockController
@@ -9127,7 +9175,7 @@ Transform:
   m_GameObject: {fileID: 907323025}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.30366972, z: -0, w: 0.9527773}
-  m_LocalPosition: {x: 0.559, y: 3.909296, z: 2.072}
+  m_LocalPosition: {x: -1.705, y: 2.266, z: -2.976}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9152,8 +9200,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 0.87929773, z: 0.86190796}
+  m_Center: {x: 3.2548497e-10, y: -0.060351133, z: -0.06904592}
 --- !u!114 &907323028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9168,6 +9216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   colID: 1
   col: {fileID: 0}
+  questID: 1510007
 --- !u!1001 &915062145
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9296,8 +9345,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.69, y: 0.68, z: 6.8477545}
-  m_Center: {x: 0.0011358008, y: 0.0001983662, z: -0.92233884}
+  m_Size: {x: 1.6806974, y: 1.2897302, z: 6.847755}
+  m_Center: {x: 0.08020719, y: 0.30506662, z: -0.92233896}
 --- !u!23 &927808079
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -9458,7 +9507,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 0
   m_VelocityDamping: 1
   m_VelocityScale: 1
   m_AngularVelocityDamping: 1
@@ -9501,7 +9550,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -9778,7 +9827,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &993085996
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -9822,7 +9871,7 @@ PrefabInstance:
     - target: {fileID: 4630144587310335154, guid: 13135d6ffe0e90745803d7bf45ce1c70,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.028
+      value: -0.038
       objectReference: {fileID: 0}
     - target: {fileID: 4630144587310335154, guid: 13135d6ffe0e90745803d7bf45ce1c70,
         type: 3}
@@ -9832,7 +9881,7 @@ PrefabInstance:
     - target: {fileID: 4630144587310335154, guid: 13135d6ffe0e90745803d7bf45ce1c70,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.035
+      value: -0.05
       objectReference: {fileID: 0}
     - target: {fileID: 4630144587310335154, guid: 13135d6ffe0e90745803d7bf45ce1c70,
         type: 3}
@@ -9970,8 +10019,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2, y: 0.2, z: 0.3}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.15, y: 0.2, z: 0.25}
+  m_Center: {x: 0, y: 0, z: 0.06}
 --- !u!114 &1036590495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10125,7 +10174,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -10948,7 +10997,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -11013,8 +11062,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.101674214, y: 0.0064361244, z: 0.13747825}
-  m_Center: {x: 0.03298222, y: -0.006300389, z: -0.027246688}
+  m_Size: {x: 0.101674214, y: 0.010510914, z: 0.13747825}
+  m_Center: {x: 0.03298222, y: -0.0068285177, z: -0.02724669}
 --- !u!114 &1169286450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11947,70 +11996,6 @@ Transform:
   - {fileID: 1485619300}
   m_Father: {fileID: 1099852306}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!850595691 &1243274029
-LightingSettings:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 6
-  m_GIWorkflowMode: 1
-  m_EnableBakedLightmaps: 1
-  m_EnableRealtimeLightmaps: 0
-  m_RealtimeEnvironmentLighting: 1
-  m_BounceScale: 1
-  m_AlbedoBoost: 1
-  m_IndirectOutputScale: 1
-  m_UsingShadowmask: 1
-  m_BakeBackend: 1
-  m_LightmapMaxSize: 1024
-  m_BakeResolution: 40
-  m_Padding: 2
-  m_LightmapCompression: 3
-  m_AO: 0
-  m_AOMaxDistance: 1
-  m_CompAOExponent: 1
-  m_CompAOExponentDirect: 0
-  m_ExtractAO: 0
-  m_MixedBakeMode: 2
-  m_LightmapsBakeMode: 1
-  m_FilterMode: 1
-  m_LightmapParameters: {fileID: 15204, guid: 0000000000000000f000000000000000, type: 0}
-  m_ExportTrainingData: 0
-  m_TrainingDataDestination: TrainingData
-  m_RealtimeResolution: 2
-  m_ForceWhiteAlbedo: 0
-  m_ForceUpdates: 0
-  m_FinalGather: 0
-  m_FinalGatherRayCount: 256
-  m_FinalGatherFiltering: 1
-  m_PVRCulling: 1
-  m_PVRSampling: 1
-  m_PVRDirectSampleCount: 32
-  m_PVRSampleCount: 512
-  m_PVREnvironmentSampleCount: 256
-  m_PVREnvironmentReferencePointCount: 2048
-  m_LightProbeSampleCountMultiplier: 4
-  m_PVRBounces: 2
-  m_PVRMinBounces: 2
-  m_PVREnvironmentImportanceSampling: 1
-  m_PVRFilteringMode: 1
-  m_PVRDenoiserTypeDirect: 1
-  m_PVRDenoiserTypeIndirect: 1
-  m_PVRDenoiserTypeAO: 1
-  m_PVRFilterTypeDirect: 0
-  m_PVRFilterTypeIndirect: 0
-  m_PVRFilterTypeAO: 0
-  m_PVRFilteringGaussRadiusDirect: 1
-  m_PVRFilteringGaussRadiusIndirect: 5
-  m_PVRFilteringGaussRadiusAO: 2
-  m_PVRFilteringAtrousPositionSigmaDirect: 0.5
-  m_PVRFilteringAtrousPositionSigmaIndirect: 2
-  m_PVRFilteringAtrousPositionSigmaAO: 1
-  m_PVRTiledBaking: 0
-  m_NumRaysToShootPerTexel: -1
-  m_RespectSceneVisibilityWhenBakingGI: 0
 --- !u!114 &1252798709 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3215181904454332582, guid: a9b7a7f44e8017b46a9ca2df0fc7aff8,
@@ -12096,27 +12081,27 @@ PrefabInstance:
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Size.y
-      value: 2.9837008
+      value: 2.804043
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Size.z
-      value: 0.59462076
+      value: 0.59461987
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Center.x
-      value: -0.052156594
+      value: -0.052165493
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Center.y
-      value: -1.5131216
+      value: -1.6029505
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Center.z
-      value: 1.7004186
+      value: 1.7004168
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
@@ -12310,12 +12295,12 @@ PrefabInstance:
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Size.x
-      value: 2.220496
+      value: 3.4528978
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Size.y
-      value: 2.7923312
+      value: 2.7452621
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
@@ -12325,17 +12310,17 @@ PrefabInstance:
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Center.x
-      value: 0.5601724
+      value: 0.7781689
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Center.y
-      value: -1.3244731
+      value: -1.3480076
       objectReference: {fileID: 0}
     - target: {fileID: 2197023552571771413, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
       propertyPath: m_Center.z
-      value: 2.8949327
+      value: 2.8949308
       objectReference: {fileID: 0}
     - target: {fileID: 4021487838176017004, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
         type: 3}
@@ -13457,7 +13442,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -13519,7 +13504,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.100000024, y: 0.10000002, z: 0.2}
+  m_Size: {x: 0.100000024, y: 0.16, z: 0.2}
   m_Center: {x: 0.000000019814058, y: 0, z: 0.06765909}
 --- !u!1 &1462004512
 GameObject:
@@ -13990,7 +13975,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1499142596
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -14452,7 +14437,7 @@ PrefabInstance:
     - target: {fileID: 4272773277607587367, guid: ff0c03341b722014ab115a477c83c6ce,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.092
+      value: 0.025
       objectReference: {fileID: 0}
     - target: {fileID: 4272773277607587367, guid: ff0c03341b722014ab115a477c83c6ce,
         type: 3}
@@ -14462,7 +14447,7 @@ PrefabInstance:
     - target: {fileID: 4272773277607587367, guid: ff0c03341b722014ab115a477c83c6ce,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.117
+      value: 0.03
       objectReference: {fileID: 0}
     - target: {fileID: 4272773277607587367, guid: ff0c03341b722014ab115a477c83c6ce,
         type: 3}
@@ -14585,8 +14570,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2, y: 0.2, z: 0.3}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.15, y: 0.2, z: 0.25}
+  m_Center: {x: 0, y: 0, z: 0.06}
 --- !u!114 &1554195418
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14740,7 +14725,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -15208,7 +15193,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1602842809
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -15251,7 +15236,7 @@ Transform:
   m_GameObject: {fileID: 1606686054}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.30366972, z: -0, w: 0.9527773}
-  m_LocalPosition: {x: 0.559, y: 3.909296, z: 2.072}
+  m_LocalPosition: {x: 4.252, y: 2.404, z: -0.053}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15276,8 +15261,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1.0074128, z: 0.61499345}
+  m_Center: {x: -6.9769746e-10, y: -0.26559204, z: 0.19250315}
 --- !u!114 &1606686057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15292,6 +15277,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   colID: 2
   col: {fileID: 0}
+  questID: 1510014
 --- !u!1 &1612792541
 GameObject:
   m_ObjectHideFlags: 0
@@ -15383,8 +15369,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.52800053, y: 0.62, z: 6.9987745}
-  m_Center: {x: 0.001136242, y: 0.0001983701, z: -0.84680986}
+  m_Size: {x: 1.6584603, y: 1.0736469, z: 6.998774}
+  m_Center: {x: 0.057214007, y: 0.22702317, z: -0.8468099}
 --- !u!23 &1627678095
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -15545,7 +15531,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 0
   m_VelocityDamping: 1
   m_VelocityScale: 1
   m_AngularVelocityDamping: 1
@@ -15588,7 +15574,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -16627,8 +16613,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2, y: 0.2, z: 0.3}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.15, y: 0.2, z: 0.25}
+  m_Center: {x: 0, y: 0, z: 0.06}
 --- !u!114 &1704077488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16782,7 +16768,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -17562,7 +17548,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -17624,7 +17610,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.100000024, y: 0.10000002, z: 0.2}
+  m_Size: {x: 0.100000024, y: 0.16, z: 0.2}
   m_Center: {x: 0.000000008433744, y: 0, z: 0.067709595}
 --- !u!1 &1760035016
 GameObject:
@@ -18562,10 +18548,20 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6232819980753852743, guid: 8fa63841dadd85c41bc2282194d17a93,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 0.16
+      objectReference: {fileID: 0}
     - target: {fileID: 8288257615396472663, guid: 8fa63841dadd85c41bc2282194d17a93,
         type: 3}
       propertyPath: paintItemID
       value: 1420006
+      objectReference: {fileID: 0}
+    - target: {fileID: 8288257615396472663, guid: 8fa63841dadd85c41bc2282194d17a93,
+        type: 3}
+      propertyPath: isSingleGrab
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8288257615396472663, guid: 8fa63841dadd85c41bc2282194d17a93,
         type: 3}
@@ -19172,7 +19168,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -19237,8 +19233,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.09023762, y: 0.0037050024, z: 0.13561857}
-  m_Center: {x: 0.027263887, y: -0.0076658614, z: -0.026316443}
+  m_Size: {x: 0.09023762, y: 0.009822011, z: 0.13561857}
+  m_Center: {x: 0.02726389, y: -0.007528007, z: -0.026316442}
 --- !u!114 &1932738206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20513,7 +20509,7 @@ Transform:
   m_GameObject: {fileID: 6183549310000239574}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.13, y: 0.547, z: -0.3}
+  m_LocalPosition: {x: -0.13, y: 0.547, z: -0.53}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21131,8 +21127,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.2898874, y: 2.9915123, z: 2.0722811}
-  m_Center: {x: 0.043845557, y: -1.4428954, z: 2.1823673}
+  m_Size: {x: 2.9724061, y: 2.852815, z: 2.1596901}
+  m_Center: {x: 0.31011894, y: -1.5122441, z: 1.7855}
 --- !u!1 &2205708086954511907
 GameObject:
   m_ObjectHideFlags: 0
@@ -21690,6 +21686,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: TutorialPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 5249500942994545675, guid: d4c839d82ec0d8541961794946109302,
+        type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 0c97bc226b1fba44cb3257ca807796fa, type: 2}
     - target: {fileID: 5723900383195948288, guid: d4c839d82ec0d8541961794946109302,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -22636,7 +22637,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5814570441300156950
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -22761,6 +22762,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1726554920}
     m_Modifications:
+    - target: {fileID: 146859264794186878, guid: 0192a1584fbe31946a11be62a5e551d7,
+        type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4255815730532096144, guid: 0192a1584fbe31946a11be62a5e551d7,
         type: 3}
       propertyPath: pen
@@ -22866,6 +22872,11 @@ PrefabInstance:
       propertyPath: cover
       value: 
       objectReference: {fileID: 1656070724}
+    - target: {fileID: 7359191003048057380, guid: 0192a1584fbe31946a11be62a5e551d7,
+        type: 3}
+      propertyPath: distance
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7359191003048057380, guid: 0192a1584fbe31946a11be62a5e551d7,
         type: 3}
       propertyPath: unLockController
@@ -23432,7 +23443,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7153514281637787892
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -23646,7 +23657,7 @@ MonoBehaviour:
   m_SnapToColliderVolume: 1
   m_ReinitializeDynamicAttachEverySingleGrab: 1
   m_AttachEaseInTime: 0.15
-  m_MovementType: 2
+  m_MovementType: 0
   m_VelocityDamping: 1
   m_VelocityScale: 1
   m_AngularVelocityDamping: 1
@@ -23689,7 +23700,7 @@ MonoBehaviour:
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
   grabType: 0
-  isSingleGrab: 1
+  isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
   grabDistance: 0
@@ -24357,6 +24368,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1335587075326134428, guid: 7389f22bd42077240b0ae43f9c99d5fa,
         type: 3}
+      propertyPath: distance
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1335587075326134428, guid: 7389f22bd42077240b0ae43f9c99d5fa,
+        type: 3}
       propertyPath: SceneName
       value: Stage_4
       objectReference: {fileID: 0}
@@ -24507,7 +24523,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8161490411987541902
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -24815,7 +24831,7 @@ MeshRenderer:
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &8352354330393736780
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -25064,7 +25080,7 @@ GameObject:
   m_IsActive: 1
 --- !u!114 &8719725838632618910
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -25091,7 +25107,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8762235166726514944
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -25122,7 +25138,7 @@ GameObject:
   m_IsActive: 1
 --- !u!114 &8795521528317529906
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -25414,7 +25430,7 @@ MeshRenderer:
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &9118889661591677532
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 2
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
@@ -25465,7 +25481,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

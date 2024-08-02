@@ -49,13 +49,14 @@ public class FinishedDraw : MonoBehaviour
         if (number == drawID)
         {
             Color color = spriteRenderer.color;
-            Debug.Log("이벤트의 if문 내부 진입");
             color.a = 1f; // 1로 돌려주기.
             spriteRenderer.color = color; //구조체라 다시 대입 필요
             QuestComplete(CompleteQuestID);  // 해당하는 그림이 알파 업 될 때 해당 퀘스트도 진행 상태로 변경해주기.
 
         }
     }
+
+    // 색칠하기 퀘스트를 clear 상태로 바꿔준다. 
     public void QuestComplete(int questID)
     {
         if (questID < 1)
