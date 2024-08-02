@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using UnityEngine.XR.Content.Interaction;
+using UnityEngine.XR.Interaction;
 using UnityEngine.XR.Interaction.Toolkit;
 
 namespace JJH

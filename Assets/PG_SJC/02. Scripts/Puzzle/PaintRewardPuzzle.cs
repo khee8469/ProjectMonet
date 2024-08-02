@@ -14,8 +14,11 @@ namespace Jc
 
             // 아이템 획득
             Manager.Item.GetItem(paintItemID, false);
-            //보상아이템 토스트 텍스트 출력
-            Manager.UI.OpenToast("물감");
+            if(initSetting)
+            {
+                //보상아이템 토스트 텍스트 출력
+                Manager.UI.OpenToast("물감");
+            }
         }
     }
 }
