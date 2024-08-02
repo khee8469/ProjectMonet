@@ -1,10 +1,11 @@
 using Jc;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.XR.Content.Interaction;
 
 namespace JJH
 {
-    public class LightPanelButton : CustomButton, /*IPuzzleable,*/ IInteractable
+    public class LightPanelButton : XRPushButton, /*IPuzzleable,*/ IInteractable
     {
 
         public enum Direction
