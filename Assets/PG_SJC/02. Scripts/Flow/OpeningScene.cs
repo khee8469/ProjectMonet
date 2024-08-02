@@ -5,11 +5,17 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.AddressableAssets;
 using System.Linq;
+using JJH;
+using UnityEngine.Video;
 
 namespace Jc
 {
     public class OpeningScene : MonoBehaviour
     {
+        [Header("비디오 플레이어")]
+        [SerializeField]
+        private VideoOpening video;
+
         [Header("UI 세팅")]
         [SerializeField]
         private TextMeshProUGUI titleTxt;
@@ -31,6 +37,8 @@ namespace Jc
         private AssetLabelReference environmentLabel;
         [SerializeField]
         private AssetLabelReference objectLabel;
+        [SerializeField]
+        private AssetLabelReference videoLabel;
 
         private long patchSize;
         private Dictionary<string, long> patchMap = new Dictionary<string, long>();
@@ -52,18 +60,26 @@ namespace Jc
                 yield break;
 
             titleTxt.text = "업데이트 진행중";
+
+            yield return PatchVideo();
             yield return PatchFiles();
         }
         #region 다운로드 체크
         IEnumerator CheckUpdate()
         {
-            List<string> labels = new List<string>() { itemLabel.labelString, environmentLabel.labelString, objectLabel.labelString };
+            List<string> labels = new List<string>() 
+            { 
+                itemLabel.labelString,
+                environmentLabel.labelString,
+                objectLabel.labelString,
+                videoLabel.labelString
+            };
 
             foreach (string label in labels)
             {
                 var handle = Addressables.GetDownloadSizeAsync(label);
                 yield return handle;
-
+                Debug.Log(handle.Result);
                 patchSize += handle.Result;
             }
 
@@ -113,16 +129,44 @@ namespace Jc
         #endregion
 
         #region 다운로드
+
+        IEnumerator PatchVideo()
+        {
+            // 비디오 에셋 로드 후 바로 플레이
+            string label = videoLabel.labelString;
+            var videoHandle = Addressables.GetDownloadSizeAsync(label);
+            yield return videoHandle;
+
+            patchMap.Add(label, 0);
+            var handle = Addressables.DownloadDependenciesAsync(label, false);
+
+            while (!handle.IsDone)
+            {
+                patchMap[label] = handle.GetDownloadStatus().DownloadedBytes;
+                yield return new WaitForEndOfFrame();
+            }
+
+            video.LoadVideo();
+
+            patchMap[label] = handle.GetDownloadStatus().TotalBytes;
+            Addressables.Release(handle);
+        }
+
         IEnumerator PatchFiles()
         {
-            List<string> labels = new List<string>() { itemLabel.labelString, environmentLabel.labelString, objectLabel.labelString };
+            List<string> labels = new List<string>()
+            {
+                itemLabel.labelString,
+                environmentLabel.labelString,
+                objectLabel.labelString
+            };
 
             foreach (string label in labels)
             {
                 var handle = Addressables.GetDownloadSizeAsync(label);
                 yield return handle;
-
-                if(handle.Result != decimal.Zero)
+                
+                if (handle.Result != decimal.Zero)
                 {
                     StartCoroutine(DownLoadLabel(label));
                 }
@@ -158,6 +202,12 @@ namespace Jc
 
                 if(total == patchSize)
                 {
+                    // 오디오 플레이 체크
+                    while (!video.isEnd)
+                    {
+                        yield return new WaitForSeconds(0.1f);
+                    }
+
                     yield return FakeLoading(2f);
                     titleTxt.text = "게임에 입장합니다.";
                     yield return new WaitForSeconds(0.5f);
@@ -183,6 +233,8 @@ namespace Jc
             }
 
             yield return FadeRoutine();
+
+            yield return null;
         }
 
         IEnumerator FadeRoutine()

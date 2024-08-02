@@ -1,4 +1,7 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.Video;
 
 namespace JJH
@@ -10,11 +13,12 @@ namespace JJH
         // 오프닝 씬 로딩 루틴에서 이거 추가해서 돌리는거 나쁘지 않긴 한데
         // 1920  x 1080 사이즈 맞춰주기 
 
-        private VideoPlayer videoPlayer;
+        public VideoPlayer videoPlayer;
 
         [Tooltip("비디오 끝 난 상황 체크 -> true면 끝 ")]
         public bool isEnd = false;
 
+        public string videoAssetName;
         // 에셋번들도 시작 할 때 한 번만 다운 받기 때문에 
         // 이것도 그냥 한 번만 해주기 인데
 
@@ -22,19 +26,25 @@ namespace JJH
         {
             videoPlayer = GetComponent<VideoPlayer>();
         }
-
-        private void Start()
+        public void LoadVideo()
+        {
+            Addressables.LoadAssetAsync<VideoClip>(videoAssetName).Completed +=
+            (AsyncOperationHandle<VideoClip> handle) =>
+            {
+                videoPlayer.clip = handle.Result;
+                PlayVideo();
+            };
+        }
+        private void PlayVideo()
         {
             gameObject.transform.parent = Camera.main.transform;
-            //gameObject.transform.position = Camera.main.transform.position + Camera.main.transform.forward * 9f; // 카메라 앞에 위치시키기
 
-            gameObject.transform.localPosition = new Vector3(0, 0, 9f);
+            gameObject.transform.localPosition = new Vector3(0, 1f, 13f);
             gameObject.transform.localRotation = Quaternion.Euler(90, 180, 0);
             gameObject.transform.SetParent(null);
-            if (videoPlayer.clip.name == "Ending") // 엔딩은 씬 넘어가면 자동재생.
-            {
-                videoPlayer.Play();                
-            }
+
+            videoPlayer.Play();
+
             // 비디오가 끝났을 때 진행될 이벤트 
             videoPlayer.loopPointReached += VideoEnd;
         }
