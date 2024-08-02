@@ -53,7 +53,7 @@ namespace JJH
                 displayObject.GetComponent<Renderer>().material.mainTexture = renderTexture;*/
 
                 gameObject.transform.parent = playerPos.transform;
-                gameObject.transform.localPosition = new Vector3(0, 0, 5f);
+                gameObject.transform.localPosition = new Vector3(0, 0, 7f);
                 gameObject.transform.localRotation = Quaternion.Euler(90, 180, 0);
 
                 videoPlayer.Play();
