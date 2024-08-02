@@ -50,7 +50,7 @@ namespace JJH
         {
             if (playerTr != null)
             {
-                gameObject.transform.parent = this.transform;
+                gameObject.transform.parent = null; 
                 gameObject.SetActive(false);
                 currentPageIndex = 0; // 첫 페이지로 돌려주기.
                 text.text = "다음";
