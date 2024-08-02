@@ -26,10 +26,12 @@ namespace JJH
         private void Start()
         {
             gameObject.transform.parent = Camera.main.transform;
-            gameObject.transform.localPosition = new Vector3(0, 0, 7f);
-            gameObject.transform.localRotation = Quaternion.Euler(90, 180, 0);
+            //gameObject.transform.position = Camera.main.transform.position + Camera.main.transform.forward * 9f; // 카메라 앞에 위치시키기
 
-            if(videoPlayer.clip.name == "Ending") // 엔딩은 씬 넘어가면 자동재생.
+            gameObject.transform.localPosition = new Vector3(0, 0, 9f);
+            gameObject.transform.localRotation = Quaternion.Euler(90, 180, 0);
+            gameObject.transform.SetParent(null);
+            if (videoPlayer.clip.name == "Ending") // 엔딩은 씬 넘어가면 자동재생.
             {
                 videoPlayer.Play();                
             }
