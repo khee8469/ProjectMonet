@@ -29,6 +29,9 @@ namespace Jc
         public List<int> QuestIDList { get { return questIDList; } }
 
         [SerializeField]
+        protected List<int> narrationChangeQuestIDs = new List<int>();  // 기본 나레이션 변경 퀘스트 ID
+
+        [SerializeField]
         protected List<int> basicNarrations = new List<int>();       // 기본 나레이션 ID
         public List<int> BasicNarrations { get { return basicNarrations; } }
 
@@ -71,6 +74,12 @@ namespace Jc
         protected virtual void Start()
         {
             LoadData();
+            for (int i = 0; i < narrationChangeQuestIDs.Count; i++)
+            {
+                StartCoroutine(Extension.ActionDelay(0.5f, () => Manager.Quest.QuestDic[narrationChangeQuestIDs[i]].OnClearQuest += BasicNarrationSetting));
+            }
+
+            StartCoroutine(Extension.ActionDelay(0.5f, () => BasicNarrationInitSetting()));
         }
 
         /// <summary>
@@ -101,10 +110,36 @@ namespace Jc
             basicNarrations = Manager.Data.NarrationBundleDic[npcData.narrationBundleID[basicNarrationIndex]];
         }
 
-        // 퍼즐/퀘스트를 통한 기본 나레이션 변경
-        public void NextBasicNarration()
+
+        // 기본 나레이션 초기 세팅
+        public void BasicNarrationInitSetting()
         {
-            basicNarrationIndex++;
+            for (int i = 0; i < narrationChangeQuestIDs.Count; i++)
+            {
+                int id = narrationChangeQuestIDs[i];
+                if (!Manager.Quest.QuestDic.ContainsKey(id))
+                {
+                    Debug.Log($" NPC{npcData.npcName} BasicNarrationSetting Error : {id}에 해당하는 퀘스트가 존재하지 않습니다.");
+                    break;
+                }
+                else if(Manager.Quest.QuestDic[id].State == QuestState.Complete)
+                {
+                    basicNarrationIndex = i + 1;
+                }
+            }
+        }
+        // 퍼즐/퀘스트를 통한 기본 나레이션 변경
+        public void BasicNarrationSetting(Quest quest)
+        {
+            for (int i = 0; i < narrationChangeQuestIDs.Count; i++)
+            {
+                if (narrationChangeQuestIDs[i] == quest.QuestID)
+                {
+                    basicNarrationIndex = i + 1;
+                    break;
+                }
+            }
+
             if (!Manager.Data.NarrationBundleDic.ContainsKey(basicNarrationIndex)
                 || Manager.Data.NarrationBundleDic[basicNarrationIndex].Count < 1)
             {
@@ -113,7 +148,6 @@ namespace Jc
             }
             basicNarrations = Manager.Data.NarrationBundleDic[npcData.narrationBundleID[basicNarrationIndex]];
         }
-
         public void HoverEnterNPC()
         {
             npcHoverAnim.SetBool(Manager.Param.OnFloating, true);
@@ -152,7 +186,7 @@ namespace Jc
                 Quest quest = Manager.Quest.GetQuest(questID);
 
                 // 현재 진행해줄 수 있는 퀘스트를 할당
-                if ((quest.State != QuestState.Complete && quest.State != QuestState.DisActive) 
+                if ((quest.State != QuestState.Complete && quest.State != QuestState.DisActive)
                     && ((quest.State == QuestState.Active || quest.State == QuestState.Proceed) && quest.QuestData.acceptNPCID == this.id)
                     || (quest.State == QuestState.Clear && quest.QuestData.clearNPCID == this.id))
                     return quest;
@@ -168,12 +202,12 @@ namespace Jc
                 removeTextRoutine = null;
             }
 
-            if(disableBuilboardRoutine != null)
+            if (disableBuilboardRoutine != null)
             {
                 StopCoroutine(disableBuilboardRoutine);
                 disableBuilboardRoutine = null;
             }
-            
+
 
             builboardUI.EnableBuilboard = true;
             dialogText.enabled = true;
@@ -238,13 +272,13 @@ namespace Jc
                 case QuestState.Clear:
                     // 수주 NPC와 완료 NPC가 다른 경우 
                     // 수주 NPC의 마지막 대사 진행
-                    if(currentQuest.QuestData.clearNPCID != id)
+                    if (currentQuest.QuestData.clearNPCID != id)
                     {
                         Debug.Log("마지막 대사 출력");
                         // 대화 진행
                         // 플로팅 애니메이션
                         floatingAnim.Play("OnFloating");
-                        dialogText.text = currentQuest.receiveNarrations[currentQuest.receiveNarrations.Count-1].text;
+                        dialogText.text = currentQuest.receiveNarrations[currentQuest.receiveNarrations.Count - 1].text;
 
                         removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
                         removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
@@ -287,7 +321,6 @@ namespace Jc
                     break;
             }
         }
-
         private void OnTriggerEnter(Collider other)
         {
             // 아이템과 트리거된 경우
