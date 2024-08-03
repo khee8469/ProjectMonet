@@ -84,6 +84,8 @@ namespace JJH
         public override IEnumerator LoadEnvironment()
         {
             yield return envRef.InstantiateAsync();
+
+            
         }
 
         private void ChangeFeature(bool isEnabled)
