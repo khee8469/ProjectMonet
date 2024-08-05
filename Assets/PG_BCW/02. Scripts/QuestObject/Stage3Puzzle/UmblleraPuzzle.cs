@@ -30,6 +30,13 @@ public class UmblleraPuzzle : InteractObject, IPuzzleable
     [SerializeField]
     GameObject umblleraWoman;
 
+    [Tooltip("양산 잡는 사운드")]
+    [SerializeField]
+    int onSound = 5200039;
+    [Tooltip("양산 놓는 사운드")]
+    [SerializeField]
+    int offSound = 5200040;
+
     // 시작위치 저장용
     Vector3 startPosition;
     Quaternion startRotation;
@@ -74,6 +81,9 @@ public class UmblleraPuzzle : InteractObject, IPuzzleable
         base.OnSelectEntering(args);
         startPosition = transform.localPosition;
         startRotation = transform.localRotation;
+
+        //사운드
+        Manager.Sound.PlaySFX(onSound);
     }
 
     protected override void OnSelectExiting(SelectExitEventArgs args)
@@ -98,6 +108,9 @@ public class UmblleraPuzzle : InteractObject, IPuzzleable
             transform.position = hit.point;
             UpdatePuzzleManager(puzzleManager, puzzleIndex);
             if (umblleraCollider != null) umblleraCollider.enabled = false;
+
+            //사운드
+            Manager.Sound.PlaySFX(offSound);
         }
     }
 

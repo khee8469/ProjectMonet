@@ -15,6 +15,10 @@ public class ModalityManager : UnityEngine.XR.Interaction.Toolkit.XRController
     [SerializeField]
     XRInputModalityManager xRInputModalityManager;
 
+    [Tooltip("핸드트래킹 모드 진입 사운드")]
+    [SerializeField]
+    int handTrakingSoundID = 5100011;
+
     //true일때 컨트롤러 추적을 하지않아 컨트롤러를 흔들어도 핸드트래킹을 유지
     private bool isHandTracking = false;
 
@@ -34,12 +38,14 @@ public class ModalityManager : UnityEngine.XR.Interaction.Toolkit.XRController
             xRInputModalityManager.trackedHandModeStarted.AddListener(SetHandTrackingOn);
             xRInputModalityManager.trackedHandModeEnded.AddListener(SetHandTrackingOff);
         }
-
     }
 
     public void SetHandTrackingOn()
     {
         isHandTracking = true;
+
+        // 사운드 출력
+        Manager.Sound.PlaySFX(handTrakingSoundID);
     }
 
     public void SetHandTrackingOff()
