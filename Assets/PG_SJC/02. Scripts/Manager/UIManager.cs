@@ -169,8 +169,8 @@ namespace Jc
         public void OpenToast(string itemName)
         {
             //캔버스 위치 카메라 앞으로
-            toastPopUp.transform.parent = Camera.main.transform;
-            toastPopUp.transform.localPosition = Vector3.zero;
+            toastPopUp.transform.parent = playerTr;
+            toastPopUp.transform.localPosition = new Vector3(0,0.1f,0.5f);
             toastPopUp.transform.localRotation = Quaternion.identity;
             //활성화
             toastPopUp.SetActive(true);
