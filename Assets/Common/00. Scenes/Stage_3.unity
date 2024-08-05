@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: 7416536dbe0334cfd888dd1beb75a9fb, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 0c89a3f8127f48448b14b8f3f93dabe7, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -37,8 +37,8 @@ RenderSettings:
   m_ReflectionBounces: 1
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
-  m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.06211178, g: 0.09455161, b: 0.17093514, a: 1}
+  m_Sun: {fileID: 596312628}
+  m_IndirectSpecularColor: {r: 0.06204882, g: 0.094513655, b: 0.17091718, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -99,7 +99,7 @@ LightmapSettings:
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 112000000, guid: fcc394d223abfc4459db2c76569a3f33,
     type: 2}
-  m_LightingSettings: {fileID: 4890085278179872738, guid: b85c2eaa30100494cbbfa3f5981392c8,
+  m_LightingSettings: {fileID: 4890085278179872738, guid: f198cb8d9e09c68409d3ecc46a5f5416,
     type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -142,7 +142,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!154 &19104098
 TerrainCollider:
   m_ObjectHideFlags: 0
@@ -182,13 +182,13 @@ Terrain:
   m_HeightmapPixelError: 5
   m_SplatMapDistance: 1000
   m_HeightmapMaximumLOD: 0
-  m_ShadowCastingMode: 2
+  m_ShadowCastingMode: 0
   m_DrawHeightmap: 1
   m_DrawInstanced: 0
   m_DrawTreesAndFoliage: 1
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
-  m_ReflectionProbeUsage: 1
+  m_ReflectionProbeUsage: 3
   m_MaterialTemplate: {fileID: 2100000, guid: 594ea882c5a793440b60ff72d896021e, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
@@ -299,6 +299,16 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 559703527172701993, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
         type: 3}
+      propertyPath: m_Size.x
+      value: 10.25641
+      objectReference: {fileID: 0}
+    - target: {fileID: 559703527172701993, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 7.8125005
+      objectReference: {fileID: 0}
+    - target: {fileID: 559703527172701993, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
+        type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: fef2d9615fe9fcc4c84ffc763a051021,
@@ -380,6 +390,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4742656121144955729, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
         type: 3}
+      propertyPath: m_Size.x
+      value: 10.25641
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742656121144955729, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 7.8125005
+      objectReference: {fileID: 0}
+    - target: {fileID: 4742656121144955729, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
+        type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: e1751c692bf581a4490bdf8bf7d26a29,
@@ -406,6 +426,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5246587870909331228, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
         type: 3}
+      propertyPath: m_Size.x
+      value: 10.25641
+      objectReference: {fileID: 0}
+    - target: {fileID: 5246587870909331228, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 7.8125005
+      objectReference: {fileID: 0}
+    - target: {fileID: 5246587870909331228, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
+        type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 3dab87aa9c5f0c449b26f80652d67828,
@@ -422,10 +452,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821662359817093894, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
         type: 3}
+      propertyPath: m_Size.x
+      value: 10.25641
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821662359817093894, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 7.8125005
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821662359817093894, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
+        type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 3757e6cf79c6a6642b819fe3e33a346d,
         type: 3}
+    - target: {fileID: 6030474228948407755, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
+        type: 3}
+      propertyPath: m_Size.x
+      value: 10.25641
+      objectReference: {fileID: 0}
+    - target: {fileID: 6030474228948407755, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 7.8125005
+      objectReference: {fileID: 0}
     - target: {fileID: 6030474228948407755, guid: b6b5c02b2cbbd134d8fefac7c2aff40c,
         type: 3}
       propertyPath: m_Sprite
@@ -1932,13 +1982,13 @@ Terrain:
   m_HeightmapPixelError: 5
   m_SplatMapDistance: 1000
   m_HeightmapMaximumLOD: 0
-  m_ShadowCastingMode: 2
+  m_ShadowCastingMode: 0
   m_DrawHeightmap: 1
   m_DrawInstanced: 0
   m_DrawTreesAndFoliage: 1
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
-  m_ReflectionProbeUsage: 1
+  m_ReflectionProbeUsage: 3
   m_MaterialTemplate: {fileID: 2100000, guid: 594ea882c5a793440b60ff72d896021e, type: 2}
   m_BakeLightProbesForTrees: 1
   m_PreserveTreePrototypeLayers: 0
