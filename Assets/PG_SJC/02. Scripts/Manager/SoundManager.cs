@@ -96,7 +96,7 @@ public class SoundManager : Singleton<SoundManager>
         }
     }
 
-    // 만약 연속적으로 소리가 나야할 때 소리가 겹치면 안될 때 사용할 효과음 재생 
+    // 만약 연속적으로 같은 소리가 나야할 때 소리가 겹치면 안될 때 사용할 효과음 재생 
     // 해당 효과음이 완전히 끝날 때 까지 대기한 후 다시 재생함. 
     //  ex) 돌림판 돌릴 시 연속적으로 소리가 나는 상황을 방지함.
     public void PlayContinousSFX(int id)
@@ -121,6 +121,8 @@ public class SoundManager : Singleton<SoundManager>
 
     // 만약 퍼즐 클리어 등으로 한 번에 여러개의 소리가 나는 경우에는
     // 특히 퍼즐 클리어 시 
+    // 퍼즐 클리어 사운드는 puzzleManager에서 
+    // 그 이후의 사운드를 연속적으로 재생
 
     Coroutine coroutine = null;
 

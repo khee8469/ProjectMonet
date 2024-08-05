@@ -40,7 +40,8 @@ namespace JJH
 
         private void Start()
         {
-            
+            sounds[0] = puzzleSound21;
+            sounds[1] = hintSound;
         }
 
 
@@ -65,8 +66,7 @@ namespace JJH
         {
             base.OnClearPuzzle();
 
-
-
+            Manager.Sound.PlaySerialSFX(sounds);
         }
 
     }
