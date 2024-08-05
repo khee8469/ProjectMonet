@@ -24,7 +24,9 @@ namespace JJH
         [Tooltip("trigger 되면 무조건 꺼줄 moon panel")]
         [SerializeField] private GameObject moonPanel;
 
-        [Tooltip("퍼즐 완료 사운드")]
+
+        // 이 세개의 사운드를 배열로 만들어서 재생해보기. 
+        [Tooltip("퍼즐 완료 사운드 --> puzzle manager에서 재생됨")]
         [SerializeField] private int puzzleClearSound = 5200041;
 
         [Tooltip("패턴 클리어 시 배전판이 열리는 소리")]
@@ -63,8 +65,6 @@ namespace JJH
         }
         public override void OnClearPuzzle() // 온 클리어 퍼즐 --> 인스펙터 에서 할당해도 된다! 
         {
-            // 퍼즐 완료 사운드 재생 ( 공통 사운드 )
-            Manager.Sound.PlaySFX(puzzleClearSound);
 
             base.OnClearPuzzle();
 

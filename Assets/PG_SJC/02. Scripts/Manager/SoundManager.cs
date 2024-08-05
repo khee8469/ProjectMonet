@@ -145,6 +145,9 @@ public class SoundManager : Singleton<SoundManager>
     // 서보운이 입증해준 연속 재생 기능 별 5개 ☆☆☆☆☆
     private IEnumerator SerialSFXPlay(int[] ids)
     {
+        // 퍼즐 완료 사운드 재생 기다리는 5초 
+        yield return new WaitForSeconds(5f);
+
         for (int i = 0; i < ids.Length; i++)
         {
             if (!CheckContains(ids[i]))
