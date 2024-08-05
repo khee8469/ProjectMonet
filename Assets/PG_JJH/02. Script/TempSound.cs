@@ -31,7 +31,7 @@ public class TempSound : MonoBehaviour
 
     private IEnumerator Play(AudioClip[] audioClips)
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(4f);
 
         for(int i=0; i < audioClips.Length; i++)
         {

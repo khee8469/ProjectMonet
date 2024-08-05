@@ -26,7 +26,7 @@ namespace JJH
 
 
         // 이 세개의 사운드를 배열로 만들어서 재생해보기. 
-        [Tooltip("퍼즐 완료 사운드 --> puzzle manager에서 재생됨")]
+        [Tooltip("퍼즐 완료 사운드 --> puzzle manager에서 재생됨 -->  여기서 재생 할 필요 x ")]
         [SerializeField] private int puzzleClearSound = 5200041;
 
         [Tooltip("패턴 클리어 시 배전판이 열리는 소리")]
@@ -35,12 +35,15 @@ namespace JJH
         [Tooltip("HintEffectSound -> 공통")]
         [SerializeField] private int hintSound = 5200045;
 
+        private int[] sounds; 
 
 
         private void Start()
         {
-
+            
         }
+
+
         // 등대 밖으로 랜턴이 나갔을 시 원위치 복귀
         private void OnTriggerEnter(Collider other)
         {
@@ -57,23 +60,14 @@ namespace JJH
                 flashLight.FlashLightReturn(); // 랜턴 원 위치 
             }
 
-            // 달은 앞으로 퀘스트 깻을 때만 켜주는 식으로 한다.
-            /*if(other.gameObject.CompareTag("Player"))
-            {
-                moonPanel.gameObject.SetActive(false);
-            }*/
         }
         public override void OnClearPuzzle() // 온 클리어 퍼즐 --> 인스펙터 에서 할당해도 된다! 
         {
-
             base.OnClearPuzzle();
 
-            // 인벤토리로 톱니바퀴 지급해주기. 
+
 
         }
-
-        // 사운드 중복 방지 위한 코루틴 써야 하나??? 
-
 
     }
 

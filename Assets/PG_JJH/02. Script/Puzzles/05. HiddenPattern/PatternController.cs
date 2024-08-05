@@ -91,7 +91,7 @@ public class HiddenPatternController : MonoBehaviour, IPuzzleable
     private void UpdatePattern()
     {
         // 완성 사운드 
-        Manager.Sound.PlaySFX(puzzleSound_20);
+        
 
         foreach (var pattern in patterns)
         {
@@ -106,7 +106,7 @@ public class HiddenPatternController : MonoBehaviour, IPuzzleable
     float duration = 1f; 
     private IEnumerator IdentityRoutine(HiddenPatternObject pattern) // foreach 의 pattern을 받음. 
     {
-
+        Manager.Sound.PlaySFX(puzzleSound_20);
         Quaternion startRotation = pattern.handle.transform.localRotation;
         Quaternion endRotation = Quaternion.identity;
 

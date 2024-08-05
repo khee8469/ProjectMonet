@@ -20,9 +20,6 @@ public class SoundManager : Singleton<SoundManager>
     // Bgm용 오디오 소스
     [SerializeField] private AudioSource bgmSource;
 
-    // sfx용 오디오 소스
-    [SerializeField] private AudioSource sfxSource;
-
     // 각 오디오 소스의 불륨 크기 조정용 
     public float BGMVolme { get { return bgmSource.volume; } set { bgmSource.volume = value; } }
     public float SFXVolme
@@ -41,16 +38,6 @@ public class SoundManager : Singleton<SoundManager>
             {
                 sfxsource.volume = value;
             }
-        }
-    }
-
-    private void Start()
-    {
-        // 인스펙터 창에서 직접 할당해줌. 
-        sfxSources = new List<AudioSource>();
-        for (int i = 0; i < sfxCount; i++)
-        {
-            sfxSources.Add(sfxSource);
         }
     }
 
@@ -145,8 +132,8 @@ public class SoundManager : Singleton<SoundManager>
     // 서보운이 입증해준 연속 재생 기능 별 5개 ☆☆☆☆☆
     private IEnumerator SerialSFXPlay(int[] ids)
     {
-        // 퍼즐 완료 사운드 재생 기다리는 5초 
-        yield return new WaitForSeconds(5f);
+        // 퍼즐 완료 사운드 재생 기다리는 4초 
+        yield return new WaitForSeconds(4f);
 
         for (int i = 0; i < ids.Length; i++)
         {
@@ -161,7 +148,6 @@ public class SoundManager : Singleton<SoundManager>
             yield return new WaitUntil(() => !availableSource.isPlaying);
         }
     }
-
     // 효과음 재생 중지 -> 모든 효과음이 재생 중지된다. 
     public void StopSFX()
     {
@@ -173,7 +159,6 @@ public class SoundManager : Singleton<SoundManager>
             }
         }
     }
-
     // 해당하는 자신의 sfx만 종료 시켜 줄 때 
     public void StopSFXDistinct(int id)
     {
@@ -190,7 +175,6 @@ public class SoundManager : Singleton<SoundManager>
             }
         }
     }
-
 
     public bool CheckContains(int id)
     {
