@@ -16,8 +16,7 @@ namespace JJH
                 // 만약 로딩루틴 사용했을 때 오류 생긴다면... 
                 //UnityEngine.SceneManagement.SceneManager.LoadScene("KSK_Stage_1");
 
-                // 그런데 에셋번들 쓰면 어차피 무조건 이거로 로딩루틴 돌려야 할듯? 
-                
+                // 그런데 에셋번들 쓰면 어차피 무조건 이거로 로딩루틴 돌려야 할듯?                 
                 Manager.Scene.LoadScene("KSK_Stage_1");
 
             }
