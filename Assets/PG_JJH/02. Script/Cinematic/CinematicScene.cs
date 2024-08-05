@@ -1,18 +1,20 @@
+using JJH;
 using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using Unity.VisualScripting;
 
-public class CinematicScene : MonoBehaviour
+public class CinematicScene : BaseScene
 {
-    // Start is called before the first frame update
-    void Start()
+    // 그냥 로드씬으로 할지 고민해보기.
+
+
+    public override IEnumerator LoadEnvironment()
     {
-        
+        yield return null;
     }
 
-    // Update is called once per frame
-    void Update()
+    public override IEnumerator LoadingRoutine()
     {
-        
+        yield return null;
     }
 }
+    
