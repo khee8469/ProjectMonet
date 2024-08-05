@@ -24,6 +24,10 @@ public class FlowerPuzzle : MonoBehaviour, IPuzzleable
     [SerializeField]
     GameObject terrian;
 
+    [Tooltip("사운드")]
+    [SerializeField]
+    int soundID = 5200034;
+
     //Lerp 보간용
     float leapPer = 0;
 
@@ -59,6 +63,9 @@ public class FlowerPuzzle : MonoBehaviour, IPuzzleable
     private void OnParticleCollision(GameObject gameObject)
     {
         CompleteSetting();
+
+        // 사운드 출력
+        Manager.Sound.PlaySFX(soundID);
     }
 
     IEnumerator FlowerLerp()

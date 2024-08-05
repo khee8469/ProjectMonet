@@ -224,7 +224,7 @@ namespace Jc
         }
 
         
-        private void Update()
+        /*private void Update()
         {
             if(Input.GetKeyDown(KeyCode.J))
             {
@@ -234,6 +234,6 @@ namespace Jc
             {
                 OpenToast("물감");
             }
-        }
+        }*/
     }
 }

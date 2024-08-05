@@ -12,6 +12,10 @@ public class WaterCan : ItemObject
     [SerializeField]
     int puzzleID;
 
+    [Tooltip("사운드")]
+    [SerializeField]
+    int soundID = 5200030;
+
 
     protected override void OnEnable()
     {

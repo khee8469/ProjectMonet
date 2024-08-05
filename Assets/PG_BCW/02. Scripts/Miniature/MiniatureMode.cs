@@ -38,6 +38,11 @@ public class MiniatureMode : InteractObject
     [SerializeField]
     ActionBasedController rightController;
 
+    [Tooltip("미니어처 모드 진입 사운드")]
+    [SerializeField]
+    int inSoundID = 5100010;
+    
+
     bool miniatureMode;
 
     /*[Tooltip("컨트롤러와 핸드트래킹 변경용")]
@@ -132,6 +137,9 @@ public class MiniatureMode : InteractObject
             //모드 체크
             //miniatureMode = true;
             modeChangeRoutine = StartCoroutine(ModeChangeTime());
+
+            //사운드
+            Manager.Sound.PlaySFX(inSoundID);
         }
     }
 

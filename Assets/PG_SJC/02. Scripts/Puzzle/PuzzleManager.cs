@@ -60,6 +60,10 @@ namespace Jc
         [Header("초기 세팅 완료 확인")]
         public bool initSetting;
 
+        [Tooltip("사운드")]
+        [SerializeField]
+        int soundID = 5200041;
+
         [Space(5)]
         [Header("밸런싱")]
         [SerializeField]
@@ -279,6 +283,12 @@ namespace Jc
                 return;
 
             clearQuest.ChangeState(QuestState.Clear);
+
+            // 사운드 출력
+            if (initSetting)
+            {
+                Manager.Sound.PlaySFX(soundID);
+            }
         }
     }
 }
