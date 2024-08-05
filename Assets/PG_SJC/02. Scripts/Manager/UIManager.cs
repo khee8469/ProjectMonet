@@ -5,6 +5,7 @@ using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 namespace Jc
 {
@@ -39,14 +40,16 @@ namespace Jc
         [Header("팝업 그룹 (아이템 획득)")]
         [SerializeField]
         private GameObject toastPopUp;
-        [Header("텍스트 프리펩")]
+        [Header("버튼 애니 텍스트 프리펩")]
         [SerializeField]
-        private GameObject textPrefab;
+        private GameObject textButtonPrefab;
+        [Header("이젤 애니 텍스트 프리펩")]
+        [SerializeField]
+        private GameObject textEaselPrefab;
         [Header("아이템 획득 텍스트 부모")]
         [SerializeField]
         public Transform notificationsPanel;
-        [Header("")]
-
+        
 
         private bool onPopup = false;
         public bool OnPopup 
@@ -165,6 +168,7 @@ namespace Jc
 
 
         Queue toastQueue = new Queue();
+
         //토스트 창 실행
         public void OpenToast(string itemName)
         {
@@ -187,21 +191,24 @@ namespace Jc
         // 새로운 알림 메시지 추가
         public void AddNotification(string itemName)
         {
-            GameObject newText = Instantiate(textPrefab, notificationsPanel);
-            if(itemName == "물감")
+            GameObject newText = new GameObject();
+            if (itemName == "물감")
             {
+                newText = Instantiate(textEaselPrefab, notificationsPanel);
                 newText.GetComponentInChildren<TextMeshProUGUI>().text = $"\n<color=#ffe66b>[{itemName}]</color>을/를 \n<color=#FFFFFF>‘로비 이젤 하단’에</color> " +
-                $"<color=#ffe66b>획득</color> <color=#FFFFFF>하였습니다</color>.\n\n <size=24>                      컨트롤러의 <sprite name=\"button_image\"> 버튼 클릭";
+                $"<color=#ffe66b>획득</color> <color=#FFFFFF>하였습니다</color>.\n\n <size=24>                      컨트롤러의         버튼 클릭";
             }
             else
             {
+                newText = Instantiate(textButtonPrefab, notificationsPanel);
                 newText.GetComponentInChildren<TextMeshProUGUI>().text = $"\n<color=#ffe66b>[{itemName}]</color>을/를 \n<color=#FFFFFF>‘인벤토리’에</color> " +
-                $"<color=#ffe66b>획득</color> <color=#FFFFFF>하였습니다</color>.\n\n <size=24>                      컨트롤러의 <sprite name=\"button_image\"> 버튼 클릭";
+                $"<color=#ffe66b>획득</color> <color=#FFFFFF>하였습니다</color>.\n\n <size=24>                      컨트롤러의         버튼 클릭";
             }
-            
+
             toastQueue.Enqueue(newText);
-            //StartCoroutine(ToastCorutine(newText));
+            StartCoroutine(ToastCorutine(newText));
         }
+
 
         IEnumerator ToastCorutine(GameObject text)
         {
@@ -216,13 +223,16 @@ namespace Jc
             }
         }
 
-
-
+        
         private void Update()
         {
-            if(Input.GetKeyDown(KeyCode.Space))
+            if(Input.GetKeyDown(KeyCode.J))
             {
                 OpenToast("테스트");
+            }
+            else if (Input.GetKeyDown(KeyCode.K))
+            {
+                OpenToast("물감");
             }
         }
     }
