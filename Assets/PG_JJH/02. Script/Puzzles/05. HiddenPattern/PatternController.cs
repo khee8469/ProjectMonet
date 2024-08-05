@@ -90,9 +90,6 @@ public class HiddenPatternController : MonoBehaviour, IPuzzleable
 
     private void UpdatePattern()
     {
-        // 완성 사운드 
-        
-
         foreach (var pattern in patterns)
         {
             pattern.collider.enabled = false;  // 자신의 모든 콜라이더를 꺼준다.
@@ -106,7 +103,9 @@ public class HiddenPatternController : MonoBehaviour, IPuzzleable
     float duration = 1f; 
     private IEnumerator IdentityRoutine(HiddenPatternObject pattern) // foreach 의 pattern을 받음. 
     {
+        // 완성 사운드 
         Manager.Sound.PlaySFX(puzzleSound_20);
+
         Quaternion startRotation = pattern.handle.transform.localRotation;
         Quaternion endRotation = Quaternion.identity;
 
