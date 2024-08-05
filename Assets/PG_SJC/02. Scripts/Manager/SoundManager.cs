@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,6 +10,8 @@ public class SoundManager : Singleton<SoundManager>
     private Dictionary<int, AudioClip> audioClipDic = new Dictionary<int, AudioClip>();
 
     // 오디오 소스 풀링 --> bgm은 어차피 하나 / sfx용 풀링 
+    [Tooltip("오디오 소스 할당")]
+    [SerializeField]
     private List<AudioSource> sfxSources;
 
     [Tooltip("풀링 할 오디오소스의 개수")]
@@ -26,7 +29,7 @@ public class SoundManager : Singleton<SoundManager>
     {
         get
         {
-            if( sfxCount > 0 )
+            if (sfxCount > 0)
             {
                 return sfxSources[0].volume;
             }
@@ -34,7 +37,7 @@ public class SoundManager : Singleton<SoundManager>
         }
         set
         {
-            foreach ( AudioSource sfxsource in sfxSources )
+            foreach (AudioSource sfxsource in sfxSources)
             {
                 sfxsource.volume = value;
             }
@@ -42,21 +45,20 @@ public class SoundManager : Singleton<SoundManager>
     }
 
     private void Start()
-    {        
+    {
+        // 인스펙터 창에서 직접 할당해줌. 
         sfxSources = new List<AudioSource>();
-        for (int i=0; i <sfxCount; i++)
-        {            
-            AudioSource sfxSource = gameObject.AddComponent<AudioSource>();
+        for (int i = 0; i < sfxCount; i++)
+        {
             sfxSources.Add(sfxSource);
         }
-        
     }
 
     // 딕셔너리에 매핑해둔 int값 ID로 사용 --> BGM 재생 
     // BGM은 loop로 재생한다. 
     public void PlayBGM(int id)
     {
-        if(!CheckContains(id))
+        if (!CheckContains(id))
         {
             return;
         }
@@ -67,7 +69,7 @@ public class SoundManager : Singleton<SoundManager>
             bgmSource.Stop();
         }
         bgmSource.clip = audioClipDic[id];
-        bgmSource.loop = true; 
+        bgmSource.loop = true;
         bgmSource.Play();
     }
 
@@ -88,7 +90,7 @@ public class SoundManager : Singleton<SoundManager>
     // 아니 근대 풀링하면 이거 제대로 중지하고 진행되는게 맞나 -> 이전꺼 중지할꺼면 foreach 돌아서 중지해야할텐데
     public void PlaySFX(int id, bool playOneShot = true)
     {
-        if(!CheckContains(id))
+        if (!CheckContains(id))
         {
             return;
         }
@@ -112,9 +114,14 @@ public class SoundManager : Singleton<SoundManager>
     //  ex) 돌림판 돌릴 시 연속적으로 소리가 나는 상황을 방지함.
     public void PlayContinousSFX(int id)
     {
+        if (!CheckContains(id))
+        {
+            return;
+        }
+
         foreach (AudioSource source in sfxSources)
         {
-            if(source.isPlaying && source.clip == audioClipDic[id])
+            if (source.isPlaying && source.clip == audioClipDic[id])
             {
                 return;
             }
@@ -125,8 +132,34 @@ public class SoundManager : Singleton<SoundManager>
         availableSource.Play();
     }
 
+    // 만약 퍼즐 클리어 등으로 한 번에 여러개의 소리가 나는 경우에는
+    // 특히 퍼즐 클리어 시 
 
-    // 효과음 재생 중지 
+    Coroutine coroutine = null;
+
+    public void PlaySerialSFX(int[] ids)
+    {
+        coroutine = StartCoroutine(SerialSFXPlay(ids));
+    }
+
+    // 서보운이 입증해준 연속 재생 기능 별 5개 ☆☆☆☆☆
+    private IEnumerator SerialSFXPlay(int[] ids)
+    {
+        for (int i = 0; i < ids.Length; i++)
+        {
+            if (!CheckContains(ids[i]))
+            {
+                yield break;
+            }
+
+            AudioSource availableSource = GetAvailableSFXSource();
+            availableSource.clip = audioClipDic[ids[i]];
+            availableSource.Play();
+            yield return new WaitUntil(() => !availableSource.isPlaying);
+        }
+    }
+
+    // 효과음 재생 중지 -> 모든 효과음이 재생 중지된다. 
     public void StopSFX()
     {
         foreach (var sfxSource in sfxSources)
@@ -138,9 +171,27 @@ public class SoundManager : Singleton<SoundManager>
         }
     }
 
+    // 해당하는 자신의 sfx만 종료 시켜 줄 때 
+    public void StopSFXDistinct(int id)
+    {
+        if (!CheckContains(id))
+        {
+            return;
+        }
+
+        foreach (var sfxSource in sfxSources)
+        {
+            if (sfxSource.isPlaying && sfxSource.clip == audioClipDic[id])
+            {
+                sfxSource.Stop();
+            }
+        }
+    }
+
+
     public bool CheckContains(int id)
     {
-        if(!audioClipDic.ContainsKey(id))
+        if (!audioClipDic.ContainsKey(id))
         {
             Debug.Log("할당된 사운드 아이디가 없습니다.");
             return false;
@@ -166,11 +217,12 @@ public class SoundManager : Singleton<SoundManager>
         return newSource;
     }
 
+    // 현재 재생중인 모든 sfx를 재생중지한다. 
     private void StopAllSFX()
     {
-        foreach ( var sfxSource in sfxSources)
+        foreach (var sfxSource in sfxSources)
         {
-            if(sfxSource.isPlaying)
+            if (sfxSource.isPlaying)
             {
                 sfxSource.Stop();
             }

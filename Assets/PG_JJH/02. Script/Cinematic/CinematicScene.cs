@@ -4,8 +4,7 @@ using Unity.VisualScripting;
 
 public class CinematicScene : BaseScene
 {
-    // 그냥 로드씬으로 할지 고민해보기.
-
+    // BaseScene 상속 할 것. 
 
     public override IEnumerator LoadEnvironment()
     {
