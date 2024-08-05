@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Playables;
-using JJH;
 
 namespace JJH
 {
@@ -29,17 +26,14 @@ namespace JJH
 
         public void TimeLineEnd(PlayableDirector director)
         {
-            Debug.Log("타임 라인 엔드");
-            if(Application.isPlaying) // play를 종료시에도 end가 발생이 되기 때문에 오류 방지 
+            if(Manager.Scene!=null)
             {
                 Manager.Scene.LoadScene(roadingScene);
-            }
-            
+            }       
         }
-
         private void OnDestroy()
         {
-            if(timeLine != null )
+            if (timeLine != null)
             {
                 timeLine.stopped -= TimeLineEnd; // 씬 파괴될 때 이벤트 해제 
             }
