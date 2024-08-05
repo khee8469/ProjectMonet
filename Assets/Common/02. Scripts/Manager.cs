@@ -18,6 +18,7 @@ public static class Manager
     public static PlayableDataManager PlayableData { get { return PlayableDataManager.Instance;}}
     public static ItemManager Item { get { return ItemManager.Instance;}}    
     public static PoolManager Pool { get { return PoolManager.Instance; }}
+    public static SoundManager Sound { get { return SoundManager.Instance;} }
 
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -35,6 +36,7 @@ public static class Manager
         CameraManager.ReleaseInstance();
         Jc.UIManager.ReleaseInstance();
         PoolManager.ReleaseInstance();
+        SoundManager.ReleaseInstance( );
 
         // 싱글턴 객체생성
         JJH.SceneManager.CreateInstance();
@@ -48,5 +50,6 @@ public static class Manager
         CameraManager.CreateInstance();
         Jc.UIManager.CreateInstance();
         PoolManager.CreateInstance(); 
+        SoundManager.CreateInstance();
     }
 }

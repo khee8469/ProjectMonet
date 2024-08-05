@@ -39,9 +39,9 @@ namespace Jc
         [Header("팝업 그룹 (아이템 획득)")]
         [SerializeField]
         private GameObject toastPopUp;
-        [Header("아이템 획득 텍스트")]
+        [Header("텍스트 프리펩")]
         [SerializeField]
-        private TextMeshProUGUI textPrefab;
+        private GameObject textPrefab;
         [Header("아이템 획득 텍스트 부모")]
         [SerializeField]
         public Transform notificationsPanel;
@@ -187,13 +187,23 @@ namespace Jc
         // 새로운 알림 메시지 추가
         public void AddNotification(string itemName)
         {
-            TextMeshProUGUI newText = Instantiate(textPrefab, notificationsPanel);
-            newText.text = $"{itemName} 을/를 얻었습니다.";
+            GameObject newText = Instantiate(textPrefab, notificationsPanel);
+            if(itemName == "물감")
+            {
+                newText.GetComponentInChildren<TextMeshProUGUI>().text = $"\n<color=#ffe66b>[{itemName}]</color>을/를 \n<color=#FFFFFF>‘로비 이젤 하단’에</color> " +
+                $"<color=#ffe66b>획득</color> <color=#FFFFFF>하였습니다</color>.\n\n <size=24>                      컨트롤러의 <sprite name=\"button_image\"> 버튼 클릭";
+            }
+            else
+            {
+                newText.GetComponentInChildren<TextMeshProUGUI>().text = $"\n<color=#ffe66b>[{itemName}]</color>을/를 \n<color=#FFFFFF>‘인벤토리’에</color> " +
+                $"<color=#ffe66b>획득</color> <color=#FFFFFF>하였습니다</color>.\n\n <size=24>                      컨트롤러의 <sprite name=\"button_image\"> 버튼 클릭";
+            }
+            
             toastQueue.Enqueue(newText);
-            StartCoroutine(ToastCorutine(newText));
+            //StartCoroutine(ToastCorutine(newText));
         }
 
-        IEnumerator ToastCorutine(TextMeshProUGUI text)
+        IEnumerator ToastCorutine(GameObject text)
         {
             yield return new WaitForSeconds(3);
             Destroy(text.gameObject);
@@ -206,8 +216,14 @@ namespace Jc
             }
         }
 
-        
 
 
+        private void Update()
+        {
+            if(Input.GetKeyDown(KeyCode.Space))
+            {
+                OpenToast("테스트");
+            }
+        }
     }
 }
