@@ -24,6 +24,7 @@ public class WindMillPuzzle : InteractObject, IPuzzleable
     [SerializeField]
     Collider leverCollider;
 
+    [Header("사운드 클립")]
     [Tooltip("풍차 감기 사운드")]
     [SerializeField]
     int tunnelSound = 5200035;
@@ -33,6 +34,9 @@ public class WindMillPuzzle : InteractObject, IPuzzleable
     [Tooltip("바람 사운드")]
     [SerializeField]
     int windSound = 5200037;
+    [Tooltip("바람 사운드")]
+    [SerializeField]
+    int clearWindSound = 5200038;
 
     //레버를잡앗는지
     bool leverSelect;
@@ -127,6 +131,9 @@ public class WindMillPuzzle : InteractObject, IPuzzleable
             //더이상 조작 못하게
             if (leverCollider != null) leverCollider.enabled = false;
             rb.isKinematic = false;
+
+            // 사운드 출력
+            Manager.Sound.PlaySFX(clearWindSound);
         }
     }
 
