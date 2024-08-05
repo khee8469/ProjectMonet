@@ -19609,6 +19609,7 @@ GameObject:
   - component: {fileID: 1026760850}
   - component: {fileID: 1026760852}
   - component: {fileID: 1026760851}
+  - component: {fileID: 1026760853}
   m_Layer: 0
   m_Name: Timeline
   m_TagString: Untagged
@@ -19905,6 +19906,21 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1026760853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1026760848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9321590303e446a41aa09770a082ab1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timeLine: {fileID: 0}
+  endTime: 0
+  roadingScene: Lobby
 --- !u!1 &1031365505
 GameObject:
   m_ObjectHideFlags: 0
@@ -36586,7 +36602,12 @@ MonoBehaviour:
   SceneID: 2
   globalVolume: {fileID: 936262823}
   localCamera: {fileID: 975982743}
-  data: {fileID: 11400000, guid: a3a80ba2148179043af846bfb9193e0a, type: 2}
+  envRef:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_EditorAssetChanged: 0
+  isRoutine: 0
 --- !u!1001 &2485896580926498434
 PrefabInstance:
   m_ObjectHideFlags: 0
