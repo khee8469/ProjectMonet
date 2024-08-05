@@ -28,6 +28,9 @@ public class MiniatureSocket : XRSocketInteractor
     [SerializeField]
     Transform exitPosition;
 
+    [Tooltip("사운드")]
+    [SerializeField]
+    int soundID = 5200031;
 
 
     //키를 꽃았을때
@@ -57,6 +60,9 @@ public class MiniatureSocket : XRSocketInteractor
                 args.interactableObject.transform.GetComponent<ItemObject>().interactionLayers = handTrackingMask;
 
                 coroutine = StartCoroutine(SuccessRoutine(args));
+
+                // 사운드 출력
+                Manager.Sound.PlaySFX(soundID);
             }
         }
 
