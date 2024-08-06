@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class SoundManager : Singleton<SoundManager>
 {
-    // 간단하게 기본 기능만 세팅해 둘게용 ㅎㅎ
+    [SerializeField]
+    private List<string> resourceMaps;
 
     // 오디오 클립 딕셔너리
     private Dictionary<int, AudioClip> audioClipDic = new Dictionary<int, AudioClip>();
@@ -40,6 +41,38 @@ public class SoundManager : Singleton<SoundManager>
             }
         }
     }
+
+    protected override void Awake()
+    {
+        base.Awake();
+        resourceMaps = new List<string>
+        {
+            "sounds/bgm",
+            "sounds/system_soundeffect",
+            "sounds/puzzle_soundeffect",
+            "door_soundeffect"
+        };
+        LoadSoundResources();
+    }
+
+    private void LoadSoundResources()
+    {
+        // id 매핑 값
+        const int baseNum = 5000000;    // 기준 id 값
+        const int partNum = 100000;     // 파트별 id 값
+
+        for(int i =0; i<resourceMaps.Count; i++)
+        {
+            AudioClip[] clips = Resources.LoadAll<AudioClip>(resourceMaps[i]);
+
+            int tempNum = baseNum + partNum * i;
+            for(int j =0; j<clips.Length; j++)
+            {
+                audioClipDic.Add(tempNum + j + 1, clips[j]);
+            }
+        }
+    }
+
 
     // 딕셔너리에 매핑해둔 int값 ID로 사용 --> BGM 재생 
     // BGM은 loop로 재생한다. 
