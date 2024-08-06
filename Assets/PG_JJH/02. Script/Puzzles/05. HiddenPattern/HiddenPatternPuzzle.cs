@@ -38,11 +38,19 @@ namespace JJH
         [SerializeField] private int hintSound = 5200045;
 
         [Tooltip("원판 클리어 -> 퍼즐 완료 이펙트 ")]
-        [SerializeField] private GameObject clearEffect;
+        [SerializeField] private ParticleSystem clearEffect;
 
         [Tooltip("원판 클리어 --> 퍼즐 힌트 이펙트")]
-        [SerializeField] private GameObject hintEffect;
+        [SerializeField] private ParticleSystem hintEffect;
 
+        [Tooltip("퍼즐 완료 이펙트를 발생 시킬 위치 ")]
+        [SerializeField] private Transform clearPos;
+
+        [Tooltip("퍼즐 힌트 이펙트를 발생 시킬 위치 ")]
+        [SerializeField] private Transform hintPos;
+
+
+        [Tooltip(" 사운드 배열")]
         private int[] sounds = new int[2];
 
         private void Start()
@@ -75,6 +83,10 @@ namespace JJH
 
             Manager.Sound.PlaySerialSFX(sounds);
 
+        }
+
+        public void ParticlePlay()
+        {
 
         }
 

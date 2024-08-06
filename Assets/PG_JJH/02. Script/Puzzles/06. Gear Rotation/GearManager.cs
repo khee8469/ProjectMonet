@@ -52,8 +52,10 @@ namespace JJH
         private int[] sounds = new int[3];
 
         [Tooltip("퍼즐 완료 이펙트")]
-        [SerializeField] private GameObject clearEffect;
+        [SerializeField] private ParticleSystem clearEffect;
 
+        [Tooltip("퍼즐 완료 이펙트를 발동시킬 위치")]
+        [SerializeField] private Transform clearPos;
 
         private void Start()
         {
@@ -120,6 +122,11 @@ namespace JJH
             }
         }
 
+        // 파티클 재생 시키기
+        public void ParticlePlay()
+        {
+
+        }
     } 
 }
 

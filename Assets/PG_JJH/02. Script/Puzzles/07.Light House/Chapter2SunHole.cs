@@ -45,14 +45,11 @@ public class Chapter2SunHole : PaintRewardPuzzle
 
     [Header("사운드 및 이펙트")]
     [Tooltip("퍼즐 완료 이펙트")]
-    [SerializeField] private GameObject clearEffect;
+    [SerializeField] private ParticleSystem clearEffect;
 
+    [Tooltip("퍼즐 완료 이펙트를 발동 시킬 위치")]
+    [SerializeField] private Transform clearPos;
 
-    /*[Tooltip("스프라이트 -> Sun 스프라이트")]
-    [SerializeField] private Sprite sunSprite; // 낮 용 --> Sun 스프라이트 */
-
-    // moon이 스프라이트 인데 갑자기 구체를 멀리 생성하는 것 도 너무 어색할 듯 함.
-    // 스카이 박스만 바꾸는 거는 어떤지 싶음. -> 태양 위치를 대충이라도 맞춰두고 
 
     private void Awake()   // 렌더러가 아니라 sprite 상태 ++ 가까이 옮겼기 때문에 ... 
     {
@@ -62,7 +59,6 @@ public class Chapter2SunHole : PaintRewardPuzzle
         {
             sunObject.SetActive(false);
         }
-
         // 시작 시 0 으로 count 초기화 
         upDownCount = 0;
         leftRightCount = 0;
@@ -94,6 +90,9 @@ public class Chapter2SunHole : PaintRewardPuzzle
     {
         base.OnClearPuzzle();
         ClearHouse();
+
+
+
     }
 
     public void ClearHouse()
@@ -110,6 +109,12 @@ public class Chapter2SunHole : PaintRewardPuzzle
         Debug.Log("등대 온클리어");
     }
 
+
+    // 파티클 재생 시키기.
+    public void ParticlePlay()
+    {
+
+    }
 
 
 }
