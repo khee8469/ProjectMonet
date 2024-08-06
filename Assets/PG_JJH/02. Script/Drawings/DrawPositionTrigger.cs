@@ -33,9 +33,13 @@ namespace JJH
         [Tooltip("플레이어 playerMovement on off ")]
         [SerializeField] private PlayerMovement playerMovement;
 
+        [Tooltip("이젤 하단부를 클릭 할 시 재생해 줄 사운드")]
+        [SerializeField] private int ModeSound_1 = 5100010;
 
         public void Activate()
         {
+            // 이젤 하단부 클릭 사운드
+            Manager.Sound.PlaySFX(ModeSound_1);
 
             if (player != null)
             {

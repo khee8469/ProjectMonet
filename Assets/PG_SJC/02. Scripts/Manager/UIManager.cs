@@ -49,7 +49,12 @@ namespace Jc
         [Header("아이템 획득 텍스트 부모")]
         [SerializeField]
         public Transform notificationsPanel;
-        
+
+        [Header("ui 사운드")]
+        [Tooltip("인벤토리 창 on 사운드")]
+        [SerializeField] private int systemSound_1 = 5100001;
+
+
 
         private bool onPopup = false;
         public bool OnPopup 
@@ -121,6 +126,9 @@ namespace Jc
             infoGruop.transform.localRotation = Quaternion.identity;*/
 
             // 카메라 고정이 아닌 몸통 고정 
+            // ui 킬 때의 시스템 사운드 재생  
+            Manager.Sound.PlaySFX(systemSound_1);
+
             if (playerTr != null)
             {
                 infoGruop.transform.parent = playerTr;

@@ -109,6 +109,8 @@ namespace JJH
                 // 완성본 그림 알파값 업그레이드 해주기
                 FinishedDraw.FinishAlphaUp.Invoke(drawingNumber); // 각 씬 마다 UnityEvent 를 부르는데
 
+
+
                 // 챕터 해금 부분을 퀘스트로 이동 -> UnLockStage 
                 // 퀘스트와 연계 했으므로 더이상 여기서 언락해주지 않는다. 
                 /*if (drawingNumber <= 2)

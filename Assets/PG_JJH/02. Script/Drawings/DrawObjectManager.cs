@@ -85,6 +85,12 @@ namespace JJH  // 캔버스(그림 그려지는 곳 ) 에 붙을 스크립트. -
         [Tooltip("자신이 완성되면 꺼줄 그림물감")]
         [SerializeField] private PaintBucket paint;
 
+        [Header("사운드 및 이펙트 관련")]
+        [Tooltip("그림 파트 부분 완성 되었을 때의 사운드")]
+        [SerializeField] private int drawSound_7 = 5200052;
+
+
+
         private void Awake()
         {
             checkPointsSet =
@@ -234,6 +240,9 @@ namespace JJH  // 캔버스(그림 그려지는 곳 ) 에 붙을 스크립트. -
         public void DrawFinished() // 열거형 drawingNumber를 int로 형변환 해서 넘겨줌 . 
         {
             drawingCompleteManager.DrawComplete((int)drawBoardNumber, true, DrawID);
+
+            // 채색 완료 이펙트 및 채색 사운드 7 재생 
+            Manager.Sound.PlaySFX(drawSound_7);
 
             if(paint!=null)
             {
