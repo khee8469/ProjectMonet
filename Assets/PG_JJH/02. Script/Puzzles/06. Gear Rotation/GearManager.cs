@@ -36,6 +36,9 @@ namespace JJH
         [Tooltip("온 클리어 시 기어 빠짐 방지 변수")]
         public bool isOnClear = false;
 
+        [Header("사운드 및 이펙트")]
+        [Space(5)]
+
         [Tooltip("퍼즐 사운드 23")]
         [SerializeField] private int puzzleSound23 = 5200023;
 
@@ -47,6 +50,9 @@ namespace JJH
 
         [Tooltip("연속 재생 시켜 줄 int형 배열")]
         private int[] sounds = new int[3];
+
+        [Tooltip("퍼즐 완료 이펙트")]
+        [SerializeField] private GameObject clearEffect;
 
 
         private void Start()

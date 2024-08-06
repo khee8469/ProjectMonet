@@ -18,6 +18,9 @@ public class FinishedDraw : MonoBehaviour
     [Tooltip("그림이 완전히 완료되었을 때 재생해 줄 사운드")]
     [SerializeField] private int drawSound_8 = 5200053;
 
+    [Tooltip("그림이 완성되었을 때 load 해 줄 씬")]
+    [SerializeField] private string cinematicScene;
+
     // 챕터에 있는 완성 그림에 이거 있어야함. 
 
     private void Awake()
@@ -61,6 +64,7 @@ public class FinishedDraw : MonoBehaviour
     // 색칠하기 퀘스트를 clear 상태로 바꿔준다. 
     public void QuestComplete(int questID)
     {
+        Debug.Log("QuestComplete");
         if (questID < 1)
             return;
         if (!Manager.Quest.QuestDic.ContainsKey(questID))
@@ -71,8 +75,8 @@ public class FinishedDraw : MonoBehaviour
         Quest quest = Manager.Quest.QuestDic[questID];
         if (quest.State == QuestState.Clear || quest.State == QuestState.Complete)
             return;
-        quest.ChangeState(QuestState.Clear);
 
+        quest.ChangeState(QuestState.Clear);
         coroutine = StartCoroutine(startSound());
 
     }
@@ -83,6 +87,12 @@ public class FinishedDraw : MonoBehaviour
     {
         yield return new WaitForSeconds(1f);
         Manager.Sound.PlaySFX(drawSound_8);
+        yield return new WaitForSecondsRealtime(2f);
+        if (cinematicScene != null)
+        {
+            Manager.Scene.LoadScene(cinematicScene);
+        }
+
     }
 
 

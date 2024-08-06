@@ -451,6 +451,11 @@ PrefabInstance:
       propertyPath: cover
       value: 
       objectReference: {fileID: 1475889693}
+    - target: {fileID: 8001720880128383429, guid: aa4932b077d412549a17efd1f4eed182,
+        type: 3}
+      propertyPath: cinematicScene
+      value: KSK_Stage_2
+      objectReference: {fileID: 0}
     - target: {fileID: 8770296957010862951, guid: aa4932b077d412549a17efd1f4eed182,
         type: 3}
       propertyPath: pen
@@ -1058,6 +1063,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704161983367508274, guid: 3cc9f83356141db4bbdb4ff95060a890,
+        type: 3}
+      propertyPath: paintType
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5704161983367508274, guid: 3cc9f83356141db4bbdb4ff95060a890,
         type: 3}
@@ -2963,7 +2973,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_InteractionLayers:
-    m_Bits: 4194304
+    m_Bits: 4294967295
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -3097,7 +3107,7 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
-  grabType: 0
+  grabType: 2
   isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
@@ -5401,7 +5411,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_InteractionLayers:
-    m_Bits: 4194304
+    m_Bits: 4294967295
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -5550,6 +5560,7 @@ MonoBehaviour:
   paintItemID: 1420001
   myColor: {r: 0, g: 0, b: 0, a: 0}
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
+  paintType: 2
   startPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0, w: 0}
   drawSound1: 5200046
@@ -5877,6 +5888,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1668822933}
     m_Modifications:
+    - target: {fileID: 1060976967258861187, guid: bb612e4aebaaa784d96e8c69252c55f5,
+        type: 3}
+      propertyPath: paintType
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 1060976967258861187, guid: bb612e4aebaaa784d96e8c69252c55f5,
         type: 3}
       propertyPath: isSingleGrab
@@ -7797,7 +7813,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_InteractionLayers:
-    m_Bits: 4194304
+    m_Bits: 4294967295
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -7946,6 +7962,7 @@ MonoBehaviour:
   paintItemID: 1420002
   myColor: {r: 0, g: 0, b: 0, a: 0}
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
+  paintType: 3
   startPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0, w: 0}
   drawSound1: 5200046
@@ -8597,6 +8614,11 @@ PrefabInstance:
       objectReference: {fileID: 8614476120883415722}
     - target: {fileID: 1828531465331220936, guid: d9870730c7bfdf8458976eb0371fd763,
         type: 3}
+      propertyPath: cinematicScene
+      value: KSK_Stage_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1828531465331220936, guid: d9870730c7bfdf8458976eb0371fd763,
+        type: 3}
       propertyPath: CompleteQuestID
       value: 1510004
       objectReference: {fileID: 0}
@@ -8975,6 +8997,7 @@ MonoBehaviour:
   paintItemID: 1420008
   myColor: {r: 0, g: 0, b: 0, a: 0}
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
+  paintType: 0
   startPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0, w: 0}
   drawSound1: 5200046
@@ -9248,6 +9271,7 @@ GameObject:
   - component: {fileID: 927808081}
   - component: {fileID: 927808084}
   - component: {fileID: 927808083}
+  - component: {fileID: 927808085}
   m_Layer: 12
   m_Name: PaintBrush3
   m_TagString: PaintPen
@@ -9361,7 +9385,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_InteractionLayers:
-    m_Bits: 4194304
+    m_Bits: 4294967295
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -9580,7 +9604,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -9596,7 +9620,7 @@ MonoBehaviour:
     cutoutTextureName: 
     DilateRenderingMode: 0
     cutoutTextureIndex: 0
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -9637,6 +9661,18 @@ MonoBehaviour:
     fillPass:
       shader: {fileID: 0}
       serializedProperties: []
+--- !u!114 &927808085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 927808076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62fb9fb1177925e4b8a383be2b9db66c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &975029935
 GameObject:
   m_ObjectHideFlags: 0
@@ -10048,6 +10084,7 @@ MonoBehaviour:
   paintItemID: 1420009
   myColor: {r: 0, g: 0, b: 0, a: 0}
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
+  paintType: 3
   startPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0, w: 0}
   drawSound1: 5200046
@@ -10679,6 +10716,7 @@ GameObject:
   - component: {fileID: 1169286448}
   - component: {fileID: 1169286447}
   - component: {fileID: 1169286450}
+  - component: {fileID: 1169286451}
   m_Layer: 0
   m_Name: palette_ch3
   m_TagString: Palette
@@ -10724,7 +10762,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_InteractionLayers:
-    m_Bits: 4194304
+    m_Bits: 4294967295
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -10944,7 +10982,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -10960,7 +10998,7 @@ MonoBehaviour:
     cutoutTextureName: 
     DilateRenderingMode: 0
     cutoutTextureIndex: 0
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -10976,7 +11014,7 @@ MonoBehaviour:
     cutoutTextureName: 
     DilateRenderingMode: 0
     cutoutTextureIndex: 0
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -10992,7 +11030,7 @@ MonoBehaviour:
     cutoutTextureName: 
     DilateRenderingMode: 0
     cutoutTextureIndex: 0
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -11033,6 +11071,18 @@ MonoBehaviour:
     fillPass:
       shader: {fileID: 0}
       serializedProperties: []
+--- !u!114 &1169286451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169286445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62fb9fb1177925e4b8a383be2b9db66c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1177473062
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12118,6 +12168,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: DrawTrigger_CH1
       objectReference: {fileID: 0}
+    - target: {fileID: 9188600896713306608, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5481184798166926653, guid: 8dc7b86256ef8604f9cfc8e761c6c08f, type: 3}
     m_RemovedGameObjects: []
@@ -12341,6 +12396,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: DrawTrigger_CH3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9188600896713306608, guid: 8dc7b86256ef8604f9cfc8e761c6c08f,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5481184798166926653, guid: 8dc7b86256ef8604f9cfc8e761c6c08f, type: 3}
@@ -13187,7 +13247,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_InteractionLayers:
-    m_Bits: 4194304
+    m_Bits: 4294967295
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -13336,6 +13396,7 @@ MonoBehaviour:
   paintItemID: 1420003
   myColor: {r: 0, g: 0, b: 0, a: 0}
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
+  paintType: 4
   startPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0, w: 0}
   drawSound1: 5200046
@@ -13799,6 +13860,7 @@ MonoBehaviour:
   paintItemID: 1420009
   myColor: {r: 0, g: 0, b: 0, a: 0}
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
+  paintType: 0
   startPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0, w: 0}
   drawSound1: 5200046
@@ -14623,6 +14685,7 @@ MonoBehaviour:
   paintItemID: 1420010
   myColor: {r: 0, g: 0, b: 0, a: 0}
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
+  paintType: 1
   startPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0, w: 0}
   drawSound1: 5200046
@@ -15212,6 +15275,7 @@ GameObject:
   - component: {fileID: 1627678097}
   - component: {fileID: 1627678100}
   - component: {fileID: 1627678099}
+  - component: {fileID: 1627678101}
   m_Layer: 12
   m_Name: PaintBrush2
   m_TagString: PaintPen
@@ -15325,7 +15389,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_InteractionLayers:
-    m_Bits: 4194304
+    m_Bits: 4294967295
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -15560,7 +15624,7 @@ MonoBehaviour:
     cutoutTextureName: 
     DilateRenderingMode: 0
     cutoutTextureIndex: 0
-  - IsVisible: 1
+  - IsVisible: 0
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -15601,6 +15665,18 @@ MonoBehaviour:
     fillPass:
       shader: {fileID: 0}
       serializedProperties: []
+--- !u!114 &1627678101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627678092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62fb9fb1177925e4b8a383be2b9db66c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1632180845 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8770296957010862951, guid: aa4932b077d412549a17efd1f4eed182,
@@ -16630,6 +16706,7 @@ MonoBehaviour:
   paintItemID: 1420008
   myColor: {r: 0, g: 0, b: 0, a: 0}
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
+  paintType: 2
   startPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0, w: 0}
   drawSound1: 5200046
@@ -17263,7 +17340,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_InteractionLayers:
-    m_Bits: 4194304
+    m_Bits: 4294967295
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -17412,6 +17489,7 @@ MonoBehaviour:
   paintItemID: 1420004
   myColor: {r: 0, g: 0, b: 0, a: 0}
   paintTypeManager: {fileID: 11400000, guid: e3bb3a82badd59e488a56163b21dd1dc, type: 2}
+  paintType: 7
   startPosition: {x: 0, y: 0, z: 0}
   startRotation: {x: 0, y: 0, z: 0, w: 0}
   drawSound1: 5200046
@@ -18406,6 +18484,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8288257615396472663, guid: 8fa63841dadd85c41bc2282194d17a93,
         type: 3}
+      propertyPath: paintType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8288257615396472663, guid: 8fa63841dadd85c41bc2282194d17a93,
+        type: 3}
       propertyPath: paintItemID
       value: 1420006
       objectReference: {fileID: 0}
@@ -18839,6 +18922,7 @@ GameObject:
   - component: {fileID: 1932738204}
   - component: {fileID: 1932738203}
   - component: {fileID: 1932738206}
+  - component: {fileID: 1932738207}
   m_Layer: 0
   m_Name: palette_ch2
   m_TagString: Palette
@@ -18884,7 +18968,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_InteractionLayers:
-    m_Bits: 4194304
+    m_Bits: 4294967295
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -19120,7 +19204,7 @@ MonoBehaviour:
     cutoutTextureName: 
     DilateRenderingMode: 0
     cutoutTextureIndex: 0
-  - IsVisible: 1
+  - IsVisible: 0
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -19136,7 +19220,7 @@ MonoBehaviour:
     cutoutTextureName: 
     DilateRenderingMode: 0
     cutoutTextureIndex: 0
-  - IsVisible: 1
+  - IsVisible: 0
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -19152,7 +19236,7 @@ MonoBehaviour:
     cutoutTextureName: 
     DilateRenderingMode: 0
     cutoutTextureIndex: 0
-  - IsVisible: 1
+  - IsVisible: 0
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -19193,6 +19277,18 @@ MonoBehaviour:
     fillPass:
       shader: {fileID: 0}
       serializedProperties: []
+--- !u!114 &1932738207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1932738201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62fb9fb1177925e4b8a383be2b9db66c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1938933033 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4533944226828724, guid: 68f8cf3372c588f4a94bf2c9bd255d3b,
@@ -21110,6 +21206,7 @@ GameObject:
   - component: {fileID: 7206917869468572992}
   - component: {fileID: 7206917869468572995}
   - component: {fileID: 7206917869468572994}
+  - component: {fileID: 7206917869468572996}
   m_Layer: 12
   m_Name: PaintBrush_1
   m_TagString: PaintPen
@@ -22849,6 +22946,11 @@ PrefabInstance:
       propertyPath: cover
       value: 
       objectReference: {fileID: 1656070724}
+    - target: {fileID: 6996490853163896791, guid: 0192a1584fbe31946a11be62a5e551d7,
+        type: 3}
+      propertyPath: cinematicScene
+      value: KSK_Stage_3
+      objectReference: {fileID: 0}
     - target: {fileID: 7359191003048057380, guid: 0192a1584fbe31946a11be62a5e551d7,
         type: 3}
       propertyPath: distance
@@ -23542,7 +23644,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_InteractionLayers:
-    m_Bits: 4194304
+    m_Bits: 4294967295
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -23676,7 +23778,7 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
-  grabType: 0
+  grabType: 2
   isSingleGrab: 0
   isTwoHanded: 0
   grabDistanceThreshold: 0
@@ -23818,6 +23920,18 @@ MonoBehaviour:
     fillPass:
       shader: {fileID: 0}
       serializedProperties: []
+--- !u!114 &7206917869468572996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2398321479357278989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62fb9fb1177925e4b8a383be2b9db66c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &7359191004216950676 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1335587075326134428, guid: 7389f22bd42077240b0ae43f9c99d5fa,
@@ -23843,6 +23957,8 @@ GameObject:
   - component: {fileID: 337646863}
   - component: {fileID: 337646864}
   - component: {fileID: 7870469832021463331}
+  - component: {fileID: 7870469832021463332}
+  - component: {fileID: 7870469832021463333}
   m_Layer: 0
   m_Name: palette
   m_TagString: Palette
@@ -24223,6 +24339,39 @@ MonoBehaviour:
     fillPass:
       shader: {fileID: 0}
       serializedProperties: []
+--- !u!114 &7870469832021463332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7382057504506710936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62fb9fb1177925e4b8a383be2b9db66c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!135 &7870469832021463333
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7382057504506710936}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!137 &7886047209163975915
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
@@ -25442,7 +25591,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &9188600898013538296
 GameObject:
   m_ObjectHideFlags: 0
