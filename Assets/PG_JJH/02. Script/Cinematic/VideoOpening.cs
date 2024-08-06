@@ -55,7 +55,7 @@ namespace JJH
             }
             else
             {
-                Manager.Scene.LoadScene("Lobbby");
+                Manager.Scene.LoadScene("Lobby");
             }
 
             // Json save 로 영상 다시 안 틀기.
