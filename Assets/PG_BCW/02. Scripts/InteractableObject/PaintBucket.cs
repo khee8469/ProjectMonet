@@ -41,7 +41,7 @@ public class PaintBucket : InteractObject
     [Tooltip("물감을 잡거나 놓쳤을 때의 사운드")]
     [SerializeField] private int drawSound1 = 5200046;
 
-    [Tooltip("물감을 짤 때의 사운드 -> 물감 생성")]
+    [Tooltip("물감을 짤 때의 사운드 -> 물감 생성 // 일단 물감 생성을 안하니까 빼보자.")]
     [SerializeField] private int drawSound2 = 5200047;
 
     protected override void OnEnable() // 자신이 켜 졌을 때 
@@ -68,7 +68,11 @@ public class PaintBucket : InteractObject
         }
     }
 
-    //물감나오는거 구현
+    // 그러니까 이제 물감이 paint가 생성되는게 아니고 paint 생성 대신에 이 bucket이 pallet와 충돌했을 때 물감을 On 해준다. 
+
+
+
+    //물감나오는거 구현 --> 어차피 무조건 제스처 에서만 생성되는 놈임.
     public void PaintPlay()
     {
         Paint paintPrefab = Instantiate(paint, SpawnPosition.position, Quaternion.identity);
