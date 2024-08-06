@@ -35,8 +35,8 @@ namespace JJH
         [Tooltip("HintEffectSound -> 공통")]
         [SerializeField] private int hintSound = 5200045;
 
-        private int[] sounds; 
 
+        private int[] sounds = new int[2];
 
         private void Start()
         {

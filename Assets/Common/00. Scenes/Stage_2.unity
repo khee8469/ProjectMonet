@@ -1436,6 +1436,10 @@ MonoBehaviour:
   keyID: 1410002
   puzzle: {fileID: 1866665792}
   rb: {fileID: 7040396720254473169}
+  isOpend: 0
+  doorSound_1: 5300001
+  doorSound_2: 5300002
+  doorSound_3: 5300003
 --- !u!1 &82120131
 GameObject:
   m_ObjectHideFlags: 0
@@ -6854,6 +6858,8 @@ MonoBehaviour:
   lightHouseSound: {fileID: 0}
   distance: 3
   myOutline: {fileID: 0}
+  puzzleSound26: 5200026
+  puzzleSound27: 5200027
   myDirection: 2
 --- !u!114 &709365838
 MonoBehaviour:
@@ -10880,6 +10886,120 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1316398592
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1866665791}
+    m_Modifications:
+    - target: {fileID: 5070957623201672965, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5341469507273990139, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_Name
+      value: NewPuzzleDoor
+      objectReference: {fileID: 0}
+    - target: {fileID: 5492191289425949463, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.3639603
+      objectReference: {fileID: 0}
+    - target: {fileID: 5492191289425949463, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6.4646764
+      objectReference: {fileID: 0}
+    - target: {fileID: 5492191289425949463, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.18154907
+      objectReference: {fileID: 0}
+    - target: {fileID: 5492191289425949463, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 5492191289425949463, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5492191289425949463, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 5492191289425949463, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5492191289425949463, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5492191289425949463, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5492191289425949463, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6350865487831553018, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: puzzle
+      value: 
+      objectReference: {fileID: 1866665792}
+    - target: {fileID: 6412388462565015408, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_Size.x
+      value: 0.96932936
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412388462565015408, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 1.8703804
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412388462565015408, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_Size.z
+      value: 0.14968105
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412388462565015408, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_Center.x
+      value: -0.5235586
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412388462565015408, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_Center.y
+      value: 0.99667454
+      objectReference: {fileID: 0}
+    - target: {fileID: 6412388462565015408, guid: a44514d2c932e72488d7bd1ef54acf82,
+        type: 3}
+      propertyPath: m_Center.z
+      value: 0.043850794
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a44514d2c932e72488d7bd1ef54acf82, type: 3}
+--- !u!4 &1316398593 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5492191289425949463, guid: a44514d2c932e72488d7bd1ef54acf82,
+    type: 3}
+  m_PrefabInstance: {fileID: 1316398592}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1319321450
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13668,6 +13788,7 @@ MonoBehaviour:
   rewardItemIDList: 
   successItemIDList: d3831500d4831500d5831500d6831500
   initSetting: 0
+  soundID: 5200041
   isClear: 0
   paintItemID: 1420006
   lightHouse: {fileID: 8989428809878765206}
@@ -13690,6 +13811,9 @@ MonoBehaviour:
   moonPanel: {fileID: 13457398}
   notExitBool: 0
   isOnClear: 0
+  puzzleSound23: 5200023
+  puzzleSound24: 5200024
+  puzzleSound25: 5200025
 --- !u!1 &1676509360
 GameObject:
   m_ObjectHideFlags: 0
@@ -14154,6 +14278,8 @@ MonoBehaviour:
   lightHouseSound: {fileID: 0}
   distance: 3
   myOutline: {fileID: 0}
+  puzzleSound26: 5200026
+  puzzleSound27: 5200027
   myDirection: 1
 --- !u!114 &1690961968
 MonoBehaviour:
@@ -14682,6 +14808,8 @@ MonoBehaviour:
   lightHouseSound: {fileID: 0}
   distance: 3
   myOutline: {fileID: 0}
+  puzzleSound26: 5200026
+  puzzleSound27: 5200027
   myDirection: 3
 --- !u!114 &1731047160
 MonoBehaviour:
@@ -14974,6 +15102,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6928770086287375787}
+  - {fileID: 1316398593}
   - {fileID: 146930876307368247}
   - {fileID: 1905932346}
   - {fileID: 92398119}
@@ -15005,6 +15134,7 @@ MonoBehaviour:
   rewardItemIDList: d3831500d4831500d5831500d6831500
   successItemIDList: d2831500
   initSetting: 0
+  soundID: 5200041
   isClear: 0
   paintItemID: 1420005
   flashLight: {fileID: 1159962484}
@@ -15391,6 +15521,8 @@ MonoBehaviour:
   lightHouseSound: {fileID: 0}
   distance: 3
   myOutline: {fileID: 0}
+  puzzleSound26: 5200026
+  puzzleSound27: 5200027
   myDirection: 0
 --- !u!114 &1884117562
 MonoBehaviour:
@@ -27258,6 +27390,7 @@ MonoBehaviour:
   targetGear: {fileID: 394746390150155424, guid: ccebc29d6c9d1f24ba3d56c9e83d074d,
     type: 3}
   gearGameObject: {fileID: 6988833094322650283}
+  puzzleSound22: 5200022
 --- !u!135 &2468490656702945597
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -28266,7 +28399,7 @@ HingeJoint:
   m_Anchor: {x: 0, y: 1, z: 0}
   m_Axis: {x: 0, y: 1, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: 120.34903, y: 3.8499894, z: 255.96793}
+  m_ConnectedAnchor: {x: 120.347, y: 3.85, z: 255.972}
   serializedVersion: 2
   m_UseSpring: 1
   m_Spring:
@@ -31058,7 +31191,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5002792959568977813
 Transform:
   m_ObjectHideFlags: 0
@@ -38509,14 +38642,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4977402510656473185}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.00071553746, y: 0.71039563, z: -0.0021621692, w: 0.70379895}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 6.3639603, y: -6.4646764, z: 0.18154907}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 71458065}
   m_Father: {fileID: 1866665791}
-  m_LocalEulerAnglesHint: {x: 0.118, y: 90.534, z: -0.233}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1001 &6945565549477560316
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46302,6 +46435,7 @@ MonoBehaviour:
   targetGear: {fileID: 4009301450163082983, guid: 63666776ad8e91b42848110179c52cea,
     type: 3}
   gearGameObject: {fileID: 5261752239577337935}
+  puzzleSound22: 5200022
 --- !u!135 &8662442610348951259
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -46409,6 +46543,7 @@ MonoBehaviour:
   targetGear: {fileID: 5383421916083261471, guid: 3036dc38f1b0ce64bab93e6404fdf4f2,
     type: 3}
   gearGameObject: {fileID: 1728765565569883865}
+  puzzleSound22: 5200022
 --- !u!135 &8672945590483692944
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -46717,6 +46852,7 @@ MonoBehaviour:
   targetGear: {fileID: 3249738838456060181, guid: b5b80629ece07db41af89991316265e9,
     type: 3}
   gearGameObject: {fileID: 1247610476361768823}
+  puzzleSound22: 5200022
 --- !u!135 &8826443741972915248
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -47060,6 +47196,8 @@ MonoBehaviour:
   - {fileID: 1884117561}
   - {fileID: 1690961967}
   puzzleIndex: 0
+  puzzleSound28: 5200028
+  puzzleSound29: 5200029
   tolerance: 0.2
 --- !u!4 &9013943473925409153 stripped
 Transform:

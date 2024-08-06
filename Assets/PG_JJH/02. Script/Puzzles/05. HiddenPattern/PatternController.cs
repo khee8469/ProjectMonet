@@ -153,6 +153,6 @@ public class HiddenPatternController : MonoBehaviour, IPuzzleable
             pattern.interactionLayers = 0 ; //nothing 으로 못만지도록  
             pattern.handle.transform.localRotation = Quaternion.identity;   // 0 0 0 으로 초기화. 
         }
-        UpdatePuzzleManager(puzzle, puzzleIndex);
+        
     }
 }
