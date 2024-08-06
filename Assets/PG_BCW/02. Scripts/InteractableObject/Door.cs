@@ -20,6 +20,16 @@ public class Door : XRSocketInteractor
     [SerializeField]
     int questID = 1510010;
 
+    [Tooltip("잠김 사운드")]
+    [SerializeField]
+    int failedSoundID = 5300001;
+    [Tooltip("잠금 해제 사운드")]
+    [SerializeField]
+    int successSoundID = 5300002;
+    [Tooltip("문 열림 사운드")]
+    [SerializeField]
+    int openSoundID = 5300003;
+
 
     protected override void OnEnable()
     {
@@ -32,7 +42,7 @@ public class Door : XRSocketInteractor
         {
             //이미 클리어했다면 문을 열기
             if (rb != null) rb.isKinematic = false;
-            transform.parent.rotation = Quaternion.Euler(0, 180, 0);
+            transform.parent.parent.rotation = Quaternion.Euler(0, -120, 0);
         }
     }
 
@@ -44,6 +54,9 @@ public class Door : XRSocketInteractor
         if (args.interactableObject.transform.GetComponent<ItemObject>().ItemID != openKeyID)
         {
             this.interactionManager.SelectExit(args.interactorObject, args.interactableObject);
+
+            //실패 사운드
+            Manager.Sound.PlaySFX(failedSoundID);
         }
         else
         {
@@ -54,6 +67,31 @@ public class Door : XRSocketInteractor
 
             //인벤토리에서 열쇠사용완료..
             Manager.Item.UseSuccessItem(openKeyID);
+
+            //사운드 출력
+            Manager.Sound.PlaySFX(successSoundID);
+            //자동 문열림
+            StartCoroutine(OpenDoor());
+        }
+    }
+
+    IEnumerator OpenDoor()
+    {
+        yield return new WaitForSeconds(1F);
+
+        //사운드
+        Manager.Sound.PlaySFX(openSoundID);
+
+        float rate = 0f;
+
+        Quaternion startRot = transform.parent.parent.rotation;
+        Quaternion endRot = Quaternion.Euler(0, -120, 0);
+
+        while(rate < 1f)
+        {
+            rate += Time.deltaTime;
+            transform.parent.parent.rotation = Quaternion.Lerp(startRot, endRot, rate);
+            yield return null;
         }
     }
 }
