@@ -8,7 +8,7 @@ public class PaintBucket : InteractObject
     // 얘가 진짜 잡히는 물감이고 paint는 생성되는 물감임. 
 
     [Space(5)]
-    [Header("커스텀 컴포넌트")]    
+    [Header("커스텀 컴포넌트")]
     [Tooltip("생성 할 물감 색상")]
     [SerializeField]
     private PaintTypeEnum color;
@@ -31,6 +31,10 @@ public class PaintBucket : InteractObject
 
     [Tooltip("컬러 데이터 스크립터블 오브젝트")]
     public PaintTypeManager paintTypeManager;
+
+    [Header("컬러 관련 데이터")]
+    [Tooltip("컬러 열거형을 설정함.")]
+    public PaintTypeEnum paintType;
 
     [Tooltip("시작 포지션 저장")]
     public Vector3 startPosition;
@@ -68,7 +72,7 @@ public class PaintBucket : InteractObject
         }
     }
 
-    // 그러니까 이제 물감이 paint가 생성되는게 아니고 paint 생성 대신에 이 bucket이 pallet와 충돌했을 때 물감을 On 해준다. 
+    
 
 
 

@@ -48,7 +48,7 @@ public class Pallet : InteractObject
         {
             for (int i = 0; i < paintPos.Length; i++)
             {
-                if (paintPos[i].paintType == other.gameObject.GetComponent<Paint>().paintType)
+                if (paintPos[i].paintType == other.gameObject.GetComponent<PaintBucket>().paintType)
                 {
                     paintPos[i].gameObject.SetActive(true);
                     Manager.Sound.PlaySFX(drawSound_4);
