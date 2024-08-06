@@ -36,15 +36,40 @@ namespace JJH
         [Tooltip("온 클리어 시 기어 빠짐 방지 변수")]
         public bool isOnClear = false;
 
-        // OnClear 호출을 update 된 ipuzzle 에서 부르기 때문에 관리를 겹치지 않도록 잘 해줘야한다.
+        [Tooltip("퍼즐 사운드 23")]
+        [SerializeField] private int puzzleSound23 = 5200023;
+
+        [Tooltip("퍼즐 사운드 24")]
+        [SerializeField] private int puzzleSound24 = 5200024;
+
+        [Tooltip("퍼즐 사운드 25")]
+        [SerializeField] private int puzzleSound25 = 5200025;
+
+        [Tooltip("연속 재생 시켜 줄 int형 배열")]
+        [SerializeField] int[] sounds;
+
+        private void Start()
+        {
+            sounds[0] = puzzleSound23;
+            sounds[1] = puzzleSound24;
+            sounds[2] = puzzleSound25;
+        }
+
+        // OnClear가 또 호출되도 사운드가 재생되지 않도록 해줘야한다. 
         public override void OnClearPuzzle()
         {
-            Debug.Log("온 클리어 퍼즐 발동");
-
             base.OnClearPuzzle();
+            GearClear();
+
+            Manager.Sound.PlaySerialSFX(sounds);
+
+        }
+
+        public void GearClear()
+        {
             notExitBool = true;
-            lightHouse.pillar_Of_Light.gameObject.SetActive(true); // 빛 기둥 켜주기.  --> 이거 일단 스포트 라이트로 변경 시켜주기. 
-            if(moonPanel != null)
+            lightHouse.pillar_Of_Light.gameObject.SetActive(true);
+            if (moonPanel != null)
             {
                 moonPanel.gameObject.SetActive(true);
             }
@@ -55,13 +80,12 @@ namespace JJH
                 buttonPanels[i].outlineOn();
             }
 
-            StartCoroutine(DelayCoroutine()); // 딜레이 살짝 줘서 트랙 로테이션이 바로 켜지지 않도록 하기. 
-            //SoundPlay(); --> 사운드는 어디서 관리 할 지?           
+            StartCoroutine(DelayCoroutine());
         }
 
         // onClear 발동 전에 살짝 딜레이 주기 위한 코루틴 (track을 바로 풀어버리면 문제 생겨서 )
         private IEnumerator DelayCoroutine()
-        {         
+        {
             yield return new WaitForSeconds(0.7f);
 
             foreach (GearObject gear in gearList)
@@ -78,23 +102,18 @@ namespace JJH
 
         public void DecoGearRotate()
         {
-            foreach (var  gear in decoGearList)
+            foreach (var gear in decoGearList)
             {
                 gear.RotateRoutine(); // 인수 없이 그냥 돌리고 --> 내부에서 direction 값 줘서 회전 시키자. 
             }
 
-            foreach(var socketGear in gearSockets)
+            foreach (var socketGear in gearSockets)
             {
                 socketGear.OnGear();
             }
         }
 
-        public void SoundPlay()
-        {
-            // loop 재생 정상적인 상태인지? 
-            //Manager.Sound.PlaySFXLoop(gearRotationSound);
-        }
-    }
+    } 
 }
 
 

@@ -20,9 +20,6 @@ public static class Manager
     public static PoolManager Pool { get { return PoolManager.Instance; }}
     public static SoundManager Sound { get { return SoundManager.Instance;} }
 
-    public static SoundManager Sound { get { return SoundManager.Instance; } }
-
-
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
     {

@@ -1,6 +1,7 @@
 using Jc;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.XR.Interaction.Toolkit;
 
 namespace JJH
@@ -26,6 +27,19 @@ namespace JJH
 
         [Tooltip("문의 리지드 바디")]
         [SerializeField] private Rigidbody rb;
+
+        [Tooltip("잠겨 있는지 아닌지 판단 할 bool 변수")]
+        [SerializeField] private bool isOpend;
+
+        [Tooltip("문이 잠겨 있을 때의 사운드")]
+        [SerializeField] private int doorSound_1= 5300001;
+
+        [Tooltip("열쇠로 연 순간의 사운드")]
+        [SerializeField] private int doorSound_2 = 5300002;
+
+        [Tooltip("문을 열고 있을 때의 사운드")]
+        [SerializeField] private int doorSound_3 = 5300003;
+
 
 
         // 소켓에 넣으면 힌지 조인트 on 해서 밀고 들어 갈 수 있도록 한다.
@@ -53,9 +67,13 @@ namespace JJH
             {
                 if(item.ItemID == keyID)
                 {
+                    Manager.Sound.PlaySFX(doorSound_2); // 잠금 해제 사운드
+
                     Rigidbody rb = item.GetComponent<Rigidbody>();
                     Collider col = item.GetComponent<Collider>();
                     DoorOpen();
+                    
+                    // 열쇠 고정 상태 
                     rb.isKinematic = true;
                     rb.useGravity = false;
                     col.enabled = false;
@@ -69,6 +87,21 @@ namespace JJH
         // door는 ipuzzle 대신에 여기서 아이템을 사용했는지를 체크해서
         // 아이템을 제대로 사용한 상태면 문을 계속 열어놓기.
 
+        // 사람과 부딪혔을 때 내줄 문 잠겨 있는 사운드 
+        private void OnCollisionEnter(Collision collision)
+        {
+            if(isOpend==false) // 문이 닫혀 있을 때 
+            {
+                // 문에 계속 밖아도 막 재생 되지 않도록 해주기 
+                Manager.Sound.PlayContinousSFX(doorSound_1);
+            }
+            else if(isOpend ==true)
+            {
+                Manager.Sound.PlayContinousSFX(doorSound_3);
+            }
+           
+        }
+
         public void DoorOpen() 
         {
             Debug.Log("문이 열렸음.");
@@ -79,18 +112,20 @@ namespace JJH
 
         public void ActiveSetting()
         {
+            isOpend = false;
             hingeJoint.useLimits = true;
         }
 
         public void CompleteSetting()
         {
+            isOpend = true;
             // 소켓 비활성 
             hingeJoint.useLimits = false; // 컴플리트 상태면 문이 열려야함. 
         }
 
         public void DisActiveSetting() 
         {
-            Debug.Log("Door의 디스액티브 세팅");
+            isOpend = false;
             hingeJoint.useLimits = true; 
         }
 
