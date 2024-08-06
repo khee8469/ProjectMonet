@@ -76,6 +76,7 @@ namespace JJH
                 {
                     // 씬 로드를 한 번만 하도록 
                     Manager.Scene.LoadScene(SceneName);
+                    Debug.Log("씬 로드");
                     dup = true;
                 }               
             }

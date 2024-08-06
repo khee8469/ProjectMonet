@@ -32,14 +32,7 @@ namespace JJH
         private void Start()
         {
             // DrawObjectManager 에 붙어있는 IComparable 을 이용하여 정렬한다.
-            Array.Sort(drawObjectManagers); //어차피 둘이 같은 타입을 찾는 find를 하기 때문에 길이는 무조건 같
-
-            // 여기 직접 Add 해주지 말고. 저장 한 다음에 가져다 쓰는 방식으로 Int로 ID값 받고 OBJECT들은 각자 자신의 Draw id값이 있으니까
-            // 그 값을 이용해서 ChapterManager.DrawPartCheck[drawId] 이런식으로 쓰면 Start에서 단 한번만 돌리고도
-            // Dictionary를 계속 재사용 가능할 것이다.
-            // json을 잘 이용해서? 아니면 start 순서 이용해서 한 번만 돌 수 있게 해줘야함. 계속 Add 말고.
-            // 이게 계속 Add 하게 되면 Drawing part를 각 씬에 전부 배치해야 하는데 너무 극혐임.
-
+            Array.Sort(drawObjectManagers); 
             for (int i = 0; i < drawObjectManagers.Length; i++) //어차피 이 둘은 길이가 똑같음. 여기서 id 로만 int key 가능하면 어떻게든 될텐데... 
             {
                 drawCompleteCheckDic.Add(drawObjectManagers[i], ChapterManager.drawPartCheck[i]);
@@ -109,14 +102,8 @@ namespace JJH
                 // 완성본 그림 알파값 업그레이드 해주기
                 FinishedDraw.FinishAlphaUp.Invoke(drawingNumber); // 각 씬 마다 UnityEvent 를 부르는데
 
-
-
-                // 챕터 해금 부분을 퀘스트로 이동 -> UnLockStage 
-                // 퀘스트와 연계 했으므로 더이상 여기서 언락해주지 않는다. 
-                /*if (drawingNumber <= 2)
-                {
-                    ChapterManager.Instance.UnlockStage(drawingNumber + 1, true); // 3 부터는 인덱스 터짐. -> 여기서 stage 개방 json 저장 실행한다.  
-                }*/
+                Debug.Log("All complete");
+               
             }
         }
 

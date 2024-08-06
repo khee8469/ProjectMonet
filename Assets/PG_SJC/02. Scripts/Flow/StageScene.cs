@@ -84,13 +84,5 @@ namespace JJH
             isRoutine = false;
             yield return null;
         }
-
-        public override IEnumerator LoadEnvironment()
-        {
-            yield return envRef.InstantiateAsync();
-
-            
-        }
-
     }
 }

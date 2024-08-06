@@ -55,6 +55,8 @@ namespace JJH
             return color;
         }
 
+
+
         private void OnTriggerEnter(Collider other)
         {
             if(other.gameObject.CompareTag("PaintPen"))

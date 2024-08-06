@@ -48,10 +48,6 @@ namespace JJH
             yield return null;
 
         }
-        public override IEnumerator LoadEnvironment()
-        {
-            yield return null;
-        }
     }
 
 }

@@ -1,6 +1,7 @@
 using Jc;
 using JJH;
 using UnityEngine;
+using UnityEngine.XR.Content.Interaction;
 using UnityEngine.XR.Interaction.Toolkit;
 
 public class Pallet : InteractObject
@@ -41,8 +42,23 @@ public class Pallet : InteractObject
 
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (layer.Contain(other.gameObject.layer))
+        {
+            for (int i = 0; i < paintPos.Length; i++)
+            {
+                if (paintPos[i].paintType == other.gameObject.GetComponent<PaintBucket>().paintType)
+                {
+                    paintPos[i].gameObject.SetActive(true);
+                    Manager.Sound.PlaySFX(drawSound_4);
+                    break;
+                }
+            }
+        }
+    }
 
-    private void OnCollisionEnter(Collision collision)
+   /* private void OnCollisionEnter(Collision collision)
     {
         if (layer.Contain(collision.gameObject.layer))
         {
@@ -62,12 +78,12 @@ public class Pallet : InteractObject
 
             //Vector3 position = collision.contacts[0].point;
             //충돌체 삭제
-            Destroy(collision.gameObject);
+            //Destroy(collision.gameObject);
             //프리팹 생성 후 위치 고정
             //Paint prefab = Instantiate(paint, position, transform.rotation, transform);
             //prefab.gameObject.GetComponent<Rigidbody>().isKinematic = true;
         }
-    }
+    }*/
 
     protected override void OnSelectExited(SelectExitEventArgs args)
     {

@@ -93,7 +93,7 @@ namespace JJH
 
         private IEnumerator RotateOverTime()
         {
-            Debug.Log("dd");
+            
             float elapsedTime = 0.0f;
             Quaternion startingRotation = doorTr.localRotation;
             Quaternion targetRotation = Quaternion.Euler(0, 180, 0);
@@ -126,7 +126,7 @@ namespace JJH
 
         public void CompleteSetting()
         {
-            Debug.Log("Door의 컴플리트 세팅");
+            
             isOpend = true;
             DoorOpen();
         }
