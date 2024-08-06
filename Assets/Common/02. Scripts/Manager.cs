@@ -46,9 +46,9 @@ public static class Manager
         QuestManager.CreateInstance();
         PlayableDataManager.CreateInstance();
         ItemManager.CreateInstance();
-        SoundManager.CreateInstance();
         CameraManager.CreateInstance();
         Jc.UIManager.CreateInstance();
-        PoolManager.CreateInstance(); 
+        PoolManager.CreateInstance();
+        SoundManager.CreateInstance();
     }
 }
