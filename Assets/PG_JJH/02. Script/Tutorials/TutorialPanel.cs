@@ -26,7 +26,15 @@ namespace JJH
 
         [Tooltip("Next Button의 TEXT")]
         [SerializeField] private TextMeshProUGUI text;
-        
+
+        [Header("사운드")]
+        [Tooltip("다음 버튼 클릭 사운드")]
+        [SerializeField] private int systemSound3 = 5100003;
+
+        [Tooltip("닫기 버튼 클릭 사운드")]
+        [SerializeField] private int systemSound4 = 5100004; 
+
+
         private void Awake()
         {
             nextBtn.onClick.AddListener(NextPage);
@@ -46,22 +54,28 @@ namespace JJH
                 gameObject.transform.localRotation = Quaternion.identity;
             }
         }
+        // 닫기 버튼 클릭 
         public void ExitBtn()
         {
             if (playerTr != null)
             {
+                Manager.Sound.PlaySFX(systemSound4);
                 gameObject.transform.SetParent(null);
                 gameObject.SetActive(false);
                 currentPageIndex = 0; // 첫 페이지로 돌려주기.
                 text.text = "다음";
             }
         }
+
+        // 다음 버튼 클릭 
         public void NextPage()
         {
             if (currentPageIndex < pages.Count-1 ) 
             {
                 currentPageIndex++; // 페이지 숫자 업데이트 
                 ShowPage(currentPageIndex); // 0번 페이지를 보여준 이후
+                // 연속으로 누르면 시작 하는 부분의 사운드만 계속 재생되도록 함. (중첩 재생 x )
+                Manager.Sound.PlaySFX(systemSound3, false);
 
                 // 이게 눌렀을 때 바뀌는 거니까.. 여기서 "닫기"를 해줘야 할 듯
                 if(currentPageIndex >= pages.Count-1 )

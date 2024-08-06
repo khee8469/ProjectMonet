@@ -18,6 +18,12 @@ namespace JJH
         private Canvas menuCanvas;
         [SerializeField]
         private Canvas handCanvas;
+
+        [Header("사운드")]
+        [Tooltip("버튼 클릭 시 재생 할 사운드")]
+        [SerializeField]
+        private int systemSound_2 = 5100002;
+
         private void Start()
         {
             controllerCanvas.gameObject.SetActive(false);
@@ -28,19 +34,28 @@ namespace JJH
 
         public void ControllTuto()
         {
+            SoundPlay();
             controllerCanvas.gameObject.SetActive(true);
         }
         public void StageTuto()
         {
+            SoundPlay();
             stageCanvas.gameObject.SetActive(true);
         }
         public void MenuTuto()
         {
+            SoundPlay();
             menuCanvas.gameObject.SetActive(true);
         }
         public void HandTuto()
         {
+            SoundPlay();
             handCanvas.gameObject.SetActive(true);
+        }
+
+        public void SoundPlay()
+        {
+            Manager.Sound.PlaySFX(systemSound_2);
         }
     }
 }

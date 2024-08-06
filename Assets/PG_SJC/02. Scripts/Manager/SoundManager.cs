@@ -87,9 +87,11 @@ public class SoundManager : Singleton<SoundManager>
             availableSource.PlayOneShot(audioClipDic[id]);
 
         }
-        else // 다른 모든 sfx 중지 후 재생 (그런데 쓸 일이 있을지?)
+        else // 재생중인 해당 id값을 가진 audio의 실행을 중지하고 같은 id를 재생해준다.
         {
-            StopAllSFX();
+            //StopAllSFX();
+
+            StopSFXDistinct(id);
             AudioSource availableSource = GetAvailableSFXSource();
             availableSource.clip = audioClipDic[id];
             availableSource.Play();
