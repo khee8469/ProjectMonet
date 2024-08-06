@@ -50,18 +50,24 @@ namespace Jc
             StartCoroutine(OpeningRoutine());
         }
 
+
+
         IEnumerator OpeningRoutine()
         {
             yield return Addressables.InitializeAsync();
             titleTxt.text = "업데이트 확인중";
+            // 디버그용
+            yield return PatchVideo();
+
+            
             yield return CheckUpdate();
 
             if (!isDownloadFile)
                 yield break;
 
             titleTxt.text = "업데이트 진행중";
+            //yield return PatchVideo();
 
-            yield return PatchVideo();
             yield return PatchFiles();
         }
         #region 다운로드 체크
@@ -136,6 +142,8 @@ namespace Jc
             string label = videoLabel.labelString;
             var videoHandle = Addressables.GetDownloadSizeAsync(label);
             yield return videoHandle;
+            Debug.Log("비디오 다운로드 결과 : " + videoHandle.Result);
+
 
             patchMap.Add(label, 0);
             var handle = Addressables.DownloadDependenciesAsync(label, false);
