@@ -49,6 +49,9 @@ namespace Jc
         [Header("아이템 획득 텍스트 부모")]
         [SerializeField]
         public Transform notificationsPanel;
+
+        [Header("ui 사운드")]
+        [SerializeField] private int systemSound_1 = 
         
 
         private bool onPopup = false;
@@ -121,6 +124,9 @@ namespace Jc
             infoGruop.transform.localRotation = Quaternion.identity;*/
 
             // 카메라 고정이 아닌 몸통 고정 
+
+            // ui 킬 때의 시스템 사운드 재생  
+
             if (playerTr != null)
             {
                 infoGruop.transform.parent = playerTr;

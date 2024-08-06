@@ -21,6 +21,11 @@ public class Pallet : InteractObject
     public Vector3 startPosition;
     public Quaternion startRotation;
 
+    [Tooltip("팔레트를 집거나 놓았을 때의 사운드")]
+    [SerializeField] private int drawSound_3 = 5200048;
+
+    [Tooltip("팔레트 위에 물감이 생성되는 사운드")]
+    [SerializeField] private int drawSound_4 = 5200049; 
 
 
     private void Start()
@@ -50,6 +55,7 @@ public class Pallet : InteractObject
                 if (paintPos[i].paintType == collision.gameObject.GetComponent<Paint>().paintType)
                 {
                     paintPos[i].gameObject.SetActive(true);
+                    Manager.Sound.PlaySFX(drawSound_4);
                     break;
                 }
             }
@@ -68,9 +74,15 @@ public class Pallet : InteractObject
         base.OnSelectExited(args);
         transform.position = startPosition;
         transform.rotation = startRotation;
+        Manager.Sound.PlaySFX(drawSound_3);
 
     }
 
+    protected override void OnSelectEntering(SelectEnterEventArgs args)
+    {
+        base.OnSelectEntering(args);
+        Manager.Sound.PlaySFX(drawSound_3);
+    }
 
 
 

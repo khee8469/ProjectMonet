@@ -68,6 +68,16 @@ namespace JJH
         [Tooltip("자신의 로테이션 위치")]
         public Quaternion startRotation;
 
+        [Tooltip("펜이 잡힘 / 놓음 사운드")]
+        [SerializeField] private int drawSound_5 = 5200050;
+
+        [Tooltip("붓에 물감이 묻었을 때의 사운드")]
+        [SerializeField] private int drawSound_4 = 5200049;
+
+        [Tooltip("붓질 하는 소리 ")]
+        [SerializeField] private int drawSound_6 = 5200051;
+
+
         private void Start() // 시작 시에는 무조건 하얀색. 
         {
             currentPaintType = PaintTypeEnum.None; //기본 색상으로 지정해주기. 
@@ -99,6 +109,9 @@ namespace JJH
         public void Draw()
         {
             RaycastHit hit;
+
+            // 붓질하는 소리 연속재생 방지 
+            Manager.Sound.PlayContinousSFX(drawSound_6);
 
             if (Physics.Raycast(tip.position, tip.forward, out hit, distance, drawingLayer))
             {
@@ -166,6 +179,8 @@ namespace JJH
             }
             else  // RayCast가 닿지 않을 때도 stop 이후에 다시 그리게 되면 너무 line Renderer가 많이 생성되는 문제가 발생한다. 
             {
+             
+
                 DrawingStop();             
             }
         }
@@ -230,6 +245,9 @@ namespace JJH
         // 실제로 색깔 변경을 위해 사용 할 함수
         public void ChangeColor(PaintTypeEnum _paintTypeEnum)
         {
+            // 붓에 물감이 묻었을 때의 소리 
+            Manager.Sound.PlaySFX(drawSound_4);
+
             ChangeColorAllStop(); // 일단 이전 버전을 다 지우고 시작하는게 맞을 듯 ? 
             currentPaintType = _paintTypeEnum;
             tipMaterial.color = paintTypeManager.GetColorByType(currentPaintType);
@@ -259,16 +277,16 @@ namespace JJH
             base.OnSelectEntered(args);
 
             StartDrawing();
+            Manager.Sound.PlaySFX(drawSound_5);
         }
 
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
-
             base.OnSelectExited(args);
             Debug.Log("펜 셀렉트 엑시트");
             transform.position = startPosition;
             transform.rotation = startRotation;
-
+            Manager.Sound.PlaySFX(drawSound_5);
             DrawingStop();
             RemoveALLLine(); //라인 다 지우고
                              // 해당하고 있는 DrawObject의 퍼센트를 초기화한다. --> 라인이 그려져 있는 DrawManager가 뭔지를 알고 있어야 하는데... 

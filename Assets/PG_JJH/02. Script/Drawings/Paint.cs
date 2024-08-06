@@ -8,7 +8,6 @@ namespace JJH
         // 펜이 이 물감의 color를 가져와서 그 부분을 펜의 tip에 컬러에 넣는다.
         // 그 부분을 해줘야한다. 
 
-
         [Header("컬러 관련 데이터")]
         [Tooltip("컬러 열거형을 설정함.")]
         public PaintTypeEnum paintType;
@@ -71,12 +70,6 @@ namespace JJH
             }
         }
 
-        
-
-
-
-
     }
-
 }
 

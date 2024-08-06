@@ -15,6 +15,9 @@ public class FinishedDraw : MonoBehaviour
     [Tooltip("채색이 완료 될 시에 완료 될 퀘스트 아이디 할당.")]
     public int CompleteQuestID;
 
+    [Tooltip("그림이 완전히 완료되었을 때 재생해 줄 사운드")]
+    [SerializeField] private int drawSound_8 = 5200053;
+
     // 챕터에 있는 완성 그림에 이거 있어야함. 
 
     private void Awake()
@@ -52,7 +55,6 @@ public class FinishedDraw : MonoBehaviour
             color.a = 1f; // 1로 돌려주기.
             spriteRenderer.color = color; //구조체라 다시 대입 필요
             QuestComplete(CompleteQuestID);  // 해당하는 그림이 알파 업 될 때 해당 퀘스트도 진행 상태로 변경해주기.
-
         }
     }
 
@@ -69,6 +71,11 @@ public class FinishedDraw : MonoBehaviour
         Quest quest = Manager.Quest.QuestDic[questID];
         if (quest.State == QuestState.Clear || quest.State == QuestState.Complete)
             return;
-        quest.ChangeState(QuestState.Clear);
+        quest.ChangeState(QuestState.Clear);    
+        Manager.Sound.PlaySFX(drawSound_8);
+
     }
+
+    
+
 }
