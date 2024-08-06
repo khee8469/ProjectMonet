@@ -6877,7 +6877,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -13814,6 +13814,7 @@ MonoBehaviour:
   puzzleSound23: 5200023
   puzzleSound24: 5200024
   puzzleSound25: 5200025
+  clearEffect: {fileID: 0}
 --- !u!1 &1676509360
 GameObject:
   m_ObjectHideFlags: 0
@@ -14297,7 +14298,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -14827,7 +14828,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -15142,6 +15143,8 @@ MonoBehaviour:
   puzzleClearSound: 5200041
   puzzleSound21: 5200021
   hintSound: 5200045
+  clearEffect: {fileID: 0}
+  hintEffect: {fileID: 0}
 --- !u!65 &1866665793
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15540,7 +15543,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -16992,6 +16995,11 @@ PrefabInstance:
       propertyPath: nightDirectionalLight
       value: 
       objectReference: {fileID: 238804310}
+    - target: {fileID: 1383411354562638627, guid: c90338e771cf40e448152dbee3923c0c,
+        type: 3}
+      propertyPath: conditions.Array.data[0]
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1383411354562638627, guid: c90338e771cf40e448152dbee3923c0c,
         type: 3}
       propertyPath: rewardItemIDList.Array.size

@@ -25,6 +25,8 @@ namespace JJH
         [SerializeField] private GameObject moonPanel;
 
 
+        [Header("사운드 및 이펙트")]
+        [Space(5)]
         // 이 세개의 사운드를 배열로 만들어서 재생해보기. 
         [Tooltip("퍼즐 완료 사운드 --> puzzle manager에서 재생됨 -->  여기서 재생 할 필요 x ")]
         [SerializeField] private int puzzleClearSound = 5200041;
@@ -35,6 +37,11 @@ namespace JJH
         [Tooltip("HintEffectSound -> 공통")]
         [SerializeField] private int hintSound = 5200045;
 
+        [Tooltip("원판 클리어 -> 퍼즐 완료 이펙트 ")]
+        [SerializeField] private GameObject clearEffect;
+
+        [Tooltip("원판 클리어 --> 퍼즐 힌트 이펙트")]
+        [SerializeField] private GameObject hintEffect;
 
         private int[] sounds = new int[2];
 
@@ -67,6 +74,8 @@ namespace JJH
             base.OnClearPuzzle();
 
             Manager.Sound.PlaySerialSFX(sounds);
+
+
         }
 
     }

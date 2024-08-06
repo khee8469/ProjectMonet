@@ -64,6 +64,7 @@ public class FinishedDraw : MonoBehaviour
     // 색칠하기 퀘스트를 clear 상태로 바꿔준다. 
     public void QuestComplete(int questID)
     {
+        Debug.Log("QuestComplete");
         if (questID < 1)
             return;
         if (!Manager.Quest.QuestDic.ContainsKey(questID))
@@ -74,8 +75,8 @@ public class FinishedDraw : MonoBehaviour
         Quest quest = Manager.Quest.QuestDic[questID];
         if (quest.State == QuestState.Clear || quest.State == QuestState.Complete)
             return;
-        quest.ChangeState(QuestState.Clear);
 
+        quest.ChangeState(QuestState.Clear);
         coroutine = StartCoroutine(startSound());
 
     }

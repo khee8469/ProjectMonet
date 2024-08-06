@@ -11,7 +11,7 @@ namespace JJH
         [Tooltip("타임 라인의 End 타임")]
         [SerializeField] private float endTime;
 
-        [Tooltip("TimeLine이 끝났을 시 로딩 해 줄 씬 --> Lobby or ending")]
+        [Tooltip("TimeLine이 끝났을 시 로딩 해 줄 씬 --> Lobby or ending .. but 4스테이지 안써서 all roading")]
         [SerializeField] private string roadingScene;
 
         private void Awake()
