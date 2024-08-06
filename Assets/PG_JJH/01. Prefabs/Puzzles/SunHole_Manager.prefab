@@ -60,16 +60,21 @@ MonoBehaviour:
   clearQuestID: -1
   rewardItemIDList: 
   successItemIDList: 
+  initSetting: 0
+  soundID: 5200041
   isClear: 0
   paintItemID: 7
-  nightSkybox: {fileID: 2100000, guid: 3876d0e183013044aab5adba683217d7, type: 2}
-  afternoonSkybox: {fileID: 2100000, guid: 8b7dd0809c7c6498789fa32a61eaa6cb, type: 2}
-  nightDirectionalLight: {fileID: 0}
-  darkMaterial: {fileID: 2100000, guid: 2e1193f93e840cf44ac4fcc8b1918603, type: 2}
-  whiteMaterial: {fileID: 2100000, guid: 8dee4bd979641f74b89dbc359c80e7d0, type: 2}
-  newDirectLight: {fileID: 0}
-  boxCollider: {fileID: 0}
+  skyBoxMaterial: {fileID: 0}
   moonPanel: {fileID: 0}
+  directionalLight: {fileID: 0}
+  sunObject: {fileID: 0}
+  color: {r: 0.6901961, g: 0.6901961, b: 0.6901961, a: 1}
+  exposure: 1
+  darkColor: {r: 0.13725491, g: 0.13725491, b: 0.13725491, a: 1}
+  darkExposure: 0.6
+  upDownCount: 0
+  leftRightCount: 0
+  clearEffect: {fileID: 0}
 --- !u!108 &3084663288261201558
 Light:
   m_ObjectHideFlags: 0
@@ -213,7 +218,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 10.24, y: 10.24}
+  m_Size: {x: 16, y: 16}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
