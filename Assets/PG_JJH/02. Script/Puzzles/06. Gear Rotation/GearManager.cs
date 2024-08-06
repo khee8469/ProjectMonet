@@ -46,7 +46,8 @@ namespace JJH
         [SerializeField] private int puzzleSound25 = 5200025;
 
         [Tooltip("연속 재생 시켜 줄 int형 배열")]
-        [SerializeField] int[] sounds;
+        private int[] sounds = new int[3];
+
 
         private void Start()
         {

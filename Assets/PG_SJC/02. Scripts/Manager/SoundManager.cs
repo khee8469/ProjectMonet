@@ -87,9 +87,11 @@ public class SoundManager : Singleton<SoundManager>
             availableSource.PlayOneShot(audioClipDic[id]);
 
         }
-        else // 다른 모든 sfx 중지 후 재생 (그런데 쓸 일이 있을지?)
+        else // 재생중인 해당 id값을 가진 audio의 실행을 중지하고 같은 id를 재생해준다.
         {
-            StopAllSFX();
+            //StopAllSFX();
+
+            StopSFXDistinct(id);
             AudioSource availableSource = GetAvailableSFXSource();
             availableSource.clip = audioClipDic[id];
             availableSource.Play();
@@ -98,7 +100,7 @@ public class SoundManager : Singleton<SoundManager>
 
     // 만약 연속적으로 같은 소리가 나야할 때 소리가 겹치면 안될 때 사용할 효과음 재생 
     // 해당 효과음이 완전히 끝날 때 까지 대기한 후 다시 재생함. 
-    //  ex) 돌림판 돌릴 시 연속적으로 소리가 나는 상황을 방지함.
+    //  ex) 돌림판 돌릴 시 연속적으로 소리가 나는 상황을 방지함. ++ 붓을 칠할때의 연속적인 소리 발생 방지 
     public void PlayContinousSFX(int id)
     {
         if (!CheckContains(id))
