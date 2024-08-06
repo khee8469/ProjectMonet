@@ -57,7 +57,7 @@ public class MiniatureSocket : XRSocketInteractor
             //지정된 아이템이면 레이어변환해서 핸드트래킹으로만 조작가능하게
             else
             {
-                args.interactableObject.transform.GetComponent<ItemObject>().interactionLayers = handTrackingMask;
+                //args.interactableObject.transform.GetComponent<ItemObject>().interactionLayers = handTrackingMask;
 
                 coroutine = StartCoroutine(SuccessRoutine(args));
 

@@ -30,6 +30,9 @@ public class Door : XRSocketInteractor
     [SerializeField]
     int openSoundID = 5300003;
 
+    [Tooltip("문 열리는 시간")]
+    [SerializeField]
+    float openSpeed = 3;
 
     protected override void OnEnable()
     {
@@ -89,7 +92,7 @@ public class Door : XRSocketInteractor
 
         while(rate < 1f)
         {
-            rate += Time.deltaTime;
+            rate += Time.deltaTime / openSpeed;
             transform.parent.parent.rotation = Quaternion.Lerp(startRot, endRot, rate);
             yield return null;
         }
