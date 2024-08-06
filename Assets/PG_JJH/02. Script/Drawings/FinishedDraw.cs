@@ -71,11 +71,19 @@ public class FinishedDraw : MonoBehaviour
         Quest quest = Manager.Quest.QuestDic[questID];
         if (quest.State == QuestState.Clear || quest.State == QuestState.Complete)
             return;
-        quest.ChangeState(QuestState.Clear);    
-        Manager.Sound.PlaySFX(drawSound_8);
+        quest.ChangeState(QuestState.Clear);
+
+        coroutine = StartCoroutine(startSound());
 
     }
 
-    
+    Coroutine coroutine = null;
+
+    private IEnumerator startSound()
+    {
+        yield return new WaitForSeconds(1f);
+        Manager.Sound.PlaySFX(drawSound_8);
+    }
+
 
 }
