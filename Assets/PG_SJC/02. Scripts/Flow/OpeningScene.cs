@@ -36,7 +36,7 @@ namespace Jc
         [SerializeField]
         private AssetLabelReference environmentLabel;
         [SerializeField]
-        private AssetLabelReference objectLabel;
+        private AssetLabelReference textureLabel;
         [SerializeField]
         private AssetLabelReference videoLabel;
 
@@ -55,30 +55,25 @@ namespace Jc
         IEnumerator OpeningRoutine()
         {
             yield return Addressables.InitializeAsync();
-            titleTxt.text = "업데이트 확인중";
-            // 디버그용
-            yield return PatchVideo();
-
-            
+            titleTxt.text = "업데이트 확인중";            
             yield return CheckUpdate();
 
             if (!isDownloadFile)
                 yield break;
 
             titleTxt.text = "업데이트 진행중";
-            //yield return PatchVideo();
+            yield return PatchVideo();
 
             yield return PatchFiles();
         }
         #region 다운로드 체크
         IEnumerator CheckUpdate()
         {
-            List<string> labels = new List<string>() 
-            { 
+            List<string> labels = new List<string>()
+            {
                 itemLabel.labelString,
                 environmentLabel.labelString,
-                objectLabel.labelString,
-                videoLabel.labelString
+                textureLabel.labelString,
             };
 
             foreach (string label in labels)
@@ -166,7 +161,7 @@ namespace Jc
             {
                 itemLabel.labelString,
                 environmentLabel.labelString,
-                objectLabel.labelString
+                textureLabel.labelString,            
             };
 
             foreach (string label in labels)
