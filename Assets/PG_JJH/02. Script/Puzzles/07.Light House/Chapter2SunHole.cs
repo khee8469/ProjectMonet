@@ -1,8 +1,4 @@
 using Jc;
-using JetBrains.Annotations;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Chapter2SunHole : PaintRewardPuzzle
@@ -54,13 +50,13 @@ public class Chapter2SunHole : PaintRewardPuzzle
     [Tooltip("상 하 버튼 카운트")]
     [SerializeField] private int upDownCount;
 
-    public int UpDownCount { get { return upDownCount; } set { upDownCount = value; } }  
+    public int UpDownCount { get { return upDownCount; } set { upDownCount = value; } }
 
 
     [Tooltip("좌 우 버튼 카운트")]
     [SerializeField] private int leftRightCount;
 
-    public int LeftRightCount { get {return leftRightCount; } set {leftRightCount=value ; } }
+    public int LeftRightCount { get { return leftRightCount; } set { leftRightCount = value; } }
 
 
 
@@ -77,7 +73,7 @@ public class Chapter2SunHole : PaintRewardPuzzle
         //mat[0] = darkMaterial;
         //meshRenderer.materials = mat;
         moonPanel.SetActive(false); // 일단 시작 시에는 패널을 무조건 꺼두기. 
-        if(sunObject != null )
+        if (sunObject != null)
         {
             sunObject.SetActive(false);
         }
@@ -85,22 +81,19 @@ public class Chapter2SunHole : PaintRewardPuzzle
         // 시작 시 0 으로 count 초기화 
         upDownCount = 0;
         leftRightCount = 0;
-
-
     }
 
     public void MoonChange(bool boolean)
     {
-        if(moonPanel!=null)
-            moonPanel.SetActive(boolean);     
-    }
-    
-    public void SunChange(bool boolean)
-    {
-        if(sunObject!=null)
-            sunObject.SetActive(boolean);
+        if (moonPanel != null)
+            moonPanel.SetActive(boolean);
     }
 
+    public void SunChange(bool boolean)
+    {
+        if (sunObject != null)
+            sunObject.SetActive(boolean);
+    }
 
     public void DarkSkyBox()
     {
@@ -111,25 +104,25 @@ public class Chapter2SunHole : PaintRewardPuzzle
         }
     }
 
-
     public override void OnClearPuzzle()
     {
         base.OnClearPuzzle();
+        ClearHouse();
+
+    }
+
+    public void ClearHouse()
+    {
         MoonChange(false);
         SunChange(true);
-
-        // 완성 시에 변경 시켜 줄 스카이박스  --> complet setting starting. 
-        if(skyBoxMaterial!=null)
+        if (skyBoxMaterial != null)
         {
-            skyBoxMaterial.SetColor("_Tint", color );
+            skyBoxMaterial.SetColor("_Tint", color);
             skyBoxMaterial.SetFloat("_Exposure", exposure);
         }
 
-
         directionalLight.intensity = 1.0f;
-        //boxCollider.enabled = false; // 콜라이더를 꺼버려서 다시 panel이 켜지는 일을 방지한다. 
         Debug.Log("등대 온클리어");
-
     }
 
 

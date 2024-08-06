@@ -74,10 +74,12 @@ namespace JJH
         [SerializeField]
         public Outlinable myOutline;
 
-        /*[Tooltip("Ray로 눌리기 방지 ")]
-        [SerializeField] private bool isSelecting;*/
+        [Tooltip("버튼이 눌리는 사운드 26 ")]
+        [SerializeField] private int puzzleSound26 = 5200026;
 
-        //등대의 각도가 미리 정해둔 각도 내에 들어왔을 때. --> 완료 체크 할 것. 
+        [Tooltip("등대 회전 사운드 27 ")]
+        [SerializeField] private int puzzleSound27 = 5200027;
+
 
         protected override void Awake()
         {
@@ -96,9 +98,6 @@ namespace JJH
 
             // 얘는 자꾸 빠져서 그냥 켜둬야 할 것 같은데 
             myOutline.enabled = true;
-            
-
-
         }
 
         private void Start()
@@ -169,19 +168,21 @@ namespace JJH
         // 버튼이 들어가는 모습을 구현 할 코루틴 
         private IEnumerator PushLerpRoutine(Vector3 start, Vector3 end, float duration)
         {
-            
+
             float elapsed = 0f;
             isPushing = true; // 누르고 있으면 다른 키 누르지 못하게 함.
+
+            // 버튼이 눌리는 사운드 재생 -> 26
+            Manager.Sound.PlaySFX(puzzleSound26);
+
             while (elapsed < duration)
             {
-
                 float t = elapsed / duration;
                 button.transform.localPosition = Vector3.Lerp(start, end, t);
                 elapsed += Time.fixedDeltaTime;
                 yield return null;
             }
 
-            
             button.localPosition = end; // last Position 을 받아서 저장.        
         }
 
@@ -210,7 +211,7 @@ namespace JJH
         private void LightHouseRotation(Direction myDirection)
         {
             if (isRotating == true) return;
-   
+
             switch (myDirection)
             {
                 case Direction.UP: // 위 
@@ -234,7 +235,7 @@ namespace JJH
                     // up button -> 9번 까지는 눌려져야 한다.
                     puzzleSun.UpDownCount++;
                     Debug.Log($"{puzzleSun.UpDownCount} updowncount");
-                    if(puzzleSun.UpDownCount < 10)
+                    if (puzzleSun.UpDownCount < 10)
                     {
                         StartCoroutine(RotationRoutine(start, end, bottomStart, bottomEnd, duration)); // 눌리는 루틴인데 이 조건이 지금 
                     }
@@ -260,8 +261,8 @@ namespace JJH
 
                     puzzleSun.UpDownCount--;
                     Debug.Log($"{puzzleSun.UpDownCount} updowncount");
-                    
-                    if(puzzleSun.UpDownCount > -10)
+
+                    if (puzzleSun.UpDownCount > -10)
                     {
                         StartCoroutine(RotationRoutine(start, end, bottomStart, bottomEnd, duration));
                     }
@@ -293,7 +294,7 @@ namespace JJH
                     // 좌 --> -9 까지 회전 가능
                     puzzleSun.LeftRightCount--;
                     Debug.Log($"LeftRightCount {puzzleSun.LeftRightCount}");
-                    if(puzzleSun.LeftRightCount > -10)
+                    if (puzzleSun.LeftRightCount > -10)
                     {
                         StartCoroutine(RotationRoutine(start, end, bottomStart, bottomEnd, duration));
                     }
@@ -319,7 +320,7 @@ namespace JJH
 
                     puzzleSun.LeftRightCount++;
                     Debug.Log($"LeftRightCount {puzzleSun.LeftRightCount}");
-                    if(puzzleSun.LeftRightCount < 10)
+                    if (puzzleSun.LeftRightCount < 10)
                     {
                         StartCoroutine(RotationRoutine(start, end, bottomStart, bottomEnd, duration));
                     }
@@ -336,13 +337,11 @@ namespace JJH
         // 얘는 단독으로 돌려줘야하는 코루틴이니까 코루틴 매니저 이용 없이 코루틴 따로 돌려주자. 
         private IEnumerator RotationRoutine(Quaternion start, Quaternion end, Quaternion bottomStart, Quaternion bottomEnd, float duration)
         {
-            
-            if (lightHouseSound != null) // manager를 통한 사운드 출력 --> 등대 움직이는 소리
-            {
-                //Manager.Sound.PlaySFX(lightHouseSound);
-            }
-
             isRotating = true; // 로테이팅 중이면 버튼 안 눌리도록 
+
+            // 등대 회전 사운드
+            Manager.Sound.PlaySFX(puzzleSound27);
+
             float elapsed = 0f;
             while (elapsed < duration)
             {
@@ -352,23 +351,6 @@ namespace JJH
                 lightHouseHead.transform.localRotation = Quaternion.Lerp(start, end, t);
 
                 lightBottom.transform.localRotation = Quaternion.Lerp(bottomStart, bottomEnd, t);
-
-                /*if (lightHouseHead.transform.localEulerAngles.x >= 45)
-                {
-                    break;
-                }
-                if (lightHouseHead.transform.localEulerAngles.x <= 315)
-                {
-                    break;
-                }
-                if(lightHouseHead.transform.localEulerAngles.z <=315)
-                {
-                    break;
-                }
-                if (lightHouseHead.transform.localEulerAngles.z >=45)
-                {
-                    break;
-                }*/
 
                 elapsed += Time.deltaTime;
                 yield return null;
@@ -407,33 +389,6 @@ namespace JJH
             this.enabled = boolean;
         }
 
-        /* public void RegistObject(PuzzleManager puzzle)
-         {
-             puzzle.puzzleObjects.Add(this);
-         }
-
-         public void UpdatePuzzleManager(PuzzleManager puzzle, int index)  // 여기서 업데이트 할 거는 없다. 버튼이니까.
-         {
-             puzzle.UpdateCondition(index);
-         }
-
-         public void ActiveSetting()
-         {
-             MyEnable(true);
-             Debug.Log("버튼의 액티브 세팅");
-             //puzzleSun.moonPanel.gameObject.SetActive(true); --> 여기서 말고 이거는 트리거로 따로 관리 해 줘야 할 듯함.
-         }
-
-         public void DisActiveSetting()
-         {
-             MyEnable(false);  // 이거 왜 세팅이 안되는거지? 계속 눌리는데.. ㅠㅠ 
-         }
-
-         public void CompleteSetting() // 그냥 컴플리트 되면 눌리지 않도록만 해주자. 
-         {
-             MyEnable(false);
-             Debug.Log("버튼의 컴플리트 세팅");
-         }*/
         #region 인터페이스 오버라이드
         public float GetInteractDistance()
         {
