@@ -32,7 +32,6 @@ public static class Manager
         Jc.DataManager.ReleaseInstance();
         PlayableDataManager.ReleaseInstance();
         ItemManager.ReleaseInstance();
-        SoundManager.ReleaseInstance();
         CameraManager.ReleaseInstance();
         Jc.UIManager.ReleaseInstance();
         PoolManager.ReleaseInstance();
@@ -51,6 +50,5 @@ public static class Manager
         CameraManager.CreateInstance();
         Jc.UIManager.CreateInstance();
         PoolManager.CreateInstance(); 
-        SoundManager.CreateInstance();
     }
 }

@@ -20,7 +20,7 @@ namespace JJH
         [SerializeField] private new HingeJoint hingeJoint;
 
         [Tooltip("열쇠의 item ID ")]
-        [SerializeField] private int keyID = 1410002;  // 임시로 내가 체크해야 하는 itemID를 가지고 있다고 치자. 
+        [SerializeField] private int keyID = 1410002;  
 
         [Tooltip("5번 퍼즐 퍼즐 매니저")]
         [SerializeField] private HiddenPatternPuzzle puzzle;
@@ -40,23 +40,13 @@ namespace JJH
         [Tooltip("문을 열고 있을 때의 사운드")]
         [SerializeField] private int doorSound_3 = 5300003;
 
-
-
-        // 소켓에 넣으면 힌지 조인트 on 해서 밀고 들어 갈 수 있도록 한다.
-        // 앞으로 힌지 조인트 계속 켜주면 된다. 
-
-        // 이거는 퍼즐이 아니니까 인터페이스를 상속하면 안될텐데 관리를 어떻게 해 줄지 고민해야함. 
+        // 힌지 조인트 대신에 그냥 문 열리도록 해야하는데...
 
         protected override void Awake()
         {
             base.Awake();
             RegistObject(puzzle); // 퍼즐 등록 
             hingeJoint.useLimits = true; // 이 부분 순서 잘 생각하기. --> start 에서 안돌려도 되면 인터페이스로 옮기기.
-        }
-
-        protected override void Start()
-        {
-            base.Start();      
         }
 
         // doorkey의 itemID를 통해서 체크한다. 
