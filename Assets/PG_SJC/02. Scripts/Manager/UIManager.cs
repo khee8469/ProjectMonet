@@ -53,7 +53,8 @@ namespace Jc
         [Header("ui 사운드")]
         [Tooltip("인벤토리 창 on 사운드")]
         [SerializeField] private int systemSound_1 = 5100001;
-
+        [Tooltip("토스트 텍스트 사운드")]
+        [SerializeField] private int systemSound_7 = 5100007;
 
 
         private bool onPopup = false;
@@ -188,6 +189,9 @@ namespace Jc
             toastPopUp.SetActive(true);
             //텍스트 생성 및 입력
             AddNotification(itemName);
+
+            //사운드 출력
+            Manager.Sound.PlaySFX(systemSound_7);
         }
         //토스트 창 닫기
         public void CloseToast()
