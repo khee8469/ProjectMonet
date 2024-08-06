@@ -51,28 +51,29 @@ namespace JJH
         [SerializeField] private LightPanelButton[] buttons;
 
         [Tooltip("퍼즐 인덱스")]
-        [SerializeField] private int puzzleIndex; 
-        
+        [SerializeField] private int puzzleIndex;
+
+        [Tooltip("퍼즐 사운드 28 -> 달에 닿음")]
+        [SerializeField] private int puzzleSound28 = 5200028;
+
+        [Tooltip("퍼즐 사운드 29 -> 등대 빛이 꺼짐")]
+        [SerializeField] private int puzzleSound29 = 5200029;
+
 
         // 빛 기둥 같은 경우는 이제 그냥 켜주기만 하면 되는 느낌이겠지. 
         // ray 보다는 패널 에서 자기 위치 체크를 하는게 낫지 않나? 
 
         // Ray 안 쓰고 그냥 각도로 하는 중이니까 각도로 하는게 나을 수도 
-
-
         private void Awake()
         {
             //PillarChange(false); // 일단 어웨이크 에서 꺼주자.
             RegistObject(sunHole);
 
         }
-
-
         private void PillarChange(bool boolean)
         {
             pillar_Of_Light.SetActive(boolean);
         }
-
 
         // 등대의 각도와 태양의 각도 
 
@@ -91,11 +92,12 @@ namespace JJH
             // 지금 임의적으로 숫자 넣어준거임
             if ((angleX >= 20 - tolerance && angleX <= 20 + tolerance)&&(angleZ >= 355 - tolerance && angleZ <= 355 + tolerance))
             {
+                // 달에 닿으면 소리 재생 sound 28
+                Manager.Sound.PlaySFX(puzzleSound28);
+
                 sunHole.OnClearPuzzle();
-                Debug.Log("정답 체크");
                 DeAactiveLight_Button();
                 ChangeRoutine(); // 등대 빛 일단 끄자 이상해 보임.. 
-                MyCompleteRotation();
                 sunHole.UpdateCondition(puzzleIndex);
                 for (int i = 0; i < buttons.Length; i++)
                 {
@@ -134,12 +136,16 @@ namespace JJH
 
         private IEnumerator ChangeCoRoutine() 
         {
+            // 이전 사운드 재생 대기 
+            yield return new WaitForSecondsRealtime(1f);
+            // 사운드 재생 --> 등대 빛 사라짐 
+            Manager.Sound.PlaySFX(puzzleSound29);
 
             // 등대 빛 점점 약하게.
             // 햇빛 emission 값 점점 밝게 하다가.
             // 루틴 끝나면 스카이박스도 바꿔줘야 할듯? 어차피 흑백이니까 그렇게 크게 티 나지는 않을듯함. 
             LineRenderer line = pillar_Of_Light.GetComponent<LineRenderer>();
-            float during = 2f;
+            float during = 3f;
             float elapse = 0f;
             if (line == null)
             {
@@ -179,15 +185,22 @@ namespace JJH
         public void CompleteSetting() // 완성되 있는 상태 세팅 ++ 스카이박스 변경 필요.
         {
             Debug.Log("등대의 컴플리트 세팅");  // 스카이박스 변경 부르기 
+
             DeAactiveLight_Button();
-            sunHole.OnClearPuzzle();
             PillarChange(false);
-            MyCompleteRotation(); // 클리어 세팅에서 자신의 등대 저장 
-            sunHole.UpdateCondition(puzzleIndex);
             for (int i = 0; i < buttons.Length; i++)
             {
                 buttons[i].outlineOff(); // 디스 액티브 중 아웃라인은 꺼주기 
             }
+
+            // 이 두부분 지워서 OnClear가 재 사용되지 않도록 -> OnClear에서 소리 재생하기 때문에
+            /*sunHole.UpdateCondition(puzzleIndex);
+            sunHole.OnClearPuzzle();*/
+
+            // OnClear 대신에 Complete에서 돌려줄 함수 
+            sunHole.ClearHouse();
+
+
         }
 
         public void DisActiveSetting()  // 진행 불가능 한 상태의 세팅 --> 퍼즐 진입 전 상태 

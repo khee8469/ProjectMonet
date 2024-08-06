@@ -20,7 +20,6 @@ public static class Manager
     public static PoolManager Pool { get { return PoolManager.Instance; }}
     public static SoundManager Sound { get { return SoundManager.Instance;} }
 
-
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
     {
@@ -33,6 +32,7 @@ public static class Manager
         Jc.DataManager.ReleaseInstance();
         PlayableDataManager.ReleaseInstance();
         ItemManager.ReleaseInstance();
+        SoundManager.ReleaseInstance();
         CameraManager.ReleaseInstance();
         Jc.UIManager.ReleaseInstance();
         PoolManager.ReleaseInstance();
@@ -47,6 +47,7 @@ public static class Manager
         QuestManager.CreateInstance();
         PlayableDataManager.CreateInstance();
         ItemManager.CreateInstance();
+        SoundManager.CreateInstance();
         CameraManager.CreateInstance();
         Jc.UIManager.CreateInstance();
         PoolManager.CreateInstance(); 

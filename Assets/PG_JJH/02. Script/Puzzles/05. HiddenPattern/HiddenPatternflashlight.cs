@@ -44,6 +44,10 @@ namespace JJH
         [Tooltip("벽과 부딪힐 콜라이더 ")]
         [SerializeField] private CapsuleCollider capsuleCollider;
 
+        // 에셋번들을 쓸 때는 여기서 AudioClip을 어떻게 할당해 줘야 하는지???
+        // 그냥 ID를 할당해 주면 되는지?
+        [SerializeField] private int soundID = 5200018;
+
         private new void Awake()
         {
             base.Awake();
@@ -92,9 +96,7 @@ namespace JJH
             transform.position = flashLightPosition;
             transform.rotation = flashLightRotation;
 
-
         }
-
 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
@@ -106,6 +108,10 @@ namespace JJH
             {             
                 spotLight.enabled = true;  // player에게 닿으면 손전등의 불빛을 켜준다. 
                 isGrabed = true;
+
+                // 손전등이 사람 손에 잡혔을 때 발생할 소리 
+                Manager.Sound.PlaySFX(soundID);
+
             }
         }
 

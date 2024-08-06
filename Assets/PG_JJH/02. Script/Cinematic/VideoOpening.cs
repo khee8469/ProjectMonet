@@ -54,10 +54,19 @@ namespace JJH
             gameObject.SetActive(false); // 비디오 끝나면 꺼주기 
             isEnd = true;
 
+            // 엔딩씬에서는 비디오 종료 후 게임 꺼주기.
+            string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if(sceneName=="Ending")
+            {
+#if UNITY_EDITOR
+                UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+            }
             // Json save 로 영상 다시 안 틀기.
             //Manager.PlayableData.CinematicData.isOpening = true; // true로 값 변경 
             // Manager.PlayableData.SaveCineData();  // 일단 영상 확인 계속 해야 하니까 주석처리 해놓고 나중에풀기 
-
         }
 
     }
