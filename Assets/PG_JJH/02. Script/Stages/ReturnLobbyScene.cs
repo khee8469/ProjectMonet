@@ -16,6 +16,7 @@ namespace JJH
 
         [SerializeField] private float distance = 5f;
 
+        [SerializeField] private bool dup = false;
 
         private void Start()
         {
@@ -25,7 +26,11 @@ namespace JJH
         }
         public void Activate()
         {
-            Manager.Scene.LoadScene(sceneName);
+            if(dup ==false)
+            {
+                Manager.Scene.LoadScene(sceneName);
+                dup = true;
+            }
         }
 
         public float GetInteractDistance()
