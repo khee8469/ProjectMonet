@@ -70,8 +70,7 @@ namespace JJH
             string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             if(sceneName=="Ending") // 엔딩씬이라면
             {
-
-            Application.Quit();
+                StartCoroutine(DelayRoutine());
             }
             else // 오프닝 씬 이라면 
             {
@@ -85,11 +84,21 @@ namespace JJH
             // Manager.PlayableData.SaveCineData();  // 일단 영상 확인 계속 해야 하니까 주석처리 해놓고 나중에풀기 
         }
 
+        /*private IEnumerator DelayRoutine()
+        {
+            yield return new WaitForSecondsRealtime(2f);
+            Manager.PlayableData.CinematicData.isEnding = true;
+            Manager.PlayableData.SaveCineData();
+            UnityEditor.EditorApplication.isPlaying = false;
+        }*/
+
         private IEnumerator DelayRoutine()
         {
             yield return new WaitForSecondsRealtime(2f);
             Manager.PlayableData.CinematicData.isEnding = true;
             Manager.PlayableData.SaveCineData();
+            Application.Quit();
+
         }
 
 
