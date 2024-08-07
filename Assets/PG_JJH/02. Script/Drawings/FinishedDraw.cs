@@ -31,7 +31,11 @@ public class FinishedDraw : MonoBehaviour
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         alphaValue = spriteRenderer.color.a;
-        particlePos.gameObject.SetActive(false);
+        if(particlePos != null)
+        {
+            particlePos.gameObject.SetActive(false);
+        }
+        
     }
     void Start()
     {
@@ -93,18 +97,22 @@ public class FinishedDraw : MonoBehaviour
         Debug.Log("Finished 진입");
         yield return new WaitForSeconds(1f);
         Manager.Sound.PlaySFX(drawSound_8);
-        particlePos.gameObject.SetActive(true);
+        if(particlePos!=null)
+        {
+            particlePos.gameObject.SetActive(true);
+        }    
         yield return new WaitForSecondsRealtime(2f);
-        particlePos.gameObject.SetActive(false);
+
+        if (particlePos != null)
+        {
+            particlePos.gameObject.SetActive(false);
+        }    
         yield return new WaitForSecondsRealtime(2f);
+
         if (cinematicScene != null)
         {
             Manager.Scene.LoadScene(cinematicScene);
         }
-
-
-
+        yield return null;
     }
-
-
 }
