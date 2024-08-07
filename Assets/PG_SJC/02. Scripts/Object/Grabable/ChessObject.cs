@@ -10,6 +10,8 @@ namespace Jc
     // 스테이지 1 체스 퍼즐 기물
     public class ChessObject : ResizingObject
     {
+        //private const int CollisionSFX = DataID.PUZZLE_SFX + 
+
         [Header("오브젝트 활성화 여부")]
         [SerializeField]
         private bool isEnable;
