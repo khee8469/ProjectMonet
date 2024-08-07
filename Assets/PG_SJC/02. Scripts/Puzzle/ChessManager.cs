@@ -16,6 +16,8 @@ namespace Jc
         [SerializeField]
         private StatueObject statueOb;
 
+        private bool isInPlayer = false;
+
         public void ResetBoard()
         {
             foreach(ChessObject ob in chessObjects)
@@ -28,7 +30,9 @@ namespace Jc
         {
             if (!Manager.Layer.playerLM.Contain(other.gameObject.layer))
                 return;
-
+            if (isInPlayer) 
+                return;
+            isInPlayer = true;
             Debug.Log("오두막 진입");
 
             if (sunObject != null && !sunObject.activeSelf)
@@ -39,7 +43,9 @@ namespace Jc
         {
             if (!Manager.Layer.playerLM.Contain(other.gameObject.layer))
                 return;
-
+            if (!isInPlayer)
+                return;
+            isInPlayer = false;
             Debug.Log("오두막 탈출");
 
             if (sunObject != null && sunObject.activeSelf)

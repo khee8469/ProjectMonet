@@ -1,12 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 
 namespace Jc
 {
     // 스테이지 1-4 태양 오브젝트
     public class SunObject : ResizingObject
     {
+        private const int SelectSFX = DataID.PUZZLE_SFX + 13;
+
         [Header("태양 오브젝트 컴포넌트")]
         [SerializeField]
         private Light directionalLight;
@@ -35,6 +38,12 @@ namespace Jc
         {
             base.OnEnable();
             initScale = transform.localScale.x;
+        }
+
+        protected override void OnSelectEntered(SelectEnterEventArgs args)
+        {
+            base.OnSelectEntered(args);
+            Manager.Sound.PlaySFX(SelectSFX);
         }
 
         protected override IEnumerator ResizeRoutine()

@@ -8,6 +8,12 @@ namespace Jc
 {
     public class SunSocket : CustomSocket, IPuzzleable
     {
+        private const int DisableSFX = DataID.PUZZLE_SFX + 14;
+        private const int SpawnOSFX = DataID.PUZZLE_SFX + 15;
+        private const int AttachSFX = DataID.PUZZLE_SFX + 16;
+        private const int PeopleSFX = DataID.PUZZLE_SFX + 17;
+
+
         [Header("태양 오브젝트")]
         [SerializeField]
         private SunObject targetSun;
@@ -53,8 +59,11 @@ namespace Jc
             obj.ActiveObject();
             clearRenderer.gameObject.SetActive(true);
             // 퍼즐 클리어
+
+            Manager.Sound.PlaySFX(DisableSFX);
             puzzle.OnClearPuzzle();
             StartCoroutine(ImageFadeRoutine());
+            StartCoroutine(Extension.ActionDelay(2.5f, () => Manager.Sound.PlaySFX(SpawnOSFX)));
         }
         public void ActiveSetting()
         {
@@ -96,12 +105,18 @@ namespace Jc
             Color endColor = new Color(1f, 1f, 1f, 1f);
             clearRenderer.sharedMaterial.color = startColor;
             clearRenderer.enabled = true;
-
+            yield return new WaitForSeconds(2f);
+            bool playOnce = false;
             while (rate < 1)
             {
                 rate += Time.deltaTime / 2f;
                 proceedRenderer.sharedMaterial.color = Color.Lerp(endColor, startColor, rate);
                 clearRenderer.sharedMaterial.color = Color.Lerp(startColor, endColor, rate);
+                if(rate >= 0.5f && !playOnce)
+                { 
+                    Manager.Sound.PlaySFX(SpawnOSFX);
+                    playOnce = true;
+                }
                 yield return null;
             }
 

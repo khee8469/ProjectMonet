@@ -96,9 +96,9 @@ namespace Jc
         private void OnCollisionEnter(Collision collision)
         {
             if (disableSound) return;
-            if (Manager.Layer.puzzleLM.Contain(collision.gameObject.layer)) return;
 
-            Manager.Sound.PlaySFX(CollisionSFX);
+            if(collision.gameObject.GetComponent<ChessObject>() != null)
+                Manager.Sound.PlaySFX(CollisionSFX);
         }
 
         private void OnTriggerEnter(Collider other)
