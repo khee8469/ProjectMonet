@@ -9,6 +9,7 @@ namespace Jc
 {
     public class PhotoFrameSocket : CustomSocket, IPuzzleable
     {
+
         [Space(5)]
         [Header("---- 컴포넌트 커스텀 ----")]
         [Space(5)]
@@ -58,6 +59,7 @@ namespace Jc
             targetFrame.IsActive = true;
             StartCoroutine(CameraActionRoutine(targetFrame));
             // 퍼즐 클리어
+            
             puzzle.OnClearPuzzle();
         }
 

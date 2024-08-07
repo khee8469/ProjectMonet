@@ -5,16 +5,12 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using JJH;
 using UnityEngine.UI;
+using UnityEngine.ProBuilder.MeshOperations;
 
 namespace Jc
 {
     public class PhotoFrame : InteractObject
     {
-        private const int EnableSFX = DataID.PUZZLE_SFX + 42;           // 생성
-        private const int EnableSettingSFX = DataID.PUZZLE_SFX + 43;    // 생성 및 잡기 활성화
-        private const int CoroutineSFX = DataID.PUZZLE_SFX + 45;        // 반짝이는 소리
-        private const int FailSFX = DataID.PUZZLE_SFX + 4;          
-        private const int SuccessSFX = DataID.PUZZLE_SFX + 44;
 
         [Header("에디터 세팅")]
         [SerializeField]
@@ -27,6 +23,21 @@ namespace Jc
         private Animator anim;
         [SerializeField]
         private Rigidbody rigid;
+        [SerializeField]
+        private Collider col;
+
+        [SerializeField]
+        private float bazierTime;
+        [SerializeField]
+        private float activeTime;
+        [SerializeField]
+        private Transform upPosTransform;
+        [SerializeField]
+        private Transform downPosTransform;
+        [SerializeField]
+        private Transform endPosTransform;
+        [SerializeField]
+        private GameObject particle;
 
         [SerializeField]
         private float selectedAlpha;        // 셀렉된 상태의 알파값
@@ -103,6 +114,8 @@ namespace Jc
             // 최초 위치 설정
             originPos = transform.position;
             originRot = transform.rotation;
+
+            StartCoroutine(Extension.ActionDelay(1.5f, ()=> ActiveEvent()));
         }
 
         private void Update()
@@ -114,6 +127,20 @@ namespace Jc
                 transform.forward = mainCamTr.forward;
             }
         }
+
+        private const int EnableSFX = DataID.PUZZLE_SFX + 42;           // 생성
+        private const int EnableSettingSFX = DataID.PUZZLE_SFX + 43;    // 생성 및 잡기 활성화
+        private const int CoroutineSFX = DataID.PUZZLE_SFX + 45;        // 반짝이는 소리
+        private const int FailSFX = DataID.PUZZLE_SFX + 4;
+        private const int SuccessSFX = DataID.PUZZLE_SFX + 44;  // 소켓 성공 사운드
+
+        public void ActiveEvent()
+        {
+            particle.gameObject.SetActive(true);
+            StartCoroutine(ParticleRoutine());
+            StartCoroutine(ActiveRoutine());
+        }
+
 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
@@ -156,6 +183,7 @@ namespace Jc
             // 활성화되어있지 않고 공중에 떠 있는 경우
             if(!isActive && !isGrabbed)
             {
+                Manager.Sound.PlaySFX(FailSFX);
                 StartCoroutine(DisActivePhotoFrame());
             }
         }
@@ -209,6 +237,7 @@ namespace Jc
                     go.SetActive(false);
             }
 
+            Manager.Sound.PlaySFX(SuccessSFX);
             // 페이드아웃용 머터리얼로 변경
             meshRenderer.sharedMaterial = fadeOutMT;
             float rate = 0f;
@@ -218,6 +247,69 @@ namespace Jc
                 fadeOutMT.color = Color.Lerp(originMTColor, fadeOutColor, rate);
                 screenImage.color = Color.Lerp(originIMGColor, fadeOutIMGColor, rate);
                 yield return null;
+            }
+        }
+
+        // 액자 활성화 루틴 실행
+        private IEnumerator ActiveRoutine()
+        {
+            Manager.Sound.PlaySFX(EnableSFX);
+            yield return new WaitForSeconds(1.5f);
+
+            col.enabled = false;
+
+            // 베지어 곡선 응용
+            Vector3 p0 = transform.position;
+            Vector3 p1 = upPosTransform.position;
+            Vector3 p2 = Vector3.Lerp(upPosTransform.position, downPosTransform.position, 0.5f);
+            Vector3 p3 = downPosTransform.position;
+            Vector3 p4 = endPosTransform.position;
+            Quaternion r0 = transform.rotation;
+            Quaternion r1 = upPosTransform.rotation;
+            Quaternion r2 = Quaternion.Lerp(upPosTransform.rotation, downPosTransform.rotation, 0.5f);
+            Quaternion r3 = downPosTransform.rotation;
+            Quaternion r4 = endPosTransform.rotation;
+
+            Manager.Sound.PlaySFX(CoroutineSFX);
+
+            float rate = 0f;
+            while(rate < 1f)
+            {
+                Vector3 pos1 = Vector3.Lerp(p0, p1, rate);
+                Vector3 pos2 = Vector3.Lerp(p1, p2, rate);
+                Quaternion rot1 = Quaternion.Lerp(r0, r1, rate);
+                Quaternion rot2 = Quaternion.Lerp(r1, r2, rate);
+                transform.position = Vector3.Lerp(pos1, pos2, rate);
+                transform.rotation = Quaternion.Lerp(rot1, rot2, rate);
+                rate += Time.deltaTime / bazierTime;
+                yield return null;
+            }
+
+            rate = 0f;
+            while (rate < 1f)
+            {
+                Vector3 pos1 = Vector3.Lerp(p2, p3, rate);
+                Vector3 pos2 = Vector3.Lerp(p3, p4, rate);
+                Quaternion rot1 = Quaternion.Lerp(r2, r3, rate);
+                Quaternion rot2 = Quaternion.Lerp(r3, r4, rate);
+                transform.position = Vector3.Lerp(pos1, pos2, rate);
+                transform.rotation = Quaternion.Lerp(rot1, rot2, rate);
+                rate += Time.deltaTime / activeTime;
+                yield return null;
+            }
+
+            rigid.velocity = Vector3.zero;
+            particle.gameObject.SetActive(false);
+            Manager.Sound.PlaySFX(EnableSettingSFX);
+            col.enabled = true;
+        }
+
+        private IEnumerator ParticleRoutine()
+        {
+            while(particle.gameObject.activeSelf)
+            {
+                particle.transform.position = transform.position;
+                yield return Time.deltaTime;
             }
         }
     }
