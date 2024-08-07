@@ -78,7 +78,7 @@ namespace JJH
         }
         public void DoorOpen()
         {
-            rb.isKinematic = false; // 문의 키네마틱 꺼주기 
+            rb.isKinematic = true; // 문의 키네마틱 꺼주기 
             if(doorCollider!=null)
             {
                 doorCollider.enabled = false;

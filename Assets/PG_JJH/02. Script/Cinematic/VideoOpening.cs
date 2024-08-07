@@ -1,8 +1,7 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
-using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.Video;
+using UnityEditor;
 
 namespace JJH
 {
@@ -39,12 +38,8 @@ namespace JJH
             {
                 if(Manager.PlayableData.CinematicData.isEnding ==true)
                 {
-#if UNITY_EDITOR
-                    UnityEditor.EditorApplication.isPlaying = false;
-                    Debug.Log("이미 한 번 엔딩을 봤으면 바로 꺼짐");
-#else
+
             Application.Quit();
-#endif
                 }
                 else
                 {
@@ -75,11 +70,8 @@ namespace JJH
             string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             if(sceneName=="Ending") // 엔딩씬이라면
             {
-#if UNITY_EDITOR
-                StartCoroutine(DelayRoutine());
-#else
+
             Application.Quit();
-#endif
             }
             else // 오프닝 씬 이라면 
             {
@@ -98,7 +90,6 @@ namespace JJH
             yield return new WaitForSecondsRealtime(2f);
             Manager.PlayableData.CinematicData.isEnding = true;
             Manager.PlayableData.SaveCineData();
-            UnityEditor.EditorApplication.isPlaying = false;
         }
 
 
