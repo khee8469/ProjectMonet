@@ -2,6 +2,7 @@ using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.ProBuilder.MeshOperations;
 using UnityEngine.XR.Interaction.Toolkit;
 using static UnityEngine.SpatialTracking.TrackedPoseDriver;
 
@@ -18,12 +19,16 @@ namespace Jc
         public CinemachineVirtualCamera actionVC;
 
         [SerializeField]
+        private Transform photoFrameTr;
+        [SerializeField]
         private PhotoFrame photoFrame;
         [SerializeField]
         private Collider col;
 
         [SerializeField]
         public PuzzleManager puzzle;
+
+        private bool isInitSetting = false;
 
         protected override void Awake()
         {
@@ -80,11 +85,24 @@ namespace Jc
 
         public void ActiveSetting()
         {
-            if(col != null)
+            Debug.Log("스크린 액티브 세팅");
+            photoFrame.gameObject.SetActive(true);
+            if (isInitSetting)
+                photoFrame.ActiveEvent();
+            else
+            {
+                photoFrame.transform.position = photoFrameTr.position;
+                photoFrame.transform.rotation = photoFrameTr.rotation;
+            }
+
+            if (col != null)
                 col.enabled = true;
         }
         public void DisActiveSetting()
         {
+            Debug.Log("스크린 디스액티브 세팅");
+            photoFrame.gameObject.SetActive(false);
+            isInitSetting = true;
             if (col != null)
                 col.enabled = false;
         }

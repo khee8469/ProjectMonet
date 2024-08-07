@@ -114,8 +114,6 @@ namespace Jc
             // 최초 위치 설정
             originPos = transform.position;
             originRot = transform.rotation;
-
-            StartCoroutine(Extension.ActionDelay(1.5f, ()=> ActiveEvent()));
         }
 
         private void Update()
@@ -136,11 +134,8 @@ namespace Jc
 
         public void ActiveEvent()
         {
-            particle.gameObject.SetActive(true);
-            StartCoroutine(ParticleRoutine());
             StartCoroutine(ActiveRoutine());
         }
-
 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
@@ -254,9 +249,10 @@ namespace Jc
         private IEnumerator ActiveRoutine()
         {
             Manager.Sound.PlaySFX(EnableSFX);
-            yield return new WaitForSeconds(1.5f);
-
+            particle.gameObject.SetActive(true);
+            StartCoroutine(ParticleRoutine());
             col.enabled = false;
+            yield return new WaitForSeconds(1.5f);
 
             // 베지어 곡선 응용
             Vector3 p0 = transform.position;
@@ -284,6 +280,8 @@ namespace Jc
                 rate += Time.deltaTime / bazierTime;
                 yield return null;
             }
+            transform.position = p2;
+            transform.rotation = r2;
 
             rate = 0f;
             while (rate < 1f)
@@ -298,6 +296,8 @@ namespace Jc
                 yield return null;
             }
 
+            transform.position = p4;
+            transform.rotation = r4;
             rigid.velocity = Vector3.zero;
             particle.gameObject.SetActive(false);
             Manager.Sound.PlaySFX(EnableSettingSFX);
