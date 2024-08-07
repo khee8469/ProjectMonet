@@ -28,6 +28,10 @@ public class FlowerPuzzle : MonoBehaviour, IPuzzleable
     [SerializeField]
     int soundID = 5200034;
 
+    [Tooltip("클리어 파티클")]
+    [SerializeField]
+    GameObject clearParticle;
+
     //Lerp 보간용
     float leapPer = 0;
 
@@ -120,5 +124,8 @@ public class FlowerPuzzle : MonoBehaviour, IPuzzleable
         if (terrian != null) terrian.gameObject.SetActive(false);
         //꽃이 크는 코르틴
         StartCoroutine(FlowerLerp());
+
+        
+        if(clearParticle != null) clearParticle.gameObject.SetActive(true);
     }
 }
