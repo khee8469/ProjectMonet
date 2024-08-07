@@ -179,10 +179,6 @@ public class SoundManager : Singleton<SoundManager>
     {
         // 퍼즐 완료 사운드 재생 기다리는 4초 
 
-        
-
-        yield return new WaitForSeconds(4f);
-
         for (int i = 0; i < ids.Length; i++)
         {
             Debug.Log($"SeirlSFX -> {ids[i]} + {audioClipDic[ids[i]]}");
