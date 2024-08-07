@@ -30,8 +30,17 @@ namespace Jc
 
         // 아이템 더미 ID (추후 수정예정)
         public const int ITEM = 10000;
+
+        // BGM ID
+        public const int BGM = 5000000;
+        // System SFX ID
+        public const int SYSTEM_SFX = 5100000;
+        // Puzzle SFX ID
+        public const int PUZZLE_SFX = 5200000;
+        // Door SFX ID 
+        public const int DOOR_SFX = 5300000;
     }
-    
+
     public static class SystemPath
     {
         public static string GetPath(string fileName)
@@ -60,6 +69,8 @@ namespace Jc
         public const string LocalQuestData = "UserData/Quest_ListDT.csv";
         // Json Miniature 위치 데이터
         public const string LocalMiniatureData = "UserData/MiniatureDT.csv";
+        // Json Cinematic 데이터
+        public const string LocalCinematicData = "UserData/CinematicData.txt";
     }
 
     public static class ResourcesPath

@@ -223,7 +223,7 @@ namespace Jc
             {
                 if (!Manager.Quest.QuestDic.ContainsKey(data.id_quest))
                 {
-                    Debug.LogError($"Key({data.id_quest})값의 퀘스트가 존재하지 않습니다.");
+                    //Debug.LogError($"Key({data.id_quest})값의 퀘스트가 존재하지 않습니다.");
                     break;
                 }
                 Manager.Quest.QuestDic[data.id_quest].State = (QuestState)data.progress;
@@ -246,18 +246,14 @@ namespace Jc
             File.WriteAllText(SystemPath.GetPath(DataPath.LocalQuestData), jsonData);
         }
 
-
-
-
-
-
-
         // 채색 데이터 저장 
 
         private CanvasData canvasData; // 채색 관련 데이터가 저장된 data 스크립트 
         public CanvasData CanvasData { get { return canvasData; } set{ canvasData = value; } }
 
+        private CinematicData cinematicData;
 
+        public CinematicData CinematicData { get { return cinematicData; } set { cinematicData = value; } }
         public void SaveCanvasData()
         {
             string json = JsonUtility.ToJson(canvasData , true);
@@ -284,7 +280,34 @@ namespace Jc
         }
         public void NewData()
         {
-            canvasData = new CanvasData(); // 새로운 데이터 생성. --> 데이터가 없을 시 . 
+            // 새로운 데이터 생성. --> 데이터가 없을 시 . 
+            canvasData = new CanvasData(); 
+            cinematicData = new CinematicData();
+        }
+
+        public void SaveCineData()
+        {
+            string json = JsonUtility.ToJson (cinematicData,true);
+            File.WriteAllText(SystemPath.GetPath(DataPath.LocalCinematicData), json);
+        }
+
+        public void LoadCineData()
+        {
+            if (!File.Exists(SystemPath.GetPath(DataPath.LocalCinematicData)))
+            {
+                NewData();
+                return;
+            }
+            string json = File.ReadAllText(SystemPath.GetPath(DataPath.LocalCinematicData));
+            try
+            {
+                cinematicData = JsonUtility.FromJson<CinematicData>(json);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"Load data fail : {ex.Message}");
+                NewData();
+            }
         }
 
     }

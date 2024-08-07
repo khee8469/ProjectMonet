@@ -66,13 +66,13 @@ namespace JJH
             BaseScene curScene = GetCurScene();
 
             if (playerCamera == null)
-            {
-                Debug.Log("플레이어 카메라는 null이다.");
+            {               
                 playerCamera = Camera.main;
             }
                 
             SetUpFadeUI(); // 새롭게 카메라를 할당하고 실행 해보기. 
 
+            //yield return curScene?.LoadEnvironment(); // 환경 오브젝트 스폰
             yield return new WaitForSecondsRealtime(3f); // 이 부분 시간 차 어떻게 둘지 생각해보기. 
             yield return curScene?.LoadingRoutine();
 
@@ -98,10 +98,8 @@ namespace JJH
                 yield return null;
             }
         }
-
         IEnumerator FadeIn()
-        {
-            float rate = 0;
+        {           float rate = 0;
             Color fadeOutColor = new Color(fade.color.r, fade.color.g, fade.color.b, 1f);
             Color fadeInColor = new Color(fade.color.r, fade.color.g, fade.color.b, 0f);
 
@@ -112,7 +110,6 @@ namespace JJH
                 yield return null;
             }
         }
-
         private void SetUpFadeUI()
         {
             if (playerCamera != null && fade != null && canvas !=null)

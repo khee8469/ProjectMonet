@@ -1,6 +1,7 @@
 using Jc;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.XR.Interaction.Toolkit;
 
 namespace JJH
@@ -19,7 +20,7 @@ namespace JJH
         [SerializeField] private new HingeJoint hingeJoint;
 
         [Tooltip("열쇠의 item ID ")]
-        [SerializeField] private int keyID = 1410002;  // 임시로 내가 체크해야 하는 itemID를 가지고 있다고 치자. 
+        [SerializeField] private int keyID = 1410002;  
 
         [Tooltip("5번 퍼즐 퍼즐 매니저")]
         [SerializeField] private HiddenPatternPuzzle puzzle;
@@ -27,23 +28,25 @@ namespace JJH
         [Tooltip("문의 리지드 바디")]
         [SerializeField] private Rigidbody rb;
 
+        [Tooltip("잠겨 있는지 아닌지 판단 할 bool 변수")]
+        [SerializeField] private bool isOpend;
 
-        // 소켓에 넣으면 힌지 조인트 on 해서 밀고 들어 갈 수 있도록 한다.
-        // 앞으로 힌지 조인트 계속 켜주면 된다. 
+        [Tooltip("문이 잠겨 있을 때의 사운드")]
+        [SerializeField] private int doorSound_1= 5300001;
 
-        // 이거는 퍼즐이 아니니까 인터페이스를 상속하면 안될텐데 관리를 어떻게 해 줄지 고민해야함. 
+        [Tooltip("열쇠로 연 순간의 사운드")]
+        [SerializeField] private int doorSound_2 = 5300002;
+
+        [Tooltip("문을 열고 있을 때의 사운드")]
+        [SerializeField] private int doorSound_3 = 5300003;
+
+        // 힌지 조인트 대신에 그냥 문 열리도록 해야하는데...
 
         protected override void Awake()
         {
             base.Awake();
             RegistObject(puzzle); // 퍼즐 등록 
             hingeJoint.useLimits = true; // 이 부분 순서 잘 생각하기. --> start 에서 안돌려도 되면 인터페이스로 옮기기.
-        }
-
-        protected override void Start()
-        {
-            base.Start();
-      
         }
 
         // doorkey의 itemID를 통해서 체크한다. 
@@ -54,9 +57,13 @@ namespace JJH
             {
                 if(item.ItemID == keyID)
                 {
+                    Manager.Sound.PlaySFX(doorSound_2); // 잠금 해제 사운드
+
                     Rigidbody rb = item.GetComponent<Rigidbody>();
                     Collider col = item.GetComponent<Collider>();
                     DoorOpen();
+                    
+                    // 열쇠 고정 상태 
                     rb.isKinematic = true;
                     rb.useGravity = false;
                     col.enabled = false;
@@ -70,12 +77,19 @@ namespace JJH
         // door는 ipuzzle 대신에 여기서 아이템을 사용했는지를 체크해서
         // 아이템을 제대로 사용한 상태면 문을 계속 열어놓기.
 
-        private IEnumerator DelayCoroutine(ItemObject item)
+        // 사람과 부딪혔을 때 내줄 문 잠겨 있는 사운드 
+        private void OnCollisionEnter(Collision collision)
         {
-            Debug.Log("도어오픈");
-            DoorOpen();
-            yield return new WaitForSeconds(0.5f);
-            item.interactionLayers = 0; // nothing
+            if(isOpend==false) // 문이 닫혀 있을 때 
+            {
+                // 문에 계속 밖아도 막 재생 되지 않도록 해주기 
+                Manager.Sound.PlayContinousSFX(doorSound_1);
+            }
+            else if(isOpend ==true)
+            {
+                Manager.Sound.PlayContinousSFX(doorSound_3);
+            }
+           
         }
 
         public void DoorOpen() 
@@ -88,18 +102,20 @@ namespace JJH
 
         public void ActiveSetting()
         {
+            isOpend = false;
             hingeJoint.useLimits = true;
         }
 
         public void CompleteSetting()
         {
+            isOpend = true;
             // 소켓 비활성 
             hingeJoint.useLimits = false; // 컴플리트 상태면 문이 열려야함. 
         }
 
         public void DisActiveSetting() 
         {
-            Debug.Log("Door의 디스액티브 세팅");
+            isOpend = false;
             hingeJoint.useLimits = true; 
         }
 

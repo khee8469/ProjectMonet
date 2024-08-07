@@ -32,14 +32,7 @@ namespace JJH
         private void Start()
         {
             // DrawObjectManager 에 붙어있는 IComparable 을 이용하여 정렬한다.
-            Array.Sort(drawObjectManagers); //어차피 둘이 같은 타입을 찾는 find를 하기 때문에 길이는 무조건 같
-
-            // 여기 직접 Add 해주지 말고. 저장 한 다음에 가져다 쓰는 방식으로 Int로 ID값 받고 OBJECT들은 각자 자신의 Draw id값이 있으니까
-            // 그 값을 이용해서 ChapterManager.DrawPartCheck[drawId] 이런식으로 쓰면 Start에서 단 한번만 돌리고도
-            // Dictionary를 계속 재사용 가능할 것이다.
-            // json을 잘 이용해서? 아니면 start 순서 이용해서 한 번만 돌 수 있게 해줘야함. 계속 Add 말고.
-            // 이게 계속 Add 하게 되면 Drawing part를 각 씬에 전부 배치해야 하는데 너무 극혐임.
-
+            Array.Sort(drawObjectManagers); 
             for (int i = 0; i < drawObjectManagers.Length; i++) //어차피 이 둘은 길이가 똑같음. 여기서 id 로만 int key 가능하면 어떻게든 될텐데... 
             {
                 drawCompleteCheckDic.Add(drawObjectManagers[i], ChapterManager.drawPartCheck[i]);
@@ -101,20 +94,16 @@ namespace JJH
                     break;
                 }
             }
-
-            // 이 부분 UnLockStage 없애기 
-            if (allComplete) // 이게 지금 모두 true 라면 
+            
+            if (allComplete) // 이게 지금 모두 true 라면 --> 씬의 필터 해제 + 해당 스테이지의 알파 업. 
             {
                 // 0 1 2 3 --> 4개의 씬 
                 ChapterManager.Instance.CheckDrawComplete(drawingNumber, true); // 씬의 필터 해제 --> isColored를 변경해주는 함수 
                 // 완성본 그림 알파값 업그레이드 해주기
                 FinishedDraw.FinishAlphaUp.Invoke(drawingNumber); // 각 씬 마다 UnityEvent 를 부르는데
 
-                // 여기서 챕터 해금 하는 부분임. --> 퀘스트 부분으로 보내주기. 
-                if (drawingNumber <= 2)
-                {
-                    ChapterManager.Instance.UnlockStage(drawingNumber + 1, true); // 3 부터는 인덱스 터짐. -> 여기서 stage 개방 json 저장 실행한다.  
-                }
+                Debug.Log("All complete");
+               
             }
         }
 
@@ -128,17 +117,6 @@ namespace JJH
                 }
             }
         }
-
-        // 퀘스트 완료 시 부를 챕터 unLock 함수. (1챕터에서 0 2챕터에서 1 3챕터에서 2 부르면 된다.)
-        public void ChapterUnLock(int chapterNumber)
-        {
-            if (chapterNumber <= 2)
-            {
-                ChapterManager.Instance.UnlockStage(chapterNumber + 1, true);
-            }
-
-        }
-
 
     }
 }

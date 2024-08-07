@@ -57,6 +57,13 @@ namespace Jc
         [Header("퍼즐 클리어 시 사용완료 아이템 ID 리스트")]
         public List<int> successItemIDList = new List<int>();
 
+        [Header("초기 세팅 완료 확인")]
+        public bool initSetting;
+
+        [Tooltip("사운드")]
+        [SerializeField]
+        int soundID = 5200041;
+
         [Space(5)]
         [Header("밸런싱")]
         [SerializeField]
@@ -135,6 +142,8 @@ namespace Jc
                     this.state = PuzzleState.Clear;
                     break;
             }
+
+            initSetting = true;
         }
 
         // 퍼즐 세팅 (퀘스트 객체에서 호출)
@@ -245,7 +254,20 @@ namespace Jc
 
             // 아이템 보상 지급
             if (rewardItemIDList != null && rewardItemIDList.Count > 0)
-                Manager.Item.GetItem(rewardItemIDList,true);
+            {
+                Manager.Item.GetItem(rewardItemIDList, true);
+
+                if (initSetting)
+                {
+                    //보상아이템 토스트 텍스트 출력
+                    for (int i = 0; i < rewardItemIDList.Count; i++)
+                    {
+                        string itemName = Manager.Item.ItemDataDic[rewardItemIDList[i]].itemName;
+                        Manager.UI.OpenToast(itemName);
+                    }
+                }
+            }
+                
 
             // 아이템 성공 처리
             if (successItemIDList != null && successItemIDList.Count > 0)
@@ -261,6 +283,12 @@ namespace Jc
                 return;
 
             clearQuest.ChangeState(QuestState.Clear);
+
+            // 사운드 출력
+            if (initSetting)
+            {
+                Manager.Sound.PlaySFX(soundID);
+            }
         }
     }
 }

@@ -25,6 +25,8 @@ namespace JJH
 
         [SerializeField] private float distance = 5f;
 
+        [SerializeField] private bool dup = false;
+
         private void Start()
         {
             rigidbody = GetComponent<Rigidbody>();
@@ -70,13 +72,14 @@ namespace JJH
         {
             if (Manager.PlayableData.CanvasData.stageUnlockStatus[doorID])  // doorID가 true 라면 --> 해금되어 있는 상태 
             {
-                Manager.Scene.LoadScene(SceneName);
+                if(dup==false)
+                {
+                    // 씬 로드를 한 번만 하도록 
+                    Manager.Scene.LoadScene(SceneName);
+                    Debug.Log("씬 로드");
+                    dup = true;
+                }               
             }
-            else
-            {
-                
-            }
-
         }
 
         public float GetInteractDistance()
