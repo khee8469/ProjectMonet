@@ -1,8 +1,7 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
-using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.Video;
+using UnityEditor;
 
 namespace JJH
 {
@@ -39,12 +38,8 @@ namespace JJH
             {
                 if(Manager.PlayableData.CinematicData.isEnding ==true)
                 {
-#if UNITY_EDITOR
-                    UnityEditor.EditorApplication.isPlaying = false;
-                    Debug.Log("이미 한 번 엔딩을 봤으면 바로 꺼짐");
-#else
+
             Application.Quit();
-#endif
                 }
                 else
                 {
