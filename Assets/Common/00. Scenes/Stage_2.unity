@@ -5408,6 +5408,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6f495035096186248b45f3fa7373af16, type: 3}
+--- !u!1 &536821219
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 536821220}
+  m_Layer: 17
+  m_Name: Attach
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &536821220
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 536821219}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.085, y: 0, z: 0.159}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 655699600}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &544526573
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6093,6 +6124,12 @@ Light:
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
   m_ShadowAngle: 0
+--- !u!4 &655699600 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7393964743353529015, guid: cc652e212c66a2748a58bd4625eb3def,
+    type: 3}
+  m_PrefabInstance: {fileID: 729558329}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &661863021
 GameObject:
   m_ObjectHideFlags: 0
@@ -7647,15 +7684,20 @@ PrefabInstance:
       propertyPath: puzzle
       value: 
       objectReference: {fileID: 1866665792}
+    - target: {fileID: 6350865487831553018, guid: cc652e212c66a2748a58bd4625eb3def,
+        type: 3}
+      propertyPath: m_AttachTransform
+      value: 
+      objectReference: {fileID: 536821220}
     - target: {fileID: 6412388462565015408, guid: cc652e212c66a2748a58bd4625eb3def,
         type: 3}
       propertyPath: m_Size.x
-      value: 1.0684963
+      value: 1.6522058
       objectReference: {fileID: 0}
     - target: {fileID: 6412388462565015408, guid: cc652e212c66a2748a58bd4625eb3def,
         type: 3}
       propertyPath: m_Size.y
-      value: 2.0074227
+      value: 2.3765962
       objectReference: {fileID: 0}
     - target: {fileID: 6412388462565015408, guid: cc652e212c66a2748a58bd4625eb3def,
         type: 3}
@@ -7665,17 +7707,17 @@ PrefabInstance:
     - target: {fileID: 6412388462565015408, guid: cc652e212c66a2748a58bd4625eb3def,
         type: 3}
       propertyPath: m_Center.x
-      value: -0.54553884
+      value: -0.5902319
       objectReference: {fileID: 0}
     - target: {fileID: 6412388462565015408, guid: cc652e212c66a2748a58bd4625eb3def,
         type: 3}
       propertyPath: m_Center.y
-      value: 0.99228466
+      value: 0.90674603
       objectReference: {fileID: 0}
     - target: {fileID: 6412388462565015408, guid: cc652e212c66a2748a58bd4625eb3def,
         type: 3}
       propertyPath: m_Center.z
-      value: 0.015007075
+      value: 0.015007079
       objectReference: {fileID: 0}
     - target: {fileID: 7393964743353529015, guid: cc652e212c66a2748a58bd4625eb3def,
         type: 3}
@@ -7725,7 +7767,11 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 5070957623201672965, guid: cc652e212c66a2748a58bd4625eb3def, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7393964743353529015, guid: cc652e212c66a2748a58bd4625eb3def,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 536821220}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cc652e212c66a2748a58bd4625eb3def, type: 3}
 --- !u!4 &729558330 stripped
