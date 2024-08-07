@@ -23,6 +23,8 @@ namespace Jc
         private Animator anim;
         [SerializeField]
         private Rigidbody rigid;
+        [SerializeField]
+        private Collider col;
 
         [SerializeField]
         private float bazierTime;
@@ -35,7 +37,7 @@ namespace Jc
         [SerializeField]
         private Transform endPosTransform;
         [SerializeField]
-        private ParticleSystem particle;
+        private GameObject particle;
 
         [SerializeField]
         private float selectedAlpha;        // 셀렉된 상태의 알파값
@@ -134,6 +136,8 @@ namespace Jc
 
         public void ActiveEvent()
         {
+            particle.gameObject.SetActive(true);
+            StartCoroutine(ParticleRoutine());
             StartCoroutine(ActiveRoutine());
         }
 
@@ -252,46 +256,61 @@ namespace Jc
             Manager.Sound.PlaySFX(EnableSFX);
             yield return new WaitForSeconds(1.5f);
 
-            // 베지어 곡선 응용
-            Vector3 startPos = transform.position;
-            Vector3 upPos = upPosTransform.position;
-            Vector3 downPos = downPosTransform.position;
-            Vector3 endPos = endPosTransform.position;
+            col.enabled = false;
 
-            Quaternion startRot = transform.rotation;
-            Quaternion upRot = upPosTransform.rotation;
-            Quaternion downRot = downPosTransform.rotation;
-            Quaternion endRot = endPosTransform.rotation;
+            // 베지어 곡선 응용
+            Vector3 p0 = transform.position;
+            Vector3 p1 = upPosTransform.position;
+            Vector3 p2 = Vector3.Lerp(upPosTransform.position, downPosTransform.position, 0.5f);
+            Vector3 p3 = downPosTransform.position;
+            Vector3 p4 = endPosTransform.position;
+            Quaternion r0 = transform.rotation;
+            Quaternion r1 = upPosTransform.rotation;
+            Quaternion r2 = Quaternion.Lerp(upPosTransform.rotation, downPosTransform.rotation, 0.5f);
+            Quaternion r3 = downPosTransform.rotation;
+            Quaternion r4 = endPosTransform.rotation;
 
             Manager.Sound.PlaySFX(CoroutineSFX);
-            particle.Play();
 
             float rate = 0f;
             while(rate < 1f)
             {
-                Vector3 pos1 = Vector3.Lerp(startPos, upPos, rate);
-                Vector3 pos2 = Vector3.Lerp(upPos, downPos, rate);
-                Vector3 pos3 = Vector3.Lerp(pos2, endPos, rate);
-                Quaternion rot1 = Quaternion.Lerp(startRot, upRot, rate);
-                Quaternion rot2 = Quaternion.Lerp(upRot, downRot, rate);
-                Quaternion rot3 = Quaternion.Lerp(rot2, endRot, rate);
-                transform.position = Vector3.Lerp(pos1, pos3, rate);
-                transform.rotation = Quaternion.Lerp(rot1, rot3, rate);
+                Vector3 pos1 = Vector3.Lerp(p0, p1, rate);
+                Vector3 pos2 = Vector3.Lerp(p1, p2, rate);
+                Quaternion rot1 = Quaternion.Lerp(r0, r1, rate);
+                Quaternion rot2 = Quaternion.Lerp(r1, r2, rate);
+                transform.position = Vector3.Lerp(pos1, pos2, rate);
+                transform.rotation = Quaternion.Lerp(rot1, rot2, rate);
                 rate += Time.deltaTime / bazierTime;
                 yield return null;
             }
 
-            //rate = 0f;
-            //while (rate < 1f)
-            //{
-            //    transform.position = Vector3.Lerp(downPos, endPos, rate);
-            //    transform.rotation = Quaternion.Lerp(downRot, endRot, rate);
-            //    rate += Time.deltaTime / activeTime;
-            //    yield return null;
-            //}
+            rate = 0f;
+            while (rate < 1f)
+            {
+                Vector3 pos1 = Vector3.Lerp(p2, p3, rate);
+                Vector3 pos2 = Vector3.Lerp(p3, p4, rate);
+                Quaternion rot1 = Quaternion.Lerp(r2, r3, rate);
+                Quaternion rot2 = Quaternion.Lerp(r3, r4, rate);
+                transform.position = Vector3.Lerp(pos1, pos2, rate);
+                transform.rotation = Quaternion.Lerp(rot1, rot2, rate);
+                rate += Time.deltaTime / activeTime;
+                yield return null;
+            }
 
-            particle.Stop();
+            rigid.velocity = Vector3.zero;
+            particle.gameObject.SetActive(false);
             Manager.Sound.PlaySFX(EnableSettingSFX);
+            col.enabled = true;
+        }
+
+        private IEnumerator ParticleRoutine()
+        {
+            while(particle.gameObject.activeSelf)
+            {
+                particle.transform.position = transform.position;
+                yield return Time.deltaTime;
+            }
         }
     }
 }
