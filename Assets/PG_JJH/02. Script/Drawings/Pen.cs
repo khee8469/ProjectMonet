@@ -105,6 +105,15 @@ namespace JJH
             {
                 Draw();
             }
+
+            // 임시 컬러 변경
+            if(Input.GetKeyDown(KeyCode.Alpha5))
+            {
+                SwitchColor();
+            }
+
+
+
         }
         public void Draw()
         {
@@ -221,7 +230,7 @@ namespace JJH
             }
         }
         // 이 부분은 그냥 잘 바뀌나 확인용으로 둔 함수 --> 실제 사용 x 
-        /*public void SwitchColor()  // 색상 전환은 일단 나중에.
+        public void SwitchColor()  // 색상 전환은 일단 나중에.
         {
             // PaintTypeEnum의 모든 값을 배열로 가져옵니다.
             PaintTypeEnum[] paintTypes = (PaintTypeEnum[])System.Enum.GetValues(typeof(PaintTypeEnum));
@@ -240,7 +249,7 @@ namespace JJH
 
             DrawObjectManager.colorChangeEvent?.Invoke(currentPaintType);
 
-        }*/
+        }
 
         // 실제로 색깔 변경을 위해 사용 할 함수
         public void ChangeColor(PaintTypeEnum _paintTypeEnum)
