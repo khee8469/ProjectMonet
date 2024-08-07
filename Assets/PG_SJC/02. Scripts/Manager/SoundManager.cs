@@ -50,7 +50,7 @@ public class SoundManager : Singleton<SoundManager>
             "sounds/bgm",
             "sounds/system_soundeffect",
             "sounds/puzzle_soundeffect",
-            "door_soundeffect"
+            "sounds/door_soundeffect"
         };
         LoadSoundResources();
     }
@@ -70,7 +70,9 @@ public class SoundManager : Singleton<SoundManager>
             {
                 int id = -1;
                 if (int.TryParse(clips[j].name, out id))
+                {
                     audioClipDic.Add(int.Parse(clips[j].name), clips[j]);
+                }
                 else
                     Debug.Log($"error : {id}, {clips[j]}");
             }

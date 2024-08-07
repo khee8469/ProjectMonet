@@ -88,11 +88,11 @@ public class Door : XRSocketInteractor
         float rate = 0f;
 
         Quaternion startRot = Quaternion.Euler(0, 90, 0);
-        Quaternion endRot = Quaternion.Euler(0, 200, 0);
+        Quaternion endRot = Quaternion.Euler(0, 220, 0);
 
         while(rate < 1f)
         {
-            rate += Time.deltaTime / openSpeed;
+            rate += Time.deltaTime;
             transform.parent.localRotation = Quaternion.Lerp(startRot, endRot, rate);
             yield return null;
         }
