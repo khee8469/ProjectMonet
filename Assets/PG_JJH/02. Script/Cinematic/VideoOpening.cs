@@ -41,6 +41,7 @@ namespace JJH
                 {
 #if UNITY_EDITOR
                     UnityEditor.EditorApplication.isPlaying = false;
+                    Debug.Log("이미 한 번 엔딩을 봤으면 바로 꺼짐");
 #else
             Application.Quit();
 #endif
@@ -51,7 +52,6 @@ namespace JJH
                 }
             }
         }
-
         public void PlayVideo()
         {
             gameObject.transform.parent = Camera.main.transform;
@@ -76,10 +76,7 @@ namespace JJH
             if(sceneName=="Ending") // 엔딩씬이라면
             {
 #if UNITY_EDITOR
-
-                Manager.PlayableData.CinematicData.isEnding = true;
-                Manager.PlayableData.SaveCineData();
-                UnityEditor.EditorApplication.isPlaying = false;
+                StartCoroutine(DelayRoutine());
 #else
             Application.Quit();
 #endif
@@ -95,6 +92,15 @@ namespace JJH
             //Manager.PlayableData.CinematicData.isOpening = true; // true로 값 변경 
             // Manager.PlayableData.SaveCineData();  // 일단 영상 확인 계속 해야 하니까 주석처리 해놓고 나중에풀기 
         }
+
+        private IEnumerator DelayRoutine()
+        {
+            yield return new WaitForSecondsRealtime(2f);
+            Manager.PlayableData.CinematicData.isEnding = true;
+            Manager.PlayableData.SaveCineData();
+            UnityEditor.EditorApplication.isPlaying = false;
+        }
+
 
     }
 }

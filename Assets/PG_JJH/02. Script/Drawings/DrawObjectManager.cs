@@ -89,12 +89,18 @@ namespace JJH  // 캔버스(그림 그려지는 곳 ) 에 붙을 스크립트. -
         [Tooltip("그림 파트 부분 완성 되었을 때의 사운드")]
         [SerializeField] private int drawSound_7 = 5200052;
 
-
+        [Tooltip("파티클 재생 시켜 줄 위치들 -> 1챕터 당 하나의 위치 잡아주자.")]
+        [SerializeField] private Transform Part_particlePos;
 
         private void Awake()
         {
             checkPointsSet =
             new HashSet<Vector2Int>();
+
+            if(Part_particlePos != null)
+            {
+                Part_particlePos.gameObject.SetActive(false);
+            }     
         }
 
         private void Start()
@@ -243,8 +249,9 @@ namespace JJH  // 캔버스(그림 그려지는 곳 ) 에 붙을 스크립트. -
 
             // 채색 완료 이펙트 및 채색 사운드 7 재생 
             Manager.Sound.PlaySFX(drawSound_7);
+            StartCoroutine(PartEffectRoutine());
 
-            if(paint!=null)
+            if (paint!=null)
             {
                 // 딕셔너리에 현재 페인트 id에 해당하는 페인트가 존재 한다면 
                 if(Manager.PlayableData.itemInfoDataDic.ContainsKey(paint.PaintItemID))
@@ -256,6 +263,16 @@ namespace JJH  // 캔버스(그림 그려지는 곳 ) 에 붙을 스크립트. -
                 }
             }
         }
+
+        private IEnumerator PartEffectRoutine()
+        {
+            Part_particlePos.gameObject.SetActive(true);
+            yield return new WaitForSecondsRealtime(2f);
+            Part_particlePos.gameObject.SetActive(false);
+            yield return null;
+
+        }
+
 
         public void ImageAlphaUp()
         {

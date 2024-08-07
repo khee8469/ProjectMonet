@@ -114,6 +114,7 @@ public class SoundManager : Singleton<SoundManager>
     // 아니 근대 풀링하면 이거 제대로 중지하고 진행되는게 맞나 -> 이전꺼 중지할꺼면 foreach 돌아서 중지해야할텐데
     public void PlaySFX(int id, bool playOneShot = true)
     {
+        Debug.Log($"PlaySfx -> {id} + {audioClipDic[id]}");
         if (!CheckContains(id))
         {
             return;
@@ -140,6 +141,7 @@ public class SoundManager : Singleton<SoundManager>
     //  ex) 돌림판 돌릴 시 연속적으로 소리가 나는 상황을 방지함. ++ 붓을 칠할때의 연속적인 소리 발생 방지 
     public void PlayContinousSFX(int id)
     {
+        Debug.Log($"PlayConti -> {id}  + {audioClipDic[id]}");
         if (!CheckContains(id))
         {
             return;
@@ -174,10 +176,15 @@ public class SoundManager : Singleton<SoundManager>
     private IEnumerator SerialSFXPlay(int[] ids)
     {
         // 퍼즐 완료 사운드 재생 기다리는 4초 
+
+        
+
         yield return new WaitForSeconds(4f);
 
         for (int i = 0; i < ids.Length; i++)
         {
+            Debug.Log($"SeirlSFX -> {ids[i]} + {audioClipDic[ids[i]]}");
+
             if (!CheckContains(ids[i]))
             {
                 yield break;
