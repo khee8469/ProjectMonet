@@ -90,6 +90,7 @@ public class Chapter2SunHole : PaintRewardPuzzle
     {
         base.OnClearPuzzle();
         ClearHouse();
+
         PlayParticle();
     }
 
