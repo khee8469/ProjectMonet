@@ -50,8 +50,6 @@ public class WindMillPuzzle : InteractObject, IPuzzleable
     bool success;
 
 
-
-
     protected override void Awake()
     {
         base.Awake();
