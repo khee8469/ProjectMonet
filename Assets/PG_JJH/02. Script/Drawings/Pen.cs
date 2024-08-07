@@ -111,16 +111,10 @@ namespace JJH
             {
                 SwitchColor();
             }
-
-
-
         }
         public void Draw()
         {
             RaycastHit hit;
-
-            // 붓질하는 소리 연속재생 방지 
-            Manager.Sound.PlayContinousSFX(drawSound_6);
 
             if (Physics.Raycast(tip.position, tip.forward, out hit, distance, drawingLayer))
             {
@@ -137,6 +131,9 @@ namespace JJH
 
                 if (currentDrawing == null) //이 부분에서 현재 물감에 알맞는 색상으로 만들어줘야 할 것 같아. 
                 {
+                    // 붓 질 하는 소리가 연속적으로 나지 않도록 
+                    Manager.Sound.PlayContinousSFX(drawSound_6);
+
                     index = 0;
                     GameObject lineObj = new GameObject("Line");
 
@@ -168,6 +165,7 @@ namespace JJH
 
                     if (Vector3.Distance(currentPos, drawPosition) > 0.01f)
                     {
+                        Manager.Sound.PlayContinousSFX(drawSound_6);
                         index++;
                         currentDrawing.positionCount = index + 1;
 

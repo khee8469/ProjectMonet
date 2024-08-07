@@ -23,7 +23,7 @@ namespace JJH
 
         [SerializeField] private new Rigidbody rigidbody;
 
-        [SerializeField] private float distance = 5f;
+        [SerializeField] private float distance = 1.5f;
 
         [SerializeField] private bool dup = false;
 
