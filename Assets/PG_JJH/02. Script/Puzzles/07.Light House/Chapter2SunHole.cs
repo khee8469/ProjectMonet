@@ -1,4 +1,5 @@
 using Jc;
+using System.Collections;
 using UnityEngine;
 
 public class Chapter2SunHole : PaintRewardPuzzle
@@ -44,9 +45,7 @@ public class Chapter2SunHole : PaintRewardPuzzle
     public int LeftRightCount { get { return leftRightCount; } set { leftRightCount = value; } }
 
     [Header("사운드 및 이펙트")]
-    [Tooltip("퍼즐 완료 이펙트")]
-    [SerializeField] private ParticleSystem clearEffect;
-
+    
     [Tooltip("퍼즐 완료 이펙트를 발동 시킬 위치")]
     [SerializeField] private Transform clearPos;
 
@@ -55,6 +54,7 @@ public class Chapter2SunHole : PaintRewardPuzzle
     {
         
         moonPanel.SetActive(false); // 일단 시작 시에는 패널을 무조건 꺼두기. 
+        clearPos.gameObject.SetActive(false);
         if (sunObject != null)
         {
             sunObject.SetActive(false);
@@ -90,9 +90,21 @@ public class Chapter2SunHole : PaintRewardPuzzle
     {
         base.OnClearPuzzle();
         ClearHouse();
+        PlayParticle();
+    }
 
-
-
+    // 파티클 재생 
+    public void PlayParticle()
+    {
+        StartCoroutine(ParticleRoutine());
+    }   
+    
+    private IEnumerator ParticleRoutine()
+    {
+        clearPos.gameObject.SetActive(true);
+        yield return new WaitForSecondsRealtime(3f);
+        clearPos.gameObject.SetActive(false);
+        yield return null;
     }
 
     public void ClearHouse()
@@ -110,11 +122,6 @@ public class Chapter2SunHole : PaintRewardPuzzle
     }
 
 
-    // 파티클 재생 시키기.
-    public void ParticlePlay()
-    {
-        
-    }
 
 
 }

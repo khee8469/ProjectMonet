@@ -51,12 +51,13 @@ namespace JJH
         [Tooltip("연속 재생 시켜 줄 int형 배열")]
         private int[] sounds = new int[3];
 
-        [Tooltip("퍼즐 완료 이펙트")]
-        [SerializeField] private ParticleSystem clearEffect;
-
         [Tooltip("퍼즐 완료 이펙트를 발동시킬 위치")]
         [SerializeField] private Transform clearPos;
 
+        private void Awake()
+        {
+            clearPos.gameObject.SetActive(false);
+        }
         private void Start()
         {
             sounds[0] = puzzleSound23;
@@ -71,8 +72,23 @@ namespace JJH
             GearClear();
 
             Manager.Sound.PlaySerialSFX(sounds);
-
+            PlayParticle();
         }
+
+        // 정답 판정 파티클 재생 
+        public void PlayParticle()
+        {
+            StartCoroutine(ParticleRoutine());
+        }
+
+        private IEnumerator ParticleRoutine()
+        {
+            clearPos.gameObject.SetActive(true);
+            yield return new WaitForSecondsRealtime(3f);
+            clearPos.gameObject.SetActive(false);
+            yield return null;
+        }
+
 
         public void GearClear()
         {
@@ -122,11 +138,6 @@ namespace JJH
             }
         }
 
-        // 파티클 재생 시키기
-        public void ParticlePlay()
-        {
-
-        }
     } 
 }
 
