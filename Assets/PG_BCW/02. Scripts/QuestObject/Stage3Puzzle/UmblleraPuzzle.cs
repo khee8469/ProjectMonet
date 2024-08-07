@@ -40,7 +40,7 @@ public class UmblleraPuzzle : InteractObject, IPuzzleable
     // 시작위치 저장용
     Vector3 startPosition;
     Quaternion startRotation;
-    
+
 
     protected override void Awake()
     {
