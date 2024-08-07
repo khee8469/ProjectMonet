@@ -1,4 +1,5 @@
 using Jc;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -37,13 +38,23 @@ namespace JJH
         [Tooltip("HintEffectSound -> 공통")]
         [SerializeField] private int hintSound = 5200045;
 
-        [Tooltip("원판 클리어 -> 퍼즐 완료 이펙트 ")]
-        [SerializeField] private GameObject clearEffect;
+        [Tooltip("퍼즐 완료 이펙트를 발생 시킬 위치 ")]
+        [SerializeField] private Transform clearPos;
 
-        [Tooltip("원판 클리어 --> 퍼즐 힌트 이펙트")]
-        [SerializeField] private GameObject hintEffect;
+        [Tooltip("퍼즐 힌트 이펙트를 발생 시킬 위치 ")]
+        [SerializeField] private Transform hintPos;
 
+
+        [Tooltip(" 사운드 배열")]
         private int[] sounds = new int[2];
+
+        private void Awake()
+        {
+            clearPos.gameObject.SetActive(false);
+            hintPos.gameObject.SetActive(false);
+        }
+
+
 
         private void Start()
         {
@@ -72,11 +83,29 @@ namespace JJH
         public override void OnClearPuzzle() // 온 클리어 퍼즐 --> 인스펙터 에서 할당해도 된다! 
         {
             base.OnClearPuzzle();
-
             Manager.Sound.PlaySerialSFX(sounds);
+            ParticlePlay();
+        }
 
+        public void ParticlePlay()
+        {
+            // 이것도 그냥 on off 방식으로 하기.
+            StartCoroutine(ParticleRoutine());
+        }
+
+        private IEnumerator ParticleRoutine()
+        {
+            clearPos.gameObject.SetActive(true);
+            yield return new WaitForSecondsRealtime(2f);
+            clearPos.gameObject.SetActive(false);
+            hintPos.gameObject.SetActive(true);
+            yield return new WaitForSecondsRealtime(3f);
+            hintPos.gameObject.SetActive(false);
+            yield return null;
 
         }
+
+
 
     }
 

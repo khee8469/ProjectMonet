@@ -10,6 +10,12 @@ namespace Jc
 {
     public class PhotoFrame : InteractObject
     {
+        private const int EnableSFX = DataID.PUZZLE_SFX + 42;           // 생성
+        private const int EnableSettingSFX = DataID.PUZZLE_SFX + 43;    // 생성 및 잡기 활성화
+        private const int CoroutineSFX = DataID.PUZZLE_SFX + 45;        // 반짝이는 소리
+        private const int FailSFX = DataID.PUZZLE_SFX + 4;          
+        private const int SuccessSFX = DataID.PUZZLE_SFX + 44;
+
         [Header("에디터 세팅")]
         [SerializeField]
         private GameObject grabbedFrame;    // 그랩 시 프레임
