@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering.UI;
@@ -10,7 +11,7 @@ namespace Jc
     // 스테이지 1 체스 퍼즐 기물
     public class ChessObject : ResizingObject
     {
-        //private const int CollisionSFX = DataID.PUZZLE_SFX + 
+        private const int CollisionSFX = DataID.PUZZLE_SFX + 5;
 
         [Header("오브젝트 활성화 여부")]
         [SerializeField]
@@ -28,11 +29,14 @@ namespace Jc
 
         private Coroutine exitRoutine;
 
+        bool disableSound = true;
         protected override void Awake()
         {
             base.Awake();
             rigid = GetComponent<Rigidbody>();
             col = GetComponent<Collider>(); 
+
+            StartCoroutine(Extension.ActionDelay(1.5f, () =>disableSound = false));
         }
         public void ResetObject()
         {
@@ -88,6 +92,15 @@ namespace Jc
             // 기존에 잡고있던 인터렉터 해제
             interactor = null;
         }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (disableSound) return;
+
+            if(collision.gameObject.GetComponent<ChessObject>() != null)
+                Manager.Sound.PlaySFX(CollisionSFX);
+        }
+
         private void OnTriggerEnter(Collider other)
         {
             if (Manager.Layer.puzzleLM.Contain(other.gameObject.layer))

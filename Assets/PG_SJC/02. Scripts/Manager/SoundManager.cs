@@ -64,7 +64,7 @@ public class SoundManager : Singleton<SoundManager>
         for(int i =0; i<resourceMaps.Count; i++)
         {
             AudioClip[] clips = Resources.LoadAll<AudioClip>(resourceMaps[i]);
-
+            Debug.Log(clips.Length);
             int tempNum = baseNum + partNum * i;
             for(int j =0; j<clips.Length; j++)
             {

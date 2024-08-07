@@ -17,6 +17,8 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController controller;
 
     [SerializeField]
+    private bool isDebugMode = false;
+    [SerializeField]
     private bool isPlayerEnable = false;
     public bool IsPlayerEnable 
     {
@@ -33,7 +35,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         instance = this;
-        IsPlayerEnable = false;
+        IsPlayerEnable = isDebugMode;
     }
 
     private void FixedUpdate()

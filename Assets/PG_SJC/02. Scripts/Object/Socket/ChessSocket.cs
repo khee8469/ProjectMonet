@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -8,6 +9,10 @@ namespace Jc
 {
     public class ChessSocket : CustomSocket, IPuzzleable
     {
+        private const int SuccessSFX = DataID.PUZZLE_SFX + 7;
+        private const int CoroutineSFX = DataID.PUZZLE_SFX + 8;
+        private const int FailSFX = DataID.PUZZLE_SFX + 6;
+
         [Header("에디터 세팅")]
         [SerializeField]
         private PuzzleManager puzzle;
@@ -48,12 +53,13 @@ namespace Jc
                 return;
             temp.transform.position = attachTransform.position;
             // 타겟 체크
-            if (temp != targetChess)
+            if (temp != targetChess || (temp.transform.localScale.x > targetScale + scaleThreshHold || temp.transform.localScale.x < targetScale - scaleThreshHold))
+            {
+                Manager.Sound.PlaySFX(FailSFX);
                 return;
-            // 타겟 스케일 체크
-            if (temp.transform.localScale.x > targetScale + scaleThreshHold || temp.transform.localScale.x < targetScale - scaleThreshHold)
-                return;
+            }
 
+            Manager.Sound.PlaySFX(SuccessSFX);
             // 조건 값 충족
             temp.transform.localScale = new Vector3(targetScale, targetScale, targetScale);
             temp.transform.parent = transform;
@@ -68,10 +74,18 @@ namespace Jc
             float rate = 0f;
             Vector3 startPos = pillar.transform.localPosition;
             Vector3 endPos = new Vector3(pillar.transform.localPosition.x, -1.3f, pillar.transform.localPosition.z);
-            while(rate < 1f)
+            bool playOnce = false;
+            while (rate < 1f)
             {
+                if(rate > 0.1f && !playOnce)
+                {
+                    playOnce = true;
+                    Manager.Sound.PlaySFX(CoroutineSFX);
+                }
+
                 rate += Time.deltaTime / 3f;
                 pillar.transform.localPosition = Vector3.Lerp(startPos, endPos, rate);
+                pillar.transform.Rotate(Vector3.up, 0.1f);
                 yield return null;
             }
             puzzle.UpdateCondition(puzzleIndex);
