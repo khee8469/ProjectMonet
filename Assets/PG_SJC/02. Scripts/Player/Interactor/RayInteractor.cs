@@ -1,3 +1,4 @@
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -284,7 +285,13 @@ namespace Jc
                 IActivatable active = args.interactableObject as IActivatable;
                 if (active != null)
                 {
-                    active.Activate();
+                    float maxDistance = currentGrabObject.GetDistanceThreshold();
+                    // 활성화 임계치 확인
+                    if (maxDistance != 0 && currentGrabObject != null 
+                        && (transform.position - currentGrabObject.GetTransform().position).sqrMagnitude > maxDistance * maxDistance)
+                        return;
+                    else
+                        active.Activate();
                 }
             }
         }

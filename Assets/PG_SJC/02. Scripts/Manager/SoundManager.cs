@@ -68,7 +68,11 @@ public class SoundManager : Singleton<SoundManager>
             int tempNum = baseNum + partNum * i;
             for(int j =0; j<clips.Length; j++)
             {
-                audioClipDic.Add(tempNum + j + 1, clips[j]);
+                int id = -1;
+                if (int.TryParse(clips[j].name, out id))
+                    audioClipDic.Add(int.Parse(clips[j].name), clips[j]);
+                else
+                    Debug.Log($"error : {id}, {clips[j]}");
             }
         }
     }

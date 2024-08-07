@@ -70,6 +70,14 @@ namespace Jc
         private Coroutine removeImageRoutine;
         private Coroutine disableBuilboardRoutine;
 
+        [Header("사운드")]
+        [Tooltip("퀘스트 수주 사운드")]
+        [SerializeField]
+        int systemSound_8 = 5100008;
+        [Tooltip("퀘스트 완료 사운드")]
+        [SerializeField]
+        int systemSound_9 = 5100009;
+
 
         protected virtual void Start()
         {
@@ -252,6 +260,9 @@ namespace Jc
                         // 퀘스트 진행중 상태로 변경
                         currentQuest.ChangeState(QuestState.Proceed);
                         curQuestDialogIndex = 0;
+
+                        //사운드
+                        Manager.Sound.PlaySFX(systemSound_8);
                         return;
                     }
                     // 플로팅 애니메이션
@@ -309,6 +320,9 @@ namespace Jc
 
                         // NPC 상태 변경
                         curQuestDialogIndex = 0;
+
+                        //사운드
+                        Manager.Sound.PlaySFX(systemSound_9);
                         return;
                     }
                     // 대화 진행
