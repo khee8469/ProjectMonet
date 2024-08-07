@@ -63,7 +63,8 @@ namespace JJH
             {
                 if (item.ItemID == keyID)
                 {
-                    Manager.Sound.PlaySerialSFX(sounds); // 2개 겹치지 않도록 연속 재생
+                    //Manager.Sound.PlaySerialSFX(sounds); // 2개 겹치지 않도록 연속 재생
+                    Manager.Sound.PlaySFX(doorSound_2);
 
                     Rigidbody rb = item.GetComponent<Rigidbody>();
                     Collider col = item.GetComponent<Collider>();
@@ -97,10 +98,11 @@ namespace JJH
             float elapsedTime = 0.0f;
             Quaternion startingRotation = doorTr.localRotation;
             Quaternion targetRotation = Quaternion.Euler(0, 180, 0);
+            Manager.Sound.PlaySFX(doorSound_3);
 
             while (elapsedTime < 2.5f)
             {
-                doorTr.localRotation = Quaternion.Lerp(startingRotation, targetRotation, elapsedTime / 2f);
+                doorTr.localRotation = Quaternion.Lerp(startingRotation, targetRotation, elapsedTime / 2.5f);
                 elapsedTime += Time.deltaTime;
                 yield return null;
             }
