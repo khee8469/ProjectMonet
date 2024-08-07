@@ -85,9 +85,23 @@ namespace JJH
 
         }
 
-        public void ParticlePlay()
+        public void ClearParticlePlay()
+        {
+            Debug.Log("Clear Particle");
+            ParticleSystem clearParticle = Instantiate(clearEffect, clearPos.position , Quaternion.identity);
+        }
+
+        public void HintParticlePlay()
         {
 
+        }
+
+        private void Update()
+        {
+            if(Input.GetKeyDown(KeyCode.V))
+            {
+                ClearParticlePlay();
+            }
         }
 
     }

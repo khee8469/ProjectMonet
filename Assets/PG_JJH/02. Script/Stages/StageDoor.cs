@@ -21,11 +21,13 @@ namespace JJH
         [Tooltip("string으로 관리할 씬 이름")]
         [SerializeField] string SceneName;
 
-        new Rigidbody rigidbody;
+        [SerializeField] private new Rigidbody rigidbody;
 
         [SerializeField] private float distance = 5f;
 
         [SerializeField] private bool dup = false;
+
+        // RigidBody 필요 / xr simple 
 
         private void Start()
         {
@@ -37,14 +39,14 @@ namespace JJH
         // playerPositionTrigger에서 참조해서 door의 layer를 nothing everything 으로 전환해주는 함수
         public void stageOn(bool boolean)
         {
-            if(boolean==true)  // true 면 진입한 것 -> 누르지 못하도록 door 닫아버리기.
+            /*if(boolean==true)  // true 면 진입한 것 -> 누르지 못하도록 door 닫아버리기.
             {
                 this.interactionLayers = 0;
             }
             else
             {
                 this.interactionLayers = -1; 
-            }
+            }*/
         }
 
         protected override void OnHoverEntered(HoverEnterEventArgs args)
