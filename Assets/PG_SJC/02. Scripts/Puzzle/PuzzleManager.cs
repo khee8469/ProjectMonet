@@ -64,6 +64,10 @@ namespace Jc
         [SerializeField]
         int soundID = 5200041;
 
+        [Tooltip("클리어 파티클")]
+        [SerializeField]
+        GameObject clearParticle;
+
         [Space(5)]
         [Header("밸런싱")]
         [SerializeField]
@@ -288,6 +292,14 @@ namespace Jc
             if (initSetting)
             {
                 Manager.Sound.PlaySFX(soundID);
+            }
+
+            Debug.Log("클리어");
+            //클리어 파티클
+            if (initSetting)
+            {
+                Debug.Log("이펙트");
+                if (clearParticle != null) clearParticle.gameObject.SetActive(true);
             }
         }
     }
