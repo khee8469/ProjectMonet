@@ -10,6 +10,10 @@ namespace Jc
 {
     public class Picture : InteractObject, IPuzzleable
     {
+        private const int SelectSFX = DataID.PUZZLE_SFX + 1;
+        private const int FailSFX = DataID.PUZZLE_SFX + 2;
+        private const int SuccessSFX = DataID.PUZZLE_SFX + 3;
+
         [Header("에디터 세팅")]
         [SerializeField]
         private PuzzleManager puzzle;
@@ -50,6 +54,8 @@ namespace Jc
 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
+            Manager.Sound.PlaySFX(SelectSFX);
+
             base.OnSelectEntered(args);
         }
         protected override void OnSelectExited(SelectExitEventArgs args)
@@ -65,6 +71,8 @@ namespace Jc
             }
             else
             {
+                Manager.Sound.PlaySFX(FailSFX);
+
                 // 실패
                 StartCoroutine(ResetRoutine());
             }
@@ -90,6 +98,7 @@ namespace Jc
             transform.localPosition = Vector3.zero;
             transform.localRotation = Quaternion.identity;
             // 퍼즐매니저 업데이트
+            Manager.Sound.PlaySFX(SuccessSFX);
             UpdatePuzzleManager(puzzle, puzzleIndex);
         }
         IEnumerator ResetRoutine()
