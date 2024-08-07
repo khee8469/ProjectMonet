@@ -10,9 +10,6 @@ namespace JJH
     {
         // 오프닝 타이밍 맞춰서 재생해줘야함 
 
-        // 오프닝 씬 로딩 루틴에서 이거 추가해서 돌리는거 나쁘지 않긴 한데
-        // 1920  x 1080 사이즈 맞춰주기 
-
         public VideoPlayer videoPlayer;
 
         [Tooltip("비디오 끝 난 상황 체크 -> true면 끝 ")]
@@ -20,10 +17,41 @@ namespace JJH
         // 에셋번들도 시작 할 때 한 번만 다운 받기 때문에 
         // 이것도 그냥 한 번만 해주기 인데
 
-        private void Awake()
+        private void Start()
         {
-            PlayVideo();
+            Manager.PlayableData.LoadCineData();
+
+            if (videoPlayer.clip.name == "Opening_1.0.4")
+            {
+                if (Manager.PlayableData.CinematicData.isOpening == true)
+                {
+                    gameObject.SetActive(false); // 비디오 끝나면 꺼주기 
+                    Manager.Scene.LoadScene("Lobby");
+                }
+                else
+                {
+                    // Json 저장               
+                    PlayVideo();
+                }
+            }
+            
+            if(videoPlayer.clip.name == "Ending_1.0.4")
+            {
+                if(Manager.PlayableData.CinematicData.isEnding ==true)
+                {
+#if UNITY_EDITOR
+                    UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+                }
+                else
+                {
+                    PlayVideo();
+                }
+            }
         }
+
         public void PlayVideo()
         {
             gameObject.transform.parent = Camera.main.transform;
@@ -45,16 +73,21 @@ namespace JJH
 
             // 엔딩씬에서는 비디오 종료 후 게임 꺼주기.
             string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-            if(sceneName=="Ending")
+            if(sceneName=="Ending") // 엔딩씬이라면
             {
 #if UNITY_EDITOR
+
+                Manager.PlayableData.CinematicData.isEnding = true;
+                Manager.PlayableData.SaveCineData();
                 UnityEditor.EditorApplication.isPlaying = false;
 #else
             Application.Quit();
 #endif
             }
-            else
+            else // 오프닝 씬 이라면 
             {
+                Manager.PlayableData.CinematicData.isOpening = true;
+                Manager.PlayableData.SaveCineData();
                 Manager.Scene.LoadScene("Lobby");
             }
 

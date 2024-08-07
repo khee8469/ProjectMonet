@@ -30,11 +30,14 @@ public class Door : XRSocketInteractor
     [SerializeField]
     int openSoundID = 5300003;
 
+    [Tooltip("문 열리는 시간")]
+    [SerializeField]
+    float openSpeed = 3;
 
     protected override void OnEnable()
     {
         base.OnEnable();
-
+        StartCoroutine(OpenDoor());
         if (!Manager.Quest.QuestDic.ContainsKey(questID))
             return;
         //열쇠를 이미 사용했으면
@@ -42,7 +45,7 @@ public class Door : XRSocketInteractor
         {
             //이미 클리어했다면 문을 열기
             if (rb != null) rb.isKinematic = false;
-            transform.parent.parent.rotation = Quaternion.Euler(0, -120, 0);
+            transform.parent.rotation = Quaternion.Euler(0, 200, 0);
         }
     }
 
@@ -84,13 +87,13 @@ public class Door : XRSocketInteractor
 
         float rate = 0f;
 
-        Quaternion startRot = transform.parent.parent.rotation;
-        Quaternion endRot = Quaternion.Euler(0, -120, 0);
+        Quaternion startRot = Quaternion.Euler(0, 90, 0);
+        Quaternion endRot = Quaternion.Euler(0, 200, 0);
 
         while(rate < 1f)
         {
-            rate += Time.deltaTime;
-            transform.parent.parent.rotation = Quaternion.Lerp(startRot, endRot, rate);
+            rate += Time.deltaTime / openSpeed;
+            transform.parent.localRotation = Quaternion.Lerp(startRot, endRot, rate);
             yield return null;
         }
     }
