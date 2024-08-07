@@ -21,8 +21,8 @@ namespace JJH
         [Tooltip("5번 퍼즐 퍼즐 매니저")]
         [SerializeField] private HiddenPatternPuzzle puzzle;
 
-        [Tooltip("문의 리지드 바디")]
-        [SerializeField] private Rigidbody rb;
+        /*[Tooltip("문의 리지드 바디")]
+        [SerializeField] private Rigidbody rb;*/
 
         [Tooltip("할당해 줄 문 오브젝트의 콜라이더")]
         [SerializeField] private Collider doorCollider;
@@ -63,7 +63,8 @@ namespace JJH
             {
                 if (item.ItemID == keyID)
                 {
-                    Manager.Sound.PlaySerialSFX(sounds); // 2개 겹치지 않도록 연속 재생
+                    //Manager.Sound.PlaySerialSFX(sounds); // 2개 겹치지 않도록 연속 재생
+                    Manager.Sound.PlaySFX(doorSound_2);
 
                     Rigidbody rb = item.GetComponent<Rigidbody>();
                     Collider col = item.GetComponent<Collider>();
@@ -78,7 +79,7 @@ namespace JJH
         }
         public void DoorOpen()
         {
-            rb.isKinematic = false; // 문의 키네마틱 꺼주기 
+            //rb.isKinematic = true; // 문의 키네마틱 꺼주기 
             if(doorCollider!=null)
             {
                 doorCollider.enabled = false;
@@ -97,10 +98,11 @@ namespace JJH
             float elapsedTime = 0.0f;
             Quaternion startingRotation = doorTr.localRotation;
             Quaternion targetRotation = Quaternion.Euler(0, 180, 0);
+            Manager.Sound.PlaySFX(doorSound_3);
 
-            while (elapsedTime < 2f)
+            while (elapsedTime < 2.5f)
             {
-                doorTr.localRotation = Quaternion.Lerp(startingRotation, targetRotation, elapsedTime / 2f);
+                doorTr.localRotation = Quaternion.Lerp(startingRotation, targetRotation, elapsedTime / 2.5f);
                 elapsedTime += Time.deltaTime;
                 yield return null;
             }

@@ -70,7 +70,9 @@ public class SoundManager : Singleton<SoundManager>
             {
                 int id = -1;
                 if (int.TryParse(clips[j].name, out id))
+                {
                     audioClipDic.Add(int.Parse(clips[j].name), clips[j]);
+                }
                 else
                     Debug.Log($"error : {id}, {clips[j]}");
             }
@@ -176,10 +178,6 @@ public class SoundManager : Singleton<SoundManager>
     private IEnumerator SerialSFXPlay(int[] ids)
     {
         // 퍼즐 완료 사운드 재생 기다리는 4초 
-
-        
-
-        yield return new WaitForSeconds(4f);
 
         for (int i = 0; i < ids.Length; i++)
         {
