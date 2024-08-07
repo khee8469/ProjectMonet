@@ -101,6 +101,7 @@ namespace Jc
                     ob.ActiveSetting();
 
                 this.state = PuzzleState.Proceed;
+                initSetting = true;
                 return;
             }
 
@@ -108,6 +109,7 @@ namespace Jc
             if (puzzleObjects == null || puzzleObjects.Count < 1)
             {
                 Debug.Log($"{puzzleID} 퍼즐 매니저에 속한 퍼즐 오브젝트가 존재하지 않습니다.");
+                initSetting = true;
                 return;
             }
 
@@ -120,6 +122,7 @@ namespace Jc
                     ob.DisActiveSetting();
 
                 this.state = PuzzleState.DisActive;
+                initSetting = true;
                 return;
             }
             
@@ -288,17 +291,11 @@ namespace Jc
 
             clearQuest.ChangeState(QuestState.Clear);
 
-            // 사운드 출력
+
+            //클리어 사운드, 파티클
             if (initSetting)
             {
                 Manager.Sound.PlaySFX(soundID);
-            }
-
-            Debug.Log("클리어");
-            //클리어 파티클
-            if (initSetting)
-            {
-                Debug.Log("이펙트");
                 if (clearParticle != null) clearParticle.gameObject.SetActive(true);
             }
         }
