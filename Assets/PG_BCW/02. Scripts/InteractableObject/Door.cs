@@ -45,7 +45,7 @@ public class Door : XRSocketInteractor
         {
             //이미 클리어했다면 문을 열기
             //if (rb != null) rb.isKinematic = false;
-            transform.parent.rotation = Quaternion.Euler(0, 200, 0);
+            transform.parent.localRotation = Quaternion.Euler(0, 200, 0);
         }
     }
 
@@ -88,7 +88,7 @@ public class Door : XRSocketInteractor
         float rate = 0f;
 
         Quaternion startRot = Quaternion.Euler(0, 90, 0);
-        Quaternion endRot = Quaternion.Euler(0, 220, 0);
+        Quaternion endRot = Quaternion.Euler(0, 200, 0);
 
         while(rate < 1f)
         {
