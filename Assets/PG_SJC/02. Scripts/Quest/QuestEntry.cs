@@ -45,6 +45,13 @@ namespace Jc
 
         public void UpdateUI()
         {
+            if (ownerQuest == null)
+            {
+                // 추후 MVC 패턴 적용하기
+                Destroy(gameObject);
+                return;
+            }
+
             // 진행상태 텍스트 업데이트
             switch(ownerQuest.State)
             {
