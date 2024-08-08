@@ -26,9 +26,21 @@ public class PlayerMovement : MonoBehaviour
         set 
         {
             isPlayerEnable = value;
-            locomotion.enabled = value;
-            trackedPose.enabled = value;
-            controller.enabled = value;
+            if(locomotion!=null)
+            {
+                locomotion.enabled = value;
+            }
+            
+            if(trackedPose!=null)
+            {
+                trackedPose.enabled = value;
+
+            }
+            if(controller!=null)
+            {
+                controller.enabled = value;
+
+            }
         }
     }
 

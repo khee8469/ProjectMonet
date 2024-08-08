@@ -56,6 +56,7 @@ namespace JJH
 
         protected override void OnActivated(ActivateEventArgs args)
         {
+
             base.OnActivated(args);
         }
 

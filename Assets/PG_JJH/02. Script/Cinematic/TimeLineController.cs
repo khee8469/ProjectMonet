@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Playables;
+using JJH;
 
 namespace JJH
 {
@@ -8,11 +9,8 @@ namespace JJH
         [SerializeField]
         private PlayableDirector timeLine;
 
-        [Tooltip("타임 라인의 End 타임")]
-        [SerializeField] private float endTime;
-
         [Tooltip("TimeLine이 끝났을 시 로딩 해 줄 씬 --> Lobby or ending .. but 4스테이지 안써서 all roading")]
-        [SerializeField] private string roadingScene;
+        private string roadingScene = "Lobby";
 
         private void Awake()
         {
