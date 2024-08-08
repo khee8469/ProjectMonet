@@ -896,8 +896,8 @@ MonoBehaviour:
   myOutline: {fileID: 0}
   outlineType: 0
   limitScale: 3
-  maxScale: {x: 3, y: 3, z: 3}
-  minScale: {x: 0.01, y: 0.01, z: 0.01}
+  maxScale: {x: 2, y: 2, z: 2}
+  minScale: {x: 0.08, y: 0.08, z: 0.08}
   targetSocket: {fileID: 0}
   mainCamera: {fileID: 0}
   originScaleX: 0
@@ -2087,7 +2087,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -2583,6 +2583,10 @@ PrefabInstance:
     - target: {fileID: 400000, guid: 3ebcae0daf8394e548da469833b04106, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 400000, guid: 3ebcae0daf8394e548da469833b04106, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2300000, guid: 3ebcae0daf8394e548da469833b04106, type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -3725,7 +3729,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -3868,12 +3872,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4532608789424534, guid: b2637965017297d4d8e24833154b2e3b,
     type: 3}
   m_PrefabInstance: {fileID: 3627463699726345007}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &270935964 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7536800686730887859, guid: 5997684d5320c9e42acefee0c03befb0,
-    type: 3}
-  m_PrefabInstance: {fileID: 1550998876}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &275437600 stripped
 GameObject:
@@ -5663,7 +5661,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -6066,7 +6064,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -7103,8 +7101,8 @@ MonoBehaviour:
   myOutline: {fileID: 0}
   outlineType: 0
   limitScale: 3
-  maxScale: {x: 3, y: 3, z: 3}
-  minScale: {x: 0.01, y: 0.01, z: 0.01}
+  maxScale: {x: 2, y: 2, z: 2}
+  minScale: {x: 0.08, y: 0.08, z: 0.08}
   targetSocket: {fileID: 0}
   mainCamera: {fileID: 0}
   originScaleX: 0
@@ -8770,12 +8768,12 @@ Transform:
   - {fileID: 1878694587}
   - {fileID: 115556663}
   - {fileID: 1015065277}
-  - {fileID: 2006505705}
   - {fileID: 1529304419}
   - {fileID: 854287212}
   - {fileID: 178925499}
   - {fileID: 835390930}
   - {fileID: 68819888}
+  - {fileID: 2006505705}
   m_Father: {fileID: 1916224821}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &906076397 stripped
@@ -8799,6 +8797,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3170117524373123758, guid: 85f62ae489149e14893cca4524a7e784,
         type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00000023841858
+      objectReference: {fileID: 0}
+    - target: {fileID: 3170117524373123758, guid: 85f62ae489149e14893cca4524a7e784,
+        type: 3}
       propertyPath: m_LocalRotation.y
       value: 0.000000013038514
       objectReference: {fileID: 0}
@@ -8810,17 +8813,17 @@ PrefabInstance:
     - target: {fileID: 3787038017777282017, guid: 85f62ae489149e14893cca4524a7e784,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 103.92
+      value: 67.4
       objectReference: {fileID: 0}
     - target: {fileID: 3787038017777282017, guid: 85f62ae489149e14893cca4524a7e784,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.41
+      value: 2.88
       objectReference: {fileID: 0}
     - target: {fileID: 3787038017777282017, guid: 85f62ae489149e14893cca4524a7e784,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 114.15
+      value: 102.3
       objectReference: {fileID: 0}
     - target: {fileID: 3787038017777282017, guid: 85f62ae489149e14893cca4524a7e784,
         type: 3}
@@ -11455,8 +11458,8 @@ MonoBehaviour:
   myOutline: {fileID: 0}
   outlineType: 0
   limitScale: 3
-  maxScale: {x: 3, y: 3, z: 3}
-  minScale: {x: 0.01, y: 0.01, z: 0.01}
+  maxScale: {x: 2, y: 2, z: 2}
+  minScale: {x: 0.08, y: 0.08, z: 0.08}
   targetSocket: {fileID: 0}
   mainCamera: {fileID: 0}
   originScaleX: 0
@@ -13573,8 +13576,8 @@ MonoBehaviour:
   myOutline: {fileID: 0}
   outlineType: 0
   limitScale: 3
-  maxScale: {x: 3, y: 3, z: 3}
-  minScale: {x: 0.01, y: 0.01, z: 0.01}
+  maxScale: {x: 2.2, y: 2.2, z: 2.2}
+  minScale: {x: 0.08, y: 0.08, z: 0.08}
   targetSocket: {fileID: 0}
   mainCamera: {fileID: 0}
   originScaleX: 0
@@ -13679,114 +13682,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 67.5, y: 299.99997, z: 65.8076}
   m_Center: {x: -0.00012207031, y: 149.99986, z: 0}
---- !u!1001 &1550998876
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 7536800686730887854, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: TrailModule.textureMode
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887854, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: EmissionModule.m_BurstCount
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887854, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: EmissionModule.m_Bursts.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887854, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: EmissionModule.rateOverTime.scalar
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887854, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: InitialModule.startLifetime.scalar
-      value: 10.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887855, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.4999795
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887855, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.0000167
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887855, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 94.90231
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887855, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 4.732
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887855, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 115.22104
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887855, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.6951474
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887855, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887855, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.7188673
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887855, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887855, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887855, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887855, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887859, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_Name
-      value: TimeLineEffect
-      objectReference: {fileID: 0}
-    - target: {fileID: 7536800686730887859, guid: 5997684d5320c9e42acefee0c03befb0,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5997684d5320c9e42acefee0c03befb0, type: 3}
 --- !u!1 &1553513656
 GameObject:
   m_ObjectHideFlags: 0
@@ -14156,7 +14051,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -15300,8 +15195,8 @@ MonoBehaviour:
   myOutline: {fileID: 0}
   outlineType: 0
   limitScale: 3
-  maxScale: {x: 3, y: 3, z: 3}
-  minScale: {x: 0.01, y: 0.01, z: 0.01}
+  maxScale: {x: 2, y: 2, z: 2}
+  minScale: {x: 0.08, y: 0.08, z: 0.08}
   targetSocket: {fileID: 0}
   mainCamera: {fileID: 0}
   originScaleX: 0
@@ -16726,8 +16621,8 @@ MonoBehaviour:
   myOutline: {fileID: 0}
   outlineType: 0
   limitScale: 3
-  maxScale: {x: 3, y: 3, z: 3}
-  minScale: {x: 0.01, y: 0.01, z: 0.01}
+  maxScale: {x: 2, y: 2, z: 2}
+  minScale: {x: 0.08, y: 0.08, z: 0.08}
   targetSocket: {fileID: 0}
   mainCamera: {fileID: 0}
   originScaleX: 0
@@ -17137,7 +17032,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -17610,8 +17505,8 @@ MonoBehaviour:
   myOutline: {fileID: 0}
   outlineType: 0
   limitScale: 3
-  maxScale: {x: 3, y: 3, z: 3}
-  minScale: {x: 0.01, y: 0.01, z: 0.01}
+  maxScale: {x: 2, y: 2, z: 2}
+  minScale: {x: 0.08, y: 0.08, z: 0.08}
   targetSocket: {fileID: 0}
   mainCamera: {fileID: 0}
   originScaleX: 0
@@ -18475,8 +18370,8 @@ MonoBehaviour:
   myOutline: {fileID: 0}
   outlineType: 0
   limitScale: 3
-  maxScale: {x: 3, y: 3, z: 3}
-  minScale: {x: 0.01, y: 0.01, z: 0.01}
+  maxScale: {x: 2, y: 2, z: 2}
+  minScale: {x: 0.08, y: 0.08, z: 0.08}
   targetSocket: {fileID: 0}
   mainCamera: {fileID: 0}
   originScaleX: 0
@@ -19567,7 +19462,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -19940,7 +19835,7 @@ MonoBehaviour:
   drawingMode: 1
   outlineLayer: 0
   outlineTargets:
-  - IsVisible: 0
+  - IsVisible: 1
     CutoutMask: 8
     edgeDilateAmount: 5
     frontEdgeDilateAmount: 5
@@ -20140,7 +20035,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 9c7ba5185d28d475b902a82911b83e2c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.255
+      value: 0.25499725
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 9c7ba5185d28d475b902a82911b83e2c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -20148,7 +20043,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 9c7ba5185d28d475b902a82911b83e2c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 8.105
+      value: 8.105003
       objectReference: {fileID: 0}
     - target: {fileID: 400000, guid: 9c7ba5185d28d475b902a82911b83e2c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -20435,8 +20330,8 @@ MonoBehaviour:
   myOutline: {fileID: 0}
   outlineType: 0
   limitScale: 3
-  maxScale: {x: 3, y: 3, z: 3}
-  minScale: {x: 0.01, y: 0.01, z: 0.01}
+  maxScale: {x: 2, y: 2, z: 2}
+  minScale: {x: 0.08, y: 0.08, z: 0.08}
   targetSocket: {fileID: 0}
   mainCamera: {fileID: 0}
   originScaleX: 0
@@ -20844,8 +20739,8 @@ MonoBehaviour:
   myOutline: {fileID: 0}
   outlineType: 0
   limitScale: 3
-  maxScale: {x: 3, y: 3, z: 3}
-  minScale: {x: 0.01, y: 0.01, z: 0.01}
+  maxScale: {x: 2, y: 2, z: 2}
+  minScale: {x: 0.08, y: 0.08, z: 0.08}
   targetSocket: {fileID: 0}
   mainCamera: {fileID: 0}
   originScaleX: 0
@@ -26810,6 +26705,74 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!1001 &2948791071855091998
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 447604540274996110, guid: 619c790872fcadf4ab4e4376d0c1f854,
+        type: 3}
+      propertyPath: m_Name
+      value: StartParticle
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185894524228327494, guid: 619c790872fcadf4ab4e4376d0c1f854,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 94.90231
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185894524228327494, guid: 619c790872fcadf4ab4e4376d0c1f854,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.732
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185894524228327494, guid: 619c790872fcadf4ab4e4376d0c1f854,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 115.22104
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185894524228327494, guid: 619c790872fcadf4ab4e4376d0c1f854,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6951474
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185894524228327494, guid: 619c790872fcadf4ab4e4376d0c1f854,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185894524228327494, guid: 619c790872fcadf4ab4e4376d0c1f854,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7188673
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185894524228327494, guid: 619c790872fcadf4ab4e4376d0c1f854,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185894524228327494, guid: 619c790872fcadf4ab4e4376d0c1f854,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185894524228327494, guid: 619c790872fcadf4ab4e4376d0c1f854,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9185894524228327494, guid: 619c790872fcadf4ab4e4376d0c1f854,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 619c790872fcadf4ab4e4376d0c1f854, type: 3}
 --- !u!1001 &2984153727926184156
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27318,7 +27281,7 @@ MonoBehaviour:
   upPosTransform: {fileID: 1443808816}
   downPosTransform: {fileID: 1775288701}
   endPosTransform: {fileID: 277180208}
-  particle: {fileID: 270935964}
+  particle: {fileID: 7536800685328801775}
   selectedAlpha: 0.3
   activeData:
     position: {x: 0, y: 0, z: 0}
@@ -27333,6 +27296,7 @@ MonoBehaviour:
   activableList: []
   disActivableList:
   - {fileID: 460555971}
+  originTr: {fileID: 277180208}
   originPos: {x: 0, y: 0, z: 0}
   originRot: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &3142871108557355748
@@ -35059,6 +35023,12 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300038, guid: e38fb88ee31a4e64780a131f3067a40b, type: 3}
+--- !u!1 &7536800685328801775 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 447604540274996110, guid: 619c790872fcadf4ab4e4376d0c1f854,
+    type: 3}
+  m_PrefabInstance: {fileID: 2948791071855091998}
+  m_PrefabAsset: {fileID: 0}
 --- !u!65 &7550250492148426788
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -40280,7 +40250,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 137684913}
-  - {fileID: 1550998876}
+  - {fileID: 2948791071855091998}
   - {fileID: 2809136226300661361}
   - {fileID: 7174426866040078559}
   - {fileID: 1513936519}

@@ -51,7 +51,7 @@ namespace Jc
             while(isGrabbed)
             {
                 yield return new WaitForSeconds(0.01f);
-                SetPosition();
+                Resize();
                 SetIntensity();
             }
         }

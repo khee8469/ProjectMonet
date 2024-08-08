@@ -92,6 +92,8 @@ namespace Jc
 
         private Coroutine highligtingRoutine;
         private Transform mainCamTr;
+        [SerializeField]
+        private Transform originTr;
 
         [Header("밸런싱")]
         [SerializeField]
@@ -112,8 +114,8 @@ namespace Jc
             originIMGColor = screenImage.color;
 
             // 최초 위치 설정
-            originPos = transform.position;
-            originRot = transform.rotation;
+            originPos = originTr.position;
+            originRot = originTr.rotation;
         }
 
         private void Update()
