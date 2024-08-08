@@ -20,9 +20,18 @@ namespace JJH
         [Tooltip("퀘스트 아이디 ->해당 챕터 그리기 해금 ")]
         [SerializeField] private int questID;
 
+        [Tooltip("인터렉션 레이어를 nothing -> everything으로 변경")]
+        [SerializeField] private InteractObject [] grabObjects;  
+        
+
         private void Awake()
         {
             col = GetComponent<Collider>(); 
+            
+            for(int i=0; i<grabObjects.Length; i++)
+            {
+                grabObjects[i].interactionLayers = 0;
+            }
         }
 
         private void Start()
@@ -41,10 +50,14 @@ namespace JJH
                 Manager.Quest.QuestDic[questID].State == QuestState.Complete)
             {
                 col.enabled = false;
+                
+                for(int i=0; i < grabObjects.Length; i++)
+                {
+                    grabObjects[i].interactionLayers = -1; 
+                }
             }
+            
         }
-
-
     }
 }
 
