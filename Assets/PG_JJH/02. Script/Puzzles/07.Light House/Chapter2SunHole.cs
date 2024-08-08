@@ -51,8 +51,7 @@ public class Chapter2SunHole : PaintRewardPuzzle
 
 
     private void Awake()   // 렌더러가 아니라 sprite 상태 ++ 가까이 옮겼기 때문에 ... 
-    {
-        
+    {        
         moonPanel.SetActive(false); // 일단 시작 시에는 패널을 무조건 꺼두기. 
         clearPos.gameObject.SetActive(false);
         if (sunObject != null)

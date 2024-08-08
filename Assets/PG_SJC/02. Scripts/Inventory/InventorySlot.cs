@@ -10,6 +10,9 @@ namespace Jc
 {
     public class InventorySlot : MonoBehaviour
     {
+        private const int SlotHoverSFX = DataID.SYSTEM_SFX + 6;
+        private const int SelectFailSFX = DataID.SYSTEM_SFX + 5;
+
         [Header("에디터 세팅")]
         [Space(5)]
         [SerializeField]
@@ -90,6 +93,8 @@ namespace Jc
             }
         }
 
+        private bool isHovered = false;
+
         private Coroutine hoverRoutine;
 
         private void Awake()
@@ -125,8 +130,10 @@ namespace Jc
             else
             {
                 if (item.ItemID != getItemID)
+                {
+                    Manager.Sound.PlaySFX(SelectFailSFX);
                     return false;
-
+                }
                 ItemCount++;
             }
             // 아이템 할당 후 삭제
@@ -154,22 +161,28 @@ namespace Jc
         #region 레이 인터렉터 호출
         public void OnHoverEnter()
         {
+            if (isHovered) return;
+
             if(hoverRoutine != null)
             {
                 StopCoroutine(hoverRoutine);
                 hoverRoutine = null;
             }
 
+            isHovered = true;
+            Manager.Sound.PlaySFX(SlotHoverSFX);
             hoverRoutine = StartCoroutine(HoverRoutine(hoverColor));
         }
         public void OnHoverExit()
         {
+            if (!isHovered) return;
+
             if (hoverRoutine != null)
             {
                 StopCoroutine(hoverRoutine);
                 hoverRoutine = null;
             }
-
+            isHovered = false;
             hoverRoutine = StartCoroutine(HoverRoutine(originColor));
         }
         public void OnClickDown()
