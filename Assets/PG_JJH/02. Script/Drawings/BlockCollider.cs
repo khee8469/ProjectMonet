@@ -56,6 +56,7 @@ namespace JJH
                     grabObjects[i].interactionLayers = -1; 
                 }
             }
+            
         }
     }
 }
