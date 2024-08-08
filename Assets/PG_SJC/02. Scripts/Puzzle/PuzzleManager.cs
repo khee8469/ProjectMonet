@@ -296,8 +296,8 @@ namespace Jc
             if (initSetting)
             {
                 Manager.Sound.PlaySFX(soundID);
-                if (clearParticle != null)
-                { 
+                if (clearParticle != null) 
+                {
                     clearParticle.gameObject.SetActive(true);
                     StartCoroutine(Extension.ActionDelay(1f, ()=>clearParticle.gameObject.SetActive(false)));
                 }
