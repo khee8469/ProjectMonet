@@ -11,6 +11,8 @@ namespace Jc
     /// </summary>
     public class RayInteractor : XRRayInteractor
     {
+        private const int SelectFailSFX = DataID.SYSTEM_SFX + 5;
+
         [Header("커스텀 세팅")]
         [SerializeField]
         private PlayerControllerCallback controllerCallback;
@@ -336,8 +338,10 @@ namespace Jc
 
             ItemObject item = currentGrabObject as ItemObject;
             if (item == null)
+            {
+                Manager.Sound.PlaySFX(SelectFailSFX);
                 return;
-
+            }
             currentSlot.PutInItem(item);
         }
 
@@ -368,9 +372,6 @@ namespace Jc
         }
         private void FindSlot()
         {
-            if (currentGrabObject != null && currentGrabObject is not ItemObject)
-                return;
-
             Ray ray = new Ray(transform.position, transform.forward);
             lr.positionCount = 2;
             lr.SetPosition(0, transform.position);

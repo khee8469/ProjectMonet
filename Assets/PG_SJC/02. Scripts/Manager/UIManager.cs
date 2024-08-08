@@ -168,7 +168,7 @@ namespace Jc
             if (!questEntryDic.ContainsKey(quest.QuestID))
                 return;
 
-            Destroy(questEntryDic[quest.QuestID]);
+            Destroy(questEntryDic[quest.QuestID].gameObject);
             questEntryDic.Remove(quest.QuestID);
         }
 
