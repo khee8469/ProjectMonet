@@ -32,6 +32,7 @@ namespace Jc
         /// </로딩순서>
         protected override void Awake()
         {
+            base.Awake();
             LoadCSVData();      // CSV 데이터 로드
         }
 
