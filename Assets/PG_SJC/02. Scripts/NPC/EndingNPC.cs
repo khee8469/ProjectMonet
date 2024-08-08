@@ -2,17 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EndingNPC : MonoBehaviour
+namespace Jc
 {
-    // Start is called before the first frame update
-    void Start()
+    // 게임 엔딩 NPC
+    public class EndingNPC : NPC
     {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

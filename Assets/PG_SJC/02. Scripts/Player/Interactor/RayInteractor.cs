@@ -289,7 +289,7 @@ namespace Jc
             }
 
             // 오브젝트 활성화
-            if (args.interactableObject is IActivatable)
+            if (args.interactableObject is IActivatable && !isInventoryMode)
             {
                 IActivatable active = args.interactableObject as IActivatable;
                 if (active != null)

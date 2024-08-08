@@ -38,11 +38,11 @@ public static class Manager
         SoundManager.ReleaseInstance( );
 
         // 싱글턴 객체생성
+        Jc.DataManager.CreateInstance();
         JJH.SceneManager.CreateInstance();
         JJH.ChapterManager.CreateInstance();
         AnimParamManager.CreateInstance();
         LayerManager.CreateInstance();
-        Jc.DataManager.CreateInstance();
         QuestManager.CreateInstance();
         PlayableDataManager.CreateInstance();
         ItemManager.CreateInstance();
