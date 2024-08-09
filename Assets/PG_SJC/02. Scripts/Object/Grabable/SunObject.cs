@@ -15,7 +15,10 @@ namespace Jc
         private Light directionalLight;
         [SerializeField]
         private Light pointLight;
-        
+
+        [SerializeField]
+        private Rigidbody rigid;
+
         private float initScale;
 
         private bool isActive = false;
@@ -45,6 +48,11 @@ namespace Jc
             base.OnSelectEntered(args);
             Manager.Sound.PlaySFX(SelectSFX);
         }
+        protected override void OnSelectExited(SelectExitEventArgs args)
+        {
+            base.OnSelectExited(args);
+            rigid.velocity = Vector3.zero;
+        }
 
         protected override IEnumerator ResizeRoutine()
         {
@@ -59,7 +67,7 @@ namespace Jc
         private void SetIntensity()
         {
             float rate = transform.localScale.x / initScale;
-            pointLight.intensity = rate;
+            pointLight.intensity = Mathf.Clamp(rate, 0f, 1f);
             pointLight.range = Mathf.Lerp(0, 5f, rate);
         }
 

@@ -301,6 +301,16 @@ namespace Jc
             }
         }
 
+        protected virtual void ForceDettach()
+        {
+            if (interactors.Count < 1) return;
+
+            foreach(XRBaseInteractor itr in interactors)
+            {
+                interactionManager.SelectExit(itr as IXRSelectInteractor, this as IXRSelectInteractable);
+            }
+        }
+
         #region IInteractable 인터페이스 오버라이드
         public float GetDistanceThreshold()
         {

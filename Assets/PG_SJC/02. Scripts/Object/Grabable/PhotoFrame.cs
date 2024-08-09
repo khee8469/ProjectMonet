@@ -95,6 +95,11 @@ namespace Jc
         [SerializeField]
         private Transform originTr;
 
+
+        [Header("힌트 오브젝트")]
+        [SerializeField]
+        private GameObject socketFrame;
+
         [Header("밸런싱")]
         [SerializeField]
         private Vector3 originPos;
@@ -143,7 +148,7 @@ namespace Jc
         {
             rigid.isKinematic = false;
             base.OnSelectEntered(args);
-
+            socketFrame.SetActive(true);
             // 프레임 오브젝트를 변경 (XR Visual Feedback을 사용하지 않는 오브젝트로 변경)
             grabbedFrame.SetActive(true);
             originFrame.SetActive(false);
@@ -158,6 +163,7 @@ namespace Jc
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
             base.OnSelectExited(args);
+            socketFrame.SetActive(false);
 
             meshRenderer.sharedMaterial = originMT;
             highlightMT.color = originMTColor;    // 머터리얼 색상 원복
@@ -220,6 +226,18 @@ namespace Jc
             // 이미지 애니메이션 출력
             anim.SetTrigger("FadeOut");
 
+            Manager.Sound.PlaySFX(SuccessSFX);
+            // 페이드아웃용 머터리얼로 변경
+            meshRenderer.sharedMaterial = fadeOutMT;
+            float rate = 0f;
+            while (rate < 1f)
+            {
+                rate += Time.deltaTime / 0.9f;
+                fadeOutMT.color = Color.Lerp(originMTColor, fadeOutColor, rate);
+                screenImage.color = Color.Lerp(originIMGColor, fadeOutIMGColor, rate);
+                yield return null;
+            }
+
             if (activableList != null && activableList.Count > 0)
             {
                 // 그림과 치환된 오브젝트 활성화
@@ -232,18 +250,6 @@ namespace Jc
                 // 충돌체 등 비활성화 할 오브젝트를 비활성화
                 foreach (GameObject go in disActivableList)
                     go.SetActive(false);
-            }
-
-            Manager.Sound.PlaySFX(SuccessSFX);
-            // 페이드아웃용 머터리얼로 변경
-            meshRenderer.sharedMaterial = fadeOutMT;
-            float rate = 0f;
-            while (rate < 1f)
-            {
-                rate += Time.deltaTime / 0.9f;
-                fadeOutMT.color = Color.Lerp(originMTColor, fadeOutColor, rate);
-                screenImage.color = Color.Lerp(originIMGColor, fadeOutIMGColor, rate);
-                yield return null;
             }
         }
 

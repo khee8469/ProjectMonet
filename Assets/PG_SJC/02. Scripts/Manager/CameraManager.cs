@@ -86,6 +86,8 @@ namespace Jc
 
             if (vc == null)
             {
+                if (currentVC != null)
+                    currentVC.Priority = 0;
                 currentVC = playerVC;
                 StartCoroutine(Extension.ActionDelay(blendTime, () => playerMovement.IsPlayerEnable = true));
             }
