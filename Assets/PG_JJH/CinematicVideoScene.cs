@@ -22,6 +22,10 @@ public class CineController : MonoBehaviour
         {
             PlayVideo();
         }
+        else // Video 가 null 이면 씬으로 그냥 바로 리턴 
+        {
+            Manager.Scene.LoadScene(sceneName);
+        }
     }
 
     private void PlayVideo()
@@ -42,6 +46,5 @@ public class CineController : MonoBehaviour
     {
         gameObject.SetActive(false); // 비디오 끝나면 꺼주기 
         Manager.Scene.LoadScene(sceneName);
-
     }
 }
