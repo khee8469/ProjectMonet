@@ -10,7 +10,7 @@ public class PlayerMovement : MonoBehaviour
     public static PlayerMovement instance;
 
     [SerializeField]
-    private LocomotionSystem locomotion;
+    private GameObject locomotion;
     [SerializeField]
     private TrackedPoseDriver trackedPose;
     [SerializeField]
@@ -28,7 +28,7 @@ public class PlayerMovement : MonoBehaviour
             isPlayerEnable = value;
             if(locomotion!=null)
             {
-                locomotion.enabled = value;
+                locomotion.SetActive(value);
             }
             
             if(trackedPose!=null)
@@ -48,6 +48,12 @@ public class PlayerMovement : MonoBehaviour
     {
         instance = this;
         IsPlayerEnable = isDebugMode;
+    }
+
+    private void OnEnable()
+    {
+        // 플레이어 등록
+        Manager.Camera.PlayerMovementSetup(this);
     }
 
     private void FixedUpdate()

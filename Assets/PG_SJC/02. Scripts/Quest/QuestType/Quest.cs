@@ -98,6 +98,8 @@ namespace Jc
         // 다음 퀘스트 활성화
         protected virtual void ActiveNextQuest(int id)
         {
+            if (id == -1) return;
+
             // 다음 퀘스트 탐색
             Quest nextQuest = Manager.Quest.GetQuest(id);
             if (nextQuest == null)
