@@ -9,7 +9,7 @@ namespace Jc
     {
         private void Update()
         {
-            transform.Rotate(Vector3.right, 1f);
+            transform.Rotate(Vector3.right, 30f *Time.deltaTime);
         }
     }
 }
