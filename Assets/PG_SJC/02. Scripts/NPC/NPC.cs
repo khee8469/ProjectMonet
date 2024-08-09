@@ -40,7 +40,7 @@ namespace Jc
         [SerializeField]
         protected Image textBackImage;            // 다이얼로그 텍스트 백 이미지
         [SerializeField]
-        protected BuilboardUI builboardUI;        // 빌보드 UI
+        protected BilboardUI builboardUI;        // 빌보드 UI
 
         [SerializeField]
         protected Animator npcHoverAnim;    // NPC 호버링 애니메이션

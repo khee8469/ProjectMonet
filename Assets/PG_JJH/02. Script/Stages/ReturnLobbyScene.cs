@@ -28,6 +28,7 @@ namespace JJH
         {
             if(dup ==false)
             {
+                PlayerMovement.instance.IsPlayerEnable = false;
                 Manager.Scene.LoadScene(sceneName);
                 dup = true;
             }

@@ -7,16 +7,16 @@ namespace Jc
     /// <summary>
     /// 월드 내 빌보드 UI
     /// </summary>
-    public class BuilboardUI : MonoBehaviour
+    public class BilboardUI : MonoBehaviour
     {
         [SerializeField]
-        private Transform mainCameraTr;
+        protected Transform mainCameraTr;
 
         private Coroutine lookAtRoutine;
 
         [SerializeField]
-        private bool enableBuilboard = false;
-        public bool EnableBuilboard
+        protected bool enableBuilboard = false;
+        public virtual bool EnableBuilboard
         {
             get { return enableBuilboard; }
             set

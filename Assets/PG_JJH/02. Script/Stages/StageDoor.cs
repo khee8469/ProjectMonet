@@ -81,6 +81,7 @@ namespace JJH
                     Manager.Scene.LoadScene(SceneName);
                     Debug.Log("씬 로드");
                     dup = true;
+                    PlayerMovement.instance.IsPlayerEnable = false;
                 }               
             }
         }
