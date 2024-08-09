@@ -10,6 +10,9 @@ namespace Jc
     public class EndingNPC : NPC
     {
         [SerializeField]
+        private Collider[] cols;
+
+        [SerializeField]
         private CinemachineVirtualCamera endingVC;
 
         [SerializeField]
@@ -19,9 +22,27 @@ namespace Jc
 
         IEnumerator EndingRoutine()
         {
-            Manager.Camera.SetPriority(endingVC);
+            for(int i=0; i<cols.Length; i++)
+            {
+                cols[i].enabled = false;
+            }
+            Manager.Camera.SetPriority(endingVC, (int)CinemachineBlendDefinition.Style.EaseInOut, 4f);
             yield return Manager.UI.FadeInRoutine(2.0f, endingVC.transform);
             yield return Manager.UI.FadeOutRoutine(2.0f, endingVC.transform);
+
+            builboardUI.EnableBuilboard = false;
+            dialogText.enabled = true;
+            textBackImage.enabled = true;
+            builboardUI.transform.localPosition = new Vector3(0, 1.4f, 0.3f);
+
+            for (int i =0; i<currentQuest.clearNarrations.Count; i++)
+            {
+                floatingAnim.Play("OnFloating");
+                dialogText.text = currentQuest.clearNarrations[curQuestDialogIndex++].text;
+                yield return new WaitForSeconds(2.0f);
+            }
+
+            Manager.Scene.LoadScene("Ending");
         }
 
         protected override void OnTriggerEnter(Collider other)
