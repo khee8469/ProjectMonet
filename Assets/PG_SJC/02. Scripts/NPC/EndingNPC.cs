@@ -1,18 +1,50 @@
+using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
-public class EndingNPC : MonoBehaviour
+namespace Jc
 {
-    // Start is called before the first frame update
-    void Start()
+    // 게임 엔딩 NPC
+    public class EndingNPC : NPC
     {
-        
-    }
+        [SerializeField]
+        private CinemachineVirtualCamera endingVC;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        private Coroutine endingRoutine;
+
+        protected override void OnTriggerEnter(Collider other)
+        {
+            
+            IEnumerator EndingRoutine()
+            {
+                yield return Manager.UI.FadeInRoutine(1.5f);
+                Manager.Camera.SetPriority(endingVC);
+                yield return Manager.UI.FadeOutRoutine(1.5f);
+            }
+
+            // 아이템과 트리거된 경우
+            if (Manager.Layer.itemLM.Contain(other.gameObject.layer))
+            {
+                Quest quest = GetQuest();
+                if (quest == null)
+                    return;
+                if (quest.State != QuestState.Proceed)
+                    return;      // 퀘스트가 진행중이 아닐경우
+                if (quest.QuestData.needItemID == -1)
+                    return;       // 퀘스트가 아이템 수령방식이 아닐경우
+                if (quest.QuestData.clearNPCID != this.id)
+                    return;  // 퀘스트의 수령 NPC가 현재 NPC가 아닐경우
+
+                quest.ChangeState(QuestState.Complete);
+                currentQuest = quest;
+
+                // 아이템 사용 성공
+                Manager.Item.UseSuccessItem(quest.QuestData.needItemID);
+                Destroy(other.gameObject);
+                endingRoutine = StartCoroutine(EndingRoutine());
+            }
+        }
     }
 }

@@ -287,6 +287,7 @@ namespace Jc
                     // 아이템 전달형 퀘스트
                     // 완료 NPC와 아이템 전달이 아닌 대화를 시작한 경우
                     if(currentQuest.QuestData.proceedType == QuestProccedType.Item
+                        && currentQuest.QuestData.clearNPCID != currentQuest.QuestData.acceptNPCID
                         && ID == currentQuest.QuestData.clearNPCID)
                     {
                         // 플로팅 애니메이션
@@ -366,7 +367,7 @@ namespace Jc
                     break;
             }
         }
-        private void OnTriggerEnter(Collider other)
+        protected virtual void OnTriggerEnter(Collider other)
         {
             // 아이템과 트리거된 경우
             if (Manager.Layer.itemLM.Contain(other.gameObject.layer))
