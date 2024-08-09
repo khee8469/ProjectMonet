@@ -327,17 +327,13 @@ namespace Jc
                         return;
                     }
 
-                    // 대화 종료 체크
-                    if (curQuestDialogIndex >= currentQuest.clearNarrations.Count - 1)
+                    // 대화 종료 처리
+                    if(curQuestDialogIndex >= currentQuest.clearNarrations.Count)
                     {
-                        // 대화 진행
-                        // 플로팅 애니메이션
-                        floatingAnim.Play("OnFloating");
-                        dialogText.text = currentQuest.clearNarrations[curQuestDialogIndex++].text;
+                        builboardUI.EnableBuilboard = false;
+                        dialogText.enabled = false;
+                        textBackImage.enabled = false;
 
-                        removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
-                        removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
-                        disableBuilboardRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => builboardUI.EnableBuilboard = false));
                         // 퀘스트 완료 상태로 변경
                         currentQuest.ChangeState(QuestState.Complete);
 
@@ -355,6 +351,17 @@ namespace Jc
                         Manager.Sound.PlaySFX(systemSound_9);
                         return;
                     }
+
+                    // 마지막 대화 체크
+                    if (curQuestDialogIndex == currentQuest.clearNarrations.Count - 1)
+                    {
+                        // 대화 진행
+                        // 플로팅 애니메이션
+                        floatingAnim.Play("OnFloating");
+                        dialogText.text = currentQuest.clearNarrations[curQuestDialogIndex++].text;
+                        return;
+                    }
+
                     // 대화 진행
                     // 플로팅 애니메이션
                     floatingAnim.Play("OnFloating");
