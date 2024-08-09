@@ -12,8 +12,9 @@ namespace Jc
         [Header("메인 카메라")]
         public Camera mainCamera;
         private CinemachineBrain cinemachineBrain;
-        private TrackedPoseDriver trackedPose;
-        public TrackedPoseDriver TrackedPose { get { return trackedPose; } }
+
+        private PlayerMovement playerMovement;
+
         private int originBlendStyle = 0;
         private float originBlendTime = 0f;
 
@@ -30,8 +31,12 @@ namespace Jc
             if (cinemachineBrain == null) return;
             originBlendStyle = (int)cinemachineBrain.m_DefaultBlend.m_Style;
             originBlendTime = cinemachineBrain.m_DefaultBlend.m_Time;
+        }
 
-            trackedPose = mainCamera.GetComponent<TrackedPoseDriver>();
+        // 플레이어 세팅
+        public void PlayerMovementSetup(PlayerMovement playerMM)
+        {
+            playerMovement = playerMM;
         }
 
         // 플레이어 메인 카메라 세팅 (씬 변경될때마다 호출)
@@ -45,6 +50,9 @@ namespace Jc
 
             currentVC = playerVC;
             currentVC.Priority = 1;
+            // 플레이어 움직임 활성화
+            if(playerMovement != null && !playerMovement.IsPlayerEnable)
+                playerMovement.IsPlayerEnable = true;
         }
 
         // 카메라 우선순위 세팅
@@ -73,11 +81,11 @@ namespace Jc
             if (vc == null)
             {
                 currentVC = playerVC;
-                StartCoroutine(Extension.ActionDelay(blendTime, () => trackedPose.enabled = true));
+                StartCoroutine(Extension.ActionDelay(blendTime, () => playerMovement.IsPlayerEnable = true));
             }
             else
             {
-                trackedPose.enabled = false;
+                playerMovement.IsPlayerEnable = false;
                 currentVC = vc;
             }
 
