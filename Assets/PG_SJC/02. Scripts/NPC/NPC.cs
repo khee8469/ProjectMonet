@@ -244,8 +244,6 @@ namespace Jc
                 }
 
                 dialogText.text = Manager.Data.NarrationDataDic[basicNarrations[curBasicDialogIndex++]].text;
-                removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
-                removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
                 return;
             }
 
@@ -299,17 +297,17 @@ namespace Jc
                         }
 
                         dialogText.text = Manager.Data.NarrationDataDic[basicNarrations[curBasicDialogIndex++]].text;
-                        removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
-                        removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
+                        //removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
+                        //removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
                         return;
                     }
 
                     // 플로팅 애니메이션
                     floatingAnim.Play("OnFloating");
                     dialogText.text = currentQuest.receiveNarrations[currentQuest.receiveNarrations.Count - 1].text;
-                    removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
-                    removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
-                    disableBuilboardRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => builboardUI.EnableBuilboard = false));
+                    //removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
+                    //removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
+                    //disableBuilboardRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => builboardUI.EnableBuilboard = false));
                     break;
                 // 퀘스트 완료
                 case QuestState.Clear:
@@ -323,9 +321,9 @@ namespace Jc
                         floatingAnim.Play("OnFloating");
                         dialogText.text = currentQuest.receiveNarrations[currentQuest.receiveNarrations.Count - 1].text;
 
-                        removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
-                        removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
-                        disableBuilboardRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => builboardUI.EnableBuilboard = false));
+                        //removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
+                        //removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
+                        //disableBuilboardRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => builboardUI.EnableBuilboard = false));
                         return;
                     }
 
