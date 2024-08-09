@@ -61,8 +61,6 @@ namespace JJH
             {
                 if (item.ItemID == keyID)
                 {
-                    // 임시
-                    PrintHoverPosition();
 
                     Manager.Sound.PlaySFX(doorSound_2);
 
@@ -120,14 +118,6 @@ namespace JJH
         }
 
         // 임시로 호버 위치를 찾기 위함
-        private void PrintHoverPosition()
-        {
-            Transform tr = attachTransform;
-            Vector3 v3 = attachTransform !=null ? attachTransform.position : Vector3.zero;
-            Debug.Log($"벡터3 포지션 ->{v3}");
-        }
-
-
 
 
         #region 퍼즐 인터페이스 오버라이드
