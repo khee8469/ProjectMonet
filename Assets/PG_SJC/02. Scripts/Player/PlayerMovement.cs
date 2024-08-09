@@ -8,6 +8,10 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class PlayerMovement : MonoBehaviour
 { 
     public static PlayerMovement instance;
+    [SerializeField]
+    private GameObject leftController;
+    [SerializeField]
+    private GameObject rightController;
 
     [SerializeField]
     private GameObject locomotion;
@@ -30,7 +34,6 @@ public class PlayerMovement : MonoBehaviour
             {
                 locomotion.SetActive(value);
             }
-            
             if(trackedPose!=null)
             {
                 trackedPose.enabled = value;
@@ -39,8 +42,10 @@ public class PlayerMovement : MonoBehaviour
             if(controller!=null)
             {
                 controller.enabled = value;
-
             }
+
+            rightController.SetActive(value);
+            leftController.SetActive(value);
         }
     }
 

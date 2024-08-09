@@ -12,18 +12,20 @@ namespace Jc
         [SerializeField]
         private CinemachineVirtualCamera endingVC;
 
+        [SerializeField]
+        private CinematicBilboardUI bilboardUI;
+
         private Coroutine endingRoutine;
+
+        IEnumerator EndingRoutine()
+        {
+            Manager.Camera.SetPriority(endingVC);
+            yield return Manager.UI.FadeInRoutine(2.0f, endingVC.transform);
+            yield return Manager.UI.FadeOutRoutine(2.0f, endingVC.transform);
+        }
 
         protected override void OnTriggerEnter(Collider other)
         {
-            
-            IEnumerator EndingRoutine()
-            {
-                yield return Manager.UI.FadeInRoutine(1.5f);
-                Manager.Camera.SetPriority(endingVC);
-                yield return Manager.UI.FadeOutRoutine(1.5f);
-            }
-
             // 아이템과 트리거된 경우
             if (Manager.Layer.itemLM.Contain(other.gameObject.layer))
             {
