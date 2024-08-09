@@ -56,6 +56,12 @@ namespace Jc
         }
 
         // 카메라 우선순위 세팅
+        /// <summary>
+        /// 인게임 시네머신 카메라 액션
+        /// </summary>
+        /// <param name="vc">타깃 카메라 (null = 플레이어 카메라로 전환)</param>
+        /// <param name="style">시네머신 블렌딩 스타일</param>
+        /// <param name="blendTime">블렌딩 타임</param>
         public void SetPriority(CinemachineVirtualCamera vc = null, int style = -1, float blendTime = -1f)
         {
             if (playerVC == null || currentVC == null)
