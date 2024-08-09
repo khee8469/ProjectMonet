@@ -28,7 +28,7 @@ namespace Jc
 
         private void OnTriggerEnter(Collider other)
         {
-            if (!Manager.Layer.playerLM.Contain(other.gameObject.layer))
+            if (!Manager.Layer.playerObjectLM.Contain(other.gameObject.layer))
                 return;
             if (isInPlayer) 
                 return;
@@ -41,7 +41,7 @@ namespace Jc
         }
         private void OnTriggerExit(Collider other)
         {
-            if (!Manager.Layer.playerLM.Contain(other.gameObject.layer))
+            if (!Manager.Layer.playerObjectLM.Contain(other.gameObject.layer))
                 return;
             if (!isInPlayer)
                 return;
