@@ -23,7 +23,7 @@ namespace Jc
 
         [Tooltip("빌보드 UI")]
         [SerializeField]
-        private BuilboardUI secondBuilboard;
+        private BilboardUI secondBuilboard;
 
         [SerializeField]
         private Image ticitakeBackImage;  // 티키타카하는 npc 텍스트 백그라운드

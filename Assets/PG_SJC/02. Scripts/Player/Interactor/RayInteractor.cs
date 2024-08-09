@@ -11,6 +11,8 @@ namespace Jc
     /// </summary>
     public class RayInteractor : XRRayInteractor
     {
+        private const int SelectFailSFX = DataID.SYSTEM_SFX + 5;
+
         [Header("커스텀 세팅")]
         [SerializeField]
         private PlayerControllerCallback controllerCallback;
@@ -32,7 +34,7 @@ namespace Jc
         [Header("밸런싱")]
         [SerializeField]
         private bool isGrab = false;
-        public bool IsGrab {get { return isGrab; } }
+        public bool IsGrab { get { return isGrab; } }
 
         [SerializeField]
         private IInteractable currentGrabObject;  // 현재 잡고있는 오브젝트
@@ -79,7 +81,7 @@ namespace Jc
             Manager.UI.OnPopUpChange -= OnPopUp;
             // 인벤토리 콜백 등록
             if (isLeftController)
-            {    
+            {
                 controllerCallback.leftTriggerRef.action.performed -= OnSlotSelectEnter;
                 controllerCallback.leftTriggerRef.action.canceled -= OnSlotSelectExit;
             }
@@ -93,7 +95,7 @@ namespace Jc
 
         private void Update()
         {
-            if(isInventoryMode)
+            if (isInventoryMode)
                 FindSlot();
         }
 
@@ -237,11 +239,18 @@ namespace Jc
 
             return base.CanHover(interactable);
         }
+
         public override bool CanSelect(IXRSelectInteractable interactable)
         {
             IInteractable itrObject = interactable as IInteractable;
 
             if (itrObject == null)
+                return false;
+
+            float maxDistance = itrObject.GetDistanceThreshold();
+            // 그랩 임계치 확인
+            // 설정되어있지 않다면 레이의 최대거리로 고정
+            if (maxDistance != 0 && (transform.position - itrObject.GetTransform().position).sqrMagnitude > maxDistance * maxDistance)
                 return false;
 
             return base.CanSelect(interactable);
@@ -253,7 +262,7 @@ namespace Jc
 
             currentGrabObject = args.interactableObject as IInteractable; // 현재 플레이어가 쥐기 시작할 아이템
 
-            if (currentGrabObject == null) 
+            if (currentGrabObject == null)
                 return;
 
             // 오브젝트의 초기 위치를 지정
@@ -280,18 +289,12 @@ namespace Jc
             }
 
             // 오브젝트 활성화
-            if (args.interactableObject is IActivatable)
+            if (args.interactableObject is IActivatable && !isInventoryMode)
             {
                 IActivatable active = args.interactableObject as IActivatable;
                 if (active != null)
                 {
-                    float maxDistance = currentGrabObject.GetDistanceThreshold();
-                    // 활성화 임계치 확인
-                    if (maxDistance != 0 && currentGrabObject != null 
-                        && (transform.position - currentGrabObject.GetTransform().position).sqrMagnitude > maxDistance * maxDistance)
-                        return;
-                    else
-                        active.Activate();
+                    active.Activate();
                 }
             }
         }
@@ -335,8 +338,10 @@ namespace Jc
 
             ItemObject item = currentGrabObject as ItemObject;
             if (item == null)
+            {
+                Manager.Sound.PlaySFX(SelectFailSFX);
                 return;
-
+            }
             currentSlot.PutInItem(item);
         }
 
@@ -367,14 +372,11 @@ namespace Jc
         }
         private void FindSlot()
         {
-            if (currentGrabObject != null && currentGrabObject is not ItemObject)
-                return;
-
             Ray ray = new Ray(transform.position, transform.forward);
             lr.positionCount = 2;
             lr.SetPosition(0, transform.position);
             lr.SetPosition(1, transform.position + transform.forward * 6f);
-            if(Physics.Raycast(ray, out RaycastHit hitInfo, 6f, Manager.Layer.slotLM))
+            if (Physics.Raycast(ray, out RaycastHit hitInfo, 6f, Manager.Layer.slotLM))
             {
                 InventorySlot slot = hitInfo.transform.GetComponent<InventorySlot>();
 

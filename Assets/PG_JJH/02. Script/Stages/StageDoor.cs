@@ -56,6 +56,7 @@ namespace JJH
 
         protected override void OnActivated(ActivateEventArgs args)
         {
+
             base.OnActivated(args);
         }
 
@@ -80,6 +81,7 @@ namespace JJH
                     Manager.Scene.LoadScene(SceneName);
                     Debug.Log("씬 로드");
                     dup = true;
+                    PlayerMovement.instance.IsPlayerEnable = false;
                 }               
             }
         }

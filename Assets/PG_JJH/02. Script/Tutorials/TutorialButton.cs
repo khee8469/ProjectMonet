@@ -34,23 +34,37 @@ namespace JJH
 
         public void ControllTuto()
         {
-            SoundPlay();
-            controllerCanvas.gameObject.SetActive(true);
+            if(controllerCanvas.gameObject.activeSelf == false)
+            {
+                SoundPlay();
+                controllerCanvas.gameObject.SetActive(true);
+            }
+            
         }
         public void StageTuto()
         {
-            SoundPlay();
-            stageCanvas.gameObject.SetActive(true);
+            if(stageCanvas.gameObject.activeSelf == false)
+            {
+                SoundPlay();
+                stageCanvas.gameObject.SetActive(true);
+            }
         }
         public void MenuTuto()
         {
-            SoundPlay();
-            menuCanvas.gameObject.SetActive(true);
+            if (menuCanvas.gameObject.activeSelf == false)
+            {
+                SoundPlay();
+                menuCanvas.gameObject.SetActive(true);
+            }
+                
         }
         public void HandTuto()
         {
-            SoundPlay();
-            handCanvas.gameObject.SetActive(true);
+            if(handCanvas.gameObject.activeSelf == false)
+            {
+                SoundPlay();
+                handCanvas.gameObject.SetActive(true);
+            }
         }
 
         public void SoundPlay()

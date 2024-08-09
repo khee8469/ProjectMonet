@@ -40,7 +40,7 @@ namespace Jc
         [SerializeField]
         protected Image textBackImage;            // 다이얼로그 텍스트 백 이미지
         [SerializeField]
-        protected BuilboardUI builboardUI;        // 빌보드 UI
+        protected BilboardUI builboardUI;        // 빌보드 UI
 
         [SerializeField]
         protected Animator npcHoverAnim;    // NPC 호버링 애니메이션
@@ -130,7 +130,7 @@ namespace Jc
                     Debug.Log($" NPC{npcData.npcName} BasicNarrationSetting Error : {id}에 해당하는 퀘스트가 존재하지 않습니다.");
                     break;
                 }
-                else if(Manager.Quest.QuestDic[id].State == QuestState.Complete)
+                else if (Manager.Quest.QuestDic[id].State == QuestState.Complete)
                 {
                     basicNarrationIndex = i + 1;
                 }
@@ -193,12 +193,24 @@ namespace Jc
             {
                 Quest quest = Manager.Quest.GetQuest(questID);
 
-                // 현재 진행해줄 수 있는 퀘스트를 할당
-                if ((quest.State != QuestState.Complete && quest.State != QuestState.DisActive)
-                    && ((quest.State == QuestState.Active || quest.State == QuestState.Proceed) && quest.QuestData.acceptNPCID == this.id)
-                    || ((quest.State == QuestState.Clear || quest.State == QuestState.Proceed) && quest.QuestData.clearNPCID == this.id))
-                    return quest;
+                // 이미 완료된 퀘스트, 비활성화 퀘스트 continue
+                if (quest.State == QuestState.Complete || quest.State == QuestState.DisActive)
+                    continue;
+
+                // 활성화 또는 진행중 퀘스트일 경우 && 수락NPC와 완료NPC가 다른 경우
+                // 수주 NPC만 상호작용이 가능
+                if ((quest.State == QuestState.Active || quest.State == QuestState.Proceed)
+                    && (quest.QuestData.acceptNPCID != quest.QuestData.clearNPCID)
+                    && (ID != quest.QuestData.acceptNPCID))
+                {
+                    if (quest.State == QuestState.Proceed && quest.QuestData.proceedType == QuestProccedType.Item)
+                        return quest;
+                    continue;
+                }
+                
+                return quest;
             }
+
             return null;
         }
 
@@ -272,6 +284,26 @@ namespace Jc
                     break;
                 // 퀘스트 진행중
                 case QuestState.Proceed:
+                    // 아이템 전달형 퀘스트
+                    // 완료 NPC와 아이템 전달이 아닌 대화를 시작한 경우
+                    if(currentQuest.QuestData.proceedType == QuestProccedType.Item
+                        && currentQuest.QuestData.clearNPCID != currentQuest.QuestData.acceptNPCID
+                        && ID == currentQuest.QuestData.clearNPCID)
+                    {
+                        // 플로팅 애니메이션
+                        floatingAnim.Play("OnFloating");
+
+                        if (curBasicDialogIndex >= basicNarrations.Count)
+                        {
+                            curBasicDialogIndex = 0;
+                        }
+
+                        dialogText.text = Manager.Data.NarrationDataDic[basicNarrations[curBasicDialogIndex++]].text;
+                        removeTextRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => dialogText.enabled = false));
+                        removeImageRoutine = StartCoroutine(Extension.ActionDelay(2.0f, () => textBackImage.enabled = false));
+                        return;
+                    }
+
                     // 플로팅 애니메이션
                     floatingAnim.Play("OnFloating");
                     dialogText.text = currentQuest.receiveNarrations[currentQuest.receiveNarrations.Count - 1].text;
@@ -335,19 +367,19 @@ namespace Jc
                     break;
             }
         }
-        private void OnTriggerEnter(Collider other)
+        protected virtual void OnTriggerEnter(Collider other)
         {
             // 아이템과 트리거된 경우
             if (Manager.Layer.itemLM.Contain(other.gameObject.layer))
             {
                 Quest quest = GetQuest();
-                if (quest == null) 
+                if (quest == null)
                     return;
-                if (quest.State != QuestState.Proceed) 
+                if (quest.State != QuestState.Proceed)
                     return;      // 퀘스트가 진행중이 아닐경우
-                if (quest.QuestData.needItemID == -1) 
+                if (quest.QuestData.needItemID == -1)
                     return;       // 퀘스트가 아이템 수령방식이 아닐경우
-                if (quest.QuestData.clearNPCID != this.id) 
+                if (quest.QuestData.clearNPCID != this.id)
                     return;  // 퀘스트의 수령 NPC가 현재 NPC가 아닐경우
 
                 quest.ChangeState(QuestState.Clear);

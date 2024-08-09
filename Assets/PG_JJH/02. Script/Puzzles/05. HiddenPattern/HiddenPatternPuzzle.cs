@@ -54,8 +54,6 @@ namespace JJH
             hintPos.gameObject.SetActive(false);
         }
 
-
-
         private void Start()
         {
             sounds[0] = puzzleSound21;

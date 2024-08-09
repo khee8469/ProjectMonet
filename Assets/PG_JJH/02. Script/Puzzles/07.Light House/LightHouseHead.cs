@@ -66,6 +66,7 @@ namespace JJH
         {
             RegistObject(sunHole);
         }
+
         private void PillarChange(bool boolean)
         {
             pillar_Of_Light.SetActive(boolean);
