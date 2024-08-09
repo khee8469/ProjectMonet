@@ -56,7 +56,6 @@ namespace JJH
         {
             base.OnSelectEntered(args);
             ItemObject item = args.interactableObject as ItemObject;
-
             if (item != null)
             {
                 if (item.ItemID == keyID)
@@ -74,6 +73,7 @@ namespace JJH
                     col.enabled = false;
                 }
             }
+            
         }
         public void DoorOpen()
         {
