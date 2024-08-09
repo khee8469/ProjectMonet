@@ -17,7 +17,7 @@ public class CineController : MonoBehaviour
     {
         // 로딩 중에 시작되는걸 방지 하기 위한 루틴 시간 
         TransObject();
-        yield return new WaitForSecondsRealtime(2f);
+        yield return new WaitForSecondsRealtime(3f);
         if(videoPlayer!=null)
         {
             PlayVideo();
