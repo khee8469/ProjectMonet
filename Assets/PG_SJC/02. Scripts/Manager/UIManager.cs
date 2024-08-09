@@ -196,7 +196,7 @@ namespace Jc
             //텍스트 생성 및 입력
             AddNotification(itemName);
 
-            toastPopUp.transform.parent = null;
+            //toastPopUp.transform.parent = null;
 
             //사운드 출력
             Manager.Sound.PlaySFX(systemSound_7);
@@ -232,7 +232,7 @@ namespace Jc
 
         IEnumerator ToastCorutine(GameObject text)
         {
-            yield return new WaitForSeconds(5);
+            yield return new WaitForSeconds(3);
             Destroy(text.gameObject);
             toastQueue.Dequeue();
             
