@@ -13,7 +13,7 @@ namespace Jc
     {
         [Header("유저 메인 캔버스")]
         [SerializeField]
-        private Canvas mainCanavas;
+        private Canvas mainCanvas;
 
         [Header("페이드 이미지")]
         [SerializeField]
@@ -84,12 +84,15 @@ namespace Jc
             Debug.Log(renderCamera);
             if (renderCamera == null) return;
 
-            mainCanavas.worldCamera = renderCamera;
+            //mainCanvas.worldCamera = renderCamera;
         }
 
         // 페이드 인
-        public IEnumerator FadeInRoutine(float fadeTime = 0f)
+        public IEnumerator FadeInRoutine(float fadeTime = 0f, Transform cameraTr = null)
         {
+            Transform targetTransform = cameraTr == null ? Camera.main.transform : cameraTr;
+            mainCanvas.transform.position = targetTransform.position + targetTransform.forward * 0.1f;
+
             float rate = 0f;
             Color fadeInColor = new Color(fadeImage.color.r, fadeImage.color.g, fadeImage.color.b, 1f);
             Color fadeOutColor = new Color(fadeImage.color.r, fadeImage.color.g, fadeImage.color.b, 0f);
@@ -102,8 +105,11 @@ namespace Jc
             }
         }
         // 페이드 아웃
-        public IEnumerator FadeOutRoutine(float fadeTime = 0f)
+        public IEnumerator FadeOutRoutine(float fadeTime = 0f, Transform cameraTr = null)
         {
+            Transform targetTransform = cameraTr == null ? Camera.main.transform : cameraTr;
+            mainCanvas.transform.position = targetTransform.position + targetTransform.forward * 0.1f;
+
             float rate = 0f;
             Color fadeInColor = new Color(fadeImage.color.r, fadeImage.color.g, fadeImage.color.b, 1f);
             Color fadeOutColor = new Color(fadeImage.color.r, fadeImage.color.g, fadeImage.color.b, 0f);
