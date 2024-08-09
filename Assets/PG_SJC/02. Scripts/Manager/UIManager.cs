@@ -188,13 +188,15 @@ namespace Jc
         public void OpenToast(string itemName)
         {
             //캔버스 위치 카메라 앞으로
-            toastPopUp.transform.parent = playerTr;
-            toastPopUp.transform.localPosition = new Vector3(0,0.1f,0.5f);
+            toastPopUp.transform.parent = Camera.main.transform;
+            toastPopUp.transform.localPosition = new Vector3(0,-0.1f,0.4f);
             toastPopUp.transform.localRotation = Quaternion.identity;
             //활성화
             toastPopUp.SetActive(true);
             //텍스트 생성 및 입력
             AddNotification(itemName);
+
+            toastPopUp.transform.parent = null;
 
             //사운드 출력
             Manager.Sound.PlaySFX(systemSound_7);
@@ -230,7 +232,7 @@ namespace Jc
 
         IEnumerator ToastCorutine(GameObject text)
         {
-            yield return new WaitForSeconds(3);
+            yield return new WaitForSeconds(5);
             Destroy(text.gameObject);
             toastQueue.Dequeue();
             
@@ -242,7 +244,7 @@ namespace Jc
         }
 
         
-        /*private void Update()
+        private void Update()
         {
             if(Input.GetKeyDown(KeyCode.J))
             {
@@ -252,6 +254,6 @@ namespace Jc
             {
                 OpenToast("물감");
             }
-        }*/
+        }
     }
 }
