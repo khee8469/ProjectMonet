@@ -1,13 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using JJH;
-using UnityEngine.XR.Interaction.Toolkit;
 using Jc;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 namespace JJH
 
 {
-    public class HouseDoor : XRSocketInteractor , IPuzzleable
+    public class HouseDoor : XRSocketInteractor, IPuzzleable
     {
         // 힌지 조인트 없이 그냥 콜라이더로 막고 있다가 열리면 쓰기
         // rotation 값 바꿔주기
@@ -40,7 +38,7 @@ namespace JJH
         [SerializeField] private int doorSound_3 = 5300003;
 
         [Tooltip("연속 사운드 재생 위한 배열")]
-        private int[] sounds = new int[2];    
+        private int[] sounds = new int[2];
 
 
         protected override void Awake()
@@ -63,7 +61,9 @@ namespace JJH
             {
                 if (item.ItemID == keyID)
                 {
-                    //Manager.Sound.PlaySerialSFX(sounds); // 2개 겹치지 않도록 연속 재생
+                    // 임시
+                    PrintHoverPosition();
+
                     Manager.Sound.PlaySFX(doorSound_2);
 
                     Rigidbody rb = item.GetComponent<Rigidbody>();
@@ -80,7 +80,7 @@ namespace JJH
         public void DoorOpen()
         {
             //rb.isKinematic = true; // 문의 키네마틱 꺼주기 
-            if(doorCollider!=null)
+            if (doorCollider != null)
             {
                 doorCollider.enabled = false;
             }
@@ -94,7 +94,7 @@ namespace JJH
 
         private IEnumerator RotateOverTime()
         {
-            
+
             float elapsedTime = 0.0f;
             Quaternion startingRotation = doorTr.localRotation;
             Quaternion targetRotation = Quaternion.Euler(0, 180, 0);
@@ -113,11 +113,21 @@ namespace JJH
 
         private void OnCollisionEnter(Collision collision)
         {
-            if(isOpend ==false) // 문이 닫혀 있는 상황에서 충돌하였을 때 사운드 재생
+            if (isOpend == false) // 문이 닫혀 있는 상황에서 충돌하였을 때 사운드 재생
             {
                 Manager.Sound.PlayContinousSFX(doorSound_1);
             }
         }
+
+        // 임시로 호버 위치를 찾기 위함
+        private void PrintHoverPosition()
+        {
+            Transform tr = attachTransform;
+            Vector3 v3 = attachTransform !=null ? attachTransform.position : Vector3.zero;
+            Debug.Log($"벡터3 포지션 ->{v3}");
+        }
+
+
 
 
         #region 퍼즐 인터페이스 오버라이드
@@ -128,7 +138,7 @@ namespace JJH
 
         public void CompleteSetting()
         {
-            
+
             isOpend = true;
             DoorOpen();
         }
