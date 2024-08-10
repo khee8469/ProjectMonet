@@ -232,7 +232,7 @@ namespace Jc
 
         IEnumerator ToastCorutine(GameObject text)
         {
-            yield return new WaitForSeconds(3);
+            yield return new WaitForSeconds(10);
             Destroy(text.gameObject);
             toastQueue.Dequeue();
             
