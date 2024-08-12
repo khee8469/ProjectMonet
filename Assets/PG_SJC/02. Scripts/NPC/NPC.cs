@@ -85,9 +85,9 @@ namespace Jc
 
             for (int i = 0; i < narrationChangeQuestIDs.Count; i++)
             {
-                StartCoroutine(Extension.ActionDelay(0.1f, () => Manager.Quest.QuestDic[narrationChangeQuestIDs[i]].OnClearQuest += BasicNarrationSetting));
+                Manager.Quest.QuestDic[narrationChangeQuestIDs[i]].OnClearQuest += BasicNarrationSetting;
             }
-            StartCoroutine(Extension.ActionDelay(0.5f, () => BasicNarrationInitSetting()));
+            StartCoroutine(Extension.ActionDelay(1.5f, () => BasicNarrationInitSetting()));
         }
 
         /// <summary>
@@ -134,6 +134,15 @@ namespace Jc
                 {
                     basicNarrationIndex = i + 1;
                 }
+
+                if (!Manager.Data.NarrationBundleDic.ContainsKey(npcData.narrationBundleID[basicNarrationIndex])
+                    || Manager.Data.NarrationBundleDic[npcData.narrationBundleID[basicNarrationIndex]].Count < 1)
+                {
+                    Debug.Log($"{id}NPC의 {basicNarrationIndex}번째 기본 대사가 존재하지 않습니다.");
+                    return;
+                }
+                basicNarrations = Manager.Data.NarrationBundleDic[npcData.narrationBundleID[basicNarrationIndex]];
+
             }
         }
         // 퍼즐/퀘스트를 통한 기본 나레이션 변경
@@ -148,8 +157,8 @@ namespace Jc
                 }
             }
 
-            if (!Manager.Data.NarrationBundleDic.ContainsKey(basicNarrationIndex)
-                || Manager.Data.NarrationBundleDic[basicNarrationIndex].Count < 1)
+            if (!Manager.Data.NarrationBundleDic.ContainsKey(npcData.narrationBundleID[basicNarrationIndex])
+                || Manager.Data.NarrationBundleDic[npcData.narrationBundleID[basicNarrationIndex]].Count < 1)
             {
                 Debug.Log($"{id}NPC의 {basicNarrationIndex}번째 기본 대사가 존재하지 않습니다.");
                 return;
