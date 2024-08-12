@@ -270,6 +270,12 @@ namespace Jc
                     for (int i = 0; i < rewardItemIDList.Count; i++)
                     {
                         string itemName = Manager.Item.ItemDataDic[rewardItemIDList[i]].itemName;
+                        if (itemName == "미니 기어" || itemName == "작은 기어" || itemName == "중간 기어" || itemName == "빅 기어")
+                        {
+                            Manager.UI.OpenToast("톱니바퀴 X4");
+                            return;
+                        }
+                        
                         Manager.UI.OpenToast(itemName);
                     }
                 }
