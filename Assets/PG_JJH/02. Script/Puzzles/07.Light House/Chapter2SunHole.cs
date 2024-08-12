@@ -16,10 +16,6 @@ public class Chapter2SunHole : PaintRewardPuzzle
     [Tooltip("씬의 다이렉트 라이트 -> baking X! ")]
     private Light directionalLight;
 
-    [Tooltip("태양 오브젝트")]
-    public GameObject sunObject;
-
-
     [Header("변경 시켜 줄 스카이박스의 값")]
     [Tooltip("스카이박스 컬러 색깔 -> 어둡게 만들어주는 색깔 ")]
     [SerializeField] private Color color = new Color(176 / 255f, 176 / 255f, 176 / 255f);
@@ -54,10 +50,7 @@ public class Chapter2SunHole : PaintRewardPuzzle
     {        
         moonPanel.SetActive(false); // 일단 시작 시에는 패널을 무조건 꺼두기. 
         clearPos.gameObject.SetActive(false);
-        if (sunObject != null)
-        {
-            sunObject.SetActive(false);
-        }
+        
         // 시작 시 0 으로 count 초기화 
         upDownCount = 0;
         leftRightCount = 0;
@@ -67,12 +60,6 @@ public class Chapter2SunHole : PaintRewardPuzzle
     {
         if (moonPanel != null)
             moonPanel.SetActive(boolean);
-    }
-
-    public void SunChange(bool boolean)
-    {
-        if (sunObject != null)
-            sunObject.SetActive(boolean);
     }
 
     public void DarkSkyBox()
@@ -110,7 +97,6 @@ public class Chapter2SunHole : PaintRewardPuzzle
     public void ClearHouse()
     {
         MoonChange(false);
-        SunChange(true);
         if (skyBoxMaterial != null)
         {
             skyBoxMaterial.SetColor("_Tint", color);

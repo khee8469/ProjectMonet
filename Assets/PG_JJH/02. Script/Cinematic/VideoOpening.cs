@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Video;
-using UnityEditor;
 
 namespace JJH
 {
@@ -16,6 +15,11 @@ namespace JJH
         // 에셋번들도 시작 할 때 한 번만 다운 받기 때문에 
         // 이것도 그냥 한 번만 해주기 인데
 
+        private void Awake()
+        {
+            videoPlayer = GetComponent<VideoPlayer>();
+        }
+
         private void Start()
         {
             Manager.PlayableData.LoadCineData();
@@ -27,6 +31,7 @@ namespace JJH
                     Debug.Log("오프닝을 스킵합니다.");
                     gameObject.SetActive(false); // 비디오 끝나면 꺼주기 
                     Manager.Scene.LoadScene("Lobby");
+                    Debug.Log("이즈 트루로 씬 전환 시작함");
                 }
                 else
                 {
@@ -35,13 +40,12 @@ namespace JJH
                     PlayVideo();
                 }
             }
-            
-            if(videoPlayer.clip.name == "Ending_1.0.4")
-            {
-                if(Manager.PlayableData.CinematicData.isEnding ==true)
-                {
 
-            Application.Quit();
+            if (videoPlayer.clip.name == "Ending_1.0.4")
+            {
+                if (Manager.PlayableData.CinematicData.isEnding == true)
+                {
+                    Application.Quit();
                 }
                 else
                 {
@@ -70,33 +74,26 @@ namespace JJH
 
             // 엔딩씬에서는 비디오 종료 후 게임 꺼주기.
             string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-            if(sceneName=="Ending") // 엔딩씬이라면
+            if (sceneName == "Ending") // 엔딩씬이라면
             {
+                Debug.Log("비디오 엔드 엔딩");
                 StartCoroutine(DelayRoutine());
             }
             else // 오프닝 씬 이라면 
             {
+                Debug.Log("비디오 오프닝 ");
                 Manager.PlayableData.CinematicData.isOpening = true;
                 Manager.PlayableData.SaveCineData();
                 Manager.Scene.LoadScene("Lobby");
             }
-
-            // Json save 로 영상 다시 안 틀기.
-            //Manager.PlayableData.CinematicData.isOpening = true; // true로 값 변경 
-            // Manager.PlayableData.SaveCineData();  // 일단 영상 확인 계속 해야 하니까 주석처리 해놓고 나중에풀기 
         }
-
-        /*private IEnumerator DelayRoutine()
-        {
-            yield return new WaitForSecondsRealtime(2f);
-            Manager.PlayableData.CinematicData.isEnding = true;
-            Manager.PlayableData.SaveCineData();
-            UnityEditor.EditorApplication.isPlaying = false;
-        }*/
 
         private IEnumerator DelayRoutine()
         {
             yield return new WaitForSecondsRealtime(2f);
+            // 엔딩까지 보고 나면 다시 opening 나오도록 
+
+
             Manager.PlayableData.CinematicData.isEnding = true;
             Manager.PlayableData.SaveCineData();
             Application.Quit();
