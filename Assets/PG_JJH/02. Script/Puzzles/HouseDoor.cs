@@ -40,6 +40,9 @@ namespace JJH
         [Tooltip("연속 사운드 재생 위한 배열")]
         private int[] sounds = new int[2];
 
+        [Tooltip("6번 퀘스트 번호 -> 진행 중 이상일때만 문을 열어줄 수 있다.")]
+        private int questID = 1510006;
+
 
         protected override void Awake()
         {
@@ -54,23 +57,31 @@ namespace JJH
         // 문의 rotation 속도를 낮게 줘서 문 소리 들을 수 있도록 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
+            // 퀘스트 진행 중인 상태에서만 열쇠 넣을 수 있도록 할 것. 
+
             base.OnSelectEntered(args);
             ItemObject item = args.interactableObject as ItemObject;
+            // 동시에 퀘스트 진행중 이어야함. 
             if (item != null)
             {
-                if (item.ItemID == keyID)
+                if (Manager.Quest.QuestDic[questID].State == QuestState.Clear ||
+                    Manager.Quest.QuestDic[questID].State == QuestState.Proceed ||
+                    Manager.Quest.QuestDic[questID].State == QuestState.Complete)
                 {
+                    if (item.ItemID == keyID)
+                    {
 
-                    Manager.Sound.PlaySFX(doorSound_2);
+                        Manager.Sound.PlaySFX(doorSound_2);
 
-                    Rigidbody rb = item.GetComponent<Rigidbody>();
-                    Collider col = item.GetComponent<Collider>();
-                    DoorOpen();
+                        Rigidbody rb = item.GetComponent<Rigidbody>();
+                        Collider col = item.GetComponent<Collider>();
+                        DoorOpen();
 
-                    // 열쇠 고정 상태
-                    rb.isKinematic = true;
-                    rb.useGravity = false;
-                    col.enabled = false;
+                        // 열쇠 고정 상태
+                        rb.isKinematic = true;
+                        rb.useGravity = false;
+                        col.enabled = false;
+                    }
                 }
             }
             
