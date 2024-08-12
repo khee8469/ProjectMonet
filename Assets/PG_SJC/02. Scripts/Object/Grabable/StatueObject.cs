@@ -111,6 +111,7 @@ namespace Jc
         {
             base.ForceDettach();
 
+            rigid.velocity = Vector3.zero;
             transform.position = originPos;
             transform.rotation = originRot;
         }
