@@ -48,7 +48,7 @@ namespace Jc
         private GameObject textEaselPrefab;
         [Header("아이템 획득 텍스트 부모")]
         [SerializeField]
-        public Transform notificationsPanel;
+        public RectTransform notificationsPanel;
 
         [Header("ui 사운드")]
         [Tooltip("인벤토리 창 on 사운드")]
@@ -227,6 +227,8 @@ namespace Jc
                 newText.GetComponentInChildren<TextMeshProUGUI>().text = $"\n<color=#ffe66b>[{itemName}]</color>을/를 \n<color=#FFFFFF>‘인벤토리’에</color> " +
                 $"<color=#ffe66b>획득</color> <color=#FFFFFF>하였습니다</color>.\n\n <size=24>                      컨트롤러의          버튼 클릭";
             }
+
+            newText.transform.localScale = Vector3.one;
 
             toastQueue.Enqueue(newText);
             StartCoroutine(ToastCorutine(newText));
