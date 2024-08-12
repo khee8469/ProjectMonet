@@ -61,6 +61,9 @@ namespace Jc
                 case QuestState.Clear:
                     stateText.text = clearText;
                     break;
+                case QuestState.Complete:
+                    Manager.UI.RemoveEntry(OwnerQuest);
+                    break;
                 default:
                     break;
             }

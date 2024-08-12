@@ -47,6 +47,7 @@ namespace Jc
         [Tooltip("슬롯의 이미 색 변경을 위한 Image 컴포넌트")]
         private Image slotImage;
 
+
         public InventorySlot currentSlot = null; // 현재 레이캐스트가 닿은 슬롯을 추적하기 위한 변수
 
         private bool isInventoryMode = false;
