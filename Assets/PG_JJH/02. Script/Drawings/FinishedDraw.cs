@@ -101,12 +101,12 @@ public class FinishedDraw : MonoBehaviour
         {
             particlePos.gameObject.SetActive(true);
         }    
-        yield return new WaitForSecondsRealtime(2f);
+        yield return new WaitForSecondsRealtime(1.5f);
         if (particlePos != null)
         {
             particlePos.gameObject.SetActive(false);
         }    
-        yield return new WaitForSecondsRealtime(0.2f);
+        yield return new WaitForSecondsRealtime(0.5f);
 
         if (cinematicScene != null)
         {
