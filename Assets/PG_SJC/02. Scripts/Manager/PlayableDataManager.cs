@@ -296,6 +296,8 @@ namespace Jc
             if (!File.Exists(SystemPath.GetPath(DataPath.LocalCinematicData)))
             {
                 NewData();
+                Debug.Log("로드 시네 데이터");
+                Debug.Log(cinematicData.isOpening+"오프닝 현재 값 상태");
                 return;
             }
             string json = File.ReadAllText(SystemPath.GetPath(DataPath.LocalCinematicData));

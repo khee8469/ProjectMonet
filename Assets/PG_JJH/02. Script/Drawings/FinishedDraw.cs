@@ -110,6 +110,7 @@ public class FinishedDraw : MonoBehaviour
 
         if (cinematicScene != null)
         {
+            PlayerMovement.instance.IsPlayerEnable = false;
             Manager.Scene.LoadScene(cinematicScene);
         }
         yield return null;
