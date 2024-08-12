@@ -172,7 +172,10 @@ namespace Jc
         public void RemoveEntry(Quest quest)
         {
             if (!questEntryDic.ContainsKey(quest.QuestID))
+            {
+                Debug.Log($"{quest.QuestID}에 해당하는 퀘스트 엔트리가 존재하지 않습니다.");
                 return;
+            }
 
             Destroy(questEntryDic[quest.QuestID].gameObject);
             questEntryDic.Remove(quest.QuestID);

@@ -50,9 +50,13 @@ namespace Jc
             SunObject obj = args.interactableObject as SunObject;
             if (obj == null)
                 return;
+
+            Manager.Sound.PlaySFX(AttachSFX);
+
             if (obj.transform.localScale.x < targetScale - scaleThreshold
                 || obj.transform.localScale.x > targetScale + scaleThreshold)
                 return;
+            
 
             obj.transform.localScale = new Vector3(targetScale, targetScale, targetScale);
             obj.transform.position = attachTransform.position;
@@ -60,10 +64,9 @@ namespace Jc
             clearRenderer.gameObject.SetActive(true);
             // 퍼즐 클리어
 
-            Manager.Sound.PlaySFX(DisableSFX);
+            StartCoroutine(Extension.ActionDelay(1f, () => Manager.Sound.PlaySFX(DisableSFX)));
             puzzle.OnClearPuzzle();
             StartCoroutine(ImageFadeRoutine());
-            StartCoroutine(Extension.ActionDelay(2.5f, () => Manager.Sound.PlaySFX(SpawnOSFX)));
         }
         public void ActiveSetting()
         {
@@ -109,7 +112,7 @@ namespace Jc
             bool playOnce = false;
             while (rate < 1)
             {
-                rate += Time.deltaTime / 2f;
+                rate += Time.deltaTime / 3f;
                 proceedRenderer.sharedMaterial.color = Color.Lerp(endColor, startColor, rate);
                 clearRenderer.sharedMaterial.color = Color.Lerp(startColor, endColor, rate);
                 if(rate >= 0.5f && !playOnce)
@@ -120,6 +123,7 @@ namespace Jc
                 yield return null;
             }
 
+            Manager.Sound.PlaySFX(PeopleSFX);
             proceedRenderer.gameObject.SetActive(false);
             proceedRenderer.sharedMaterial.color = endColor;
             yield return null;
