@@ -97,7 +97,10 @@ namespace Jc
             {
                 // 최초 사운드
                 if (!playOnce)
+                { 
                     Manager.Sound.PlaySFX(FallSFX);
+                    playOnce = true;
+                }
                 // 이후 충돌 사운드
                 else
                     Manager.Sound.PlaySFX(CollisionSFX);
