@@ -340,6 +340,13 @@ namespace Jc
                         // NPC 상태 변경
                         curQuestDialogIndex = 0;
 
+                        if(currentQuest.QuestData.rewardItemID != -1)
+                        {
+                            //보상아이템이있으면 토스트 텍스트 출력
+                            string itemName = Manager.Item.ItemDataDic[currentQuest.QuestData.rewardItemID].itemName;
+                            Manager.UI.OpenToast(itemName);
+                        }
+
                         //사운드
                         Manager.Sound.PlaySFX(systemSound_9);
                         return;

@@ -269,8 +269,9 @@ namespace Jc
                     //보상아이템 토스트 텍스트 출력
                     for (int i = 0; i < rewardItemIDList.Count; i++)
                     {
+                        int itemID = Manager.Item.ItemDataDic[rewardItemIDList[i]].itemID;
                         string itemName = Manager.Item.ItemDataDic[rewardItemIDList[i]].itemName;
-                        if (itemName == "미니 기어" || itemName == "작은 기어" || itemName == "중간 기어" || itemName == "빅 기어")
+                        if (itemID == 1410003 || itemID == 1410004 || itemID == 1410005 || itemID == 1410006)
                         {
                             Manager.UI.OpenToast("톱니바퀴 X4");
                             return;
