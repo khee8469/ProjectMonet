@@ -82,11 +82,11 @@ namespace Jc
         protected virtual void Start()
         {
             LoadData();
+
             for (int i = 0; i < narrationChangeQuestIDs.Count; i++)
             {
-                StartCoroutine(Extension.ActionDelay(0.5f, () => Manager.Quest.QuestDic[narrationChangeQuestIDs[i]].OnClearQuest += BasicNarrationSetting));
+                StartCoroutine(Extension.ActionDelay(0.1f, () => Manager.Quest.QuestDic[narrationChangeQuestIDs[i]].OnClearQuest += BasicNarrationSetting));
             }
-
             StartCoroutine(Extension.ActionDelay(0.5f, () => BasicNarrationInitSetting()));
         }
 

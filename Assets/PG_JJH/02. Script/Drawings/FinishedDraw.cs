@@ -95,6 +95,7 @@ public class FinishedDraw : MonoBehaviour
     private IEnumerator startSound()
     {
         Debug.Log("Finished 진입");
+        PlayerMovement.instance.IsPlayerEnable = false;
         yield return new WaitForSeconds(1f);
         Manager.Sound.PlaySFX(drawSound_8);
         if(particlePos!=null)
@@ -110,7 +111,8 @@ public class FinishedDraw : MonoBehaviour
 
         if (cinematicScene != null)
         {
-            PlayerMovement.instance.IsPlayerEnable = false;
+            Manager.Sound.StopBGM(); 
+            
             Manager.Scene.LoadScene(cinematicScene);
         }
         yield return null;

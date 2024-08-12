@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Video;
+using Jc;
+using UnityEngine.Events;
 
 namespace JJH
 {
@@ -61,17 +63,14 @@ namespace JJH
             gameObject.transform.localRotation = Quaternion.Euler(90, 180, 0);
             gameObject.transform.SetParent(null);
 
-            videoPlayer.Play();
-
+            StartCoroutine(StartDelayRoutine());
             // 비디오가 끝났을 때 진행될 이벤트 
             videoPlayer.loopPointReached += VideoEnd;
         }
 
         public void VideoEnd(VideoPlayer vp) // 매개변수 있음! 이벤트 등록 할 때 
         {
-            gameObject.SetActive(false); // 비디오 끝나면 꺼주기 
             isEnd = true;
-
             // 엔딩씬에서는 비디오 종료 후 게임 꺼주기.
             string sceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             if (sceneName == "Ending") // 엔딩씬이라면
@@ -81,6 +80,7 @@ namespace JJH
             }
             else // 오프닝 씬 이라면 
             {
+                gameObject.SetActive(false); // 비디오 끝나면 꺼주기 
                 Debug.Log("비디오 오프닝 ");
                 Manager.PlayableData.CinematicData.isOpening = true;
                 Manager.PlayableData.SaveCineData();
@@ -95,9 +95,28 @@ namespace JJH
 
             Manager.PlayableData.CinematicData.isEnding = true;
             Manager.PlayableData.SaveCineData();
+            yield return new WaitForSecondsRealtime(1f);          
             Application.Quit();
 
         }
+
+        private IEnumerator StartDelayRoutine()
+        {
+            yield return new WaitForSecondsRealtime(6f);
+            Debug.Log("비디오 플레이 시작");
+            videoPlayer.Play();
+        }
+        private IEnumerator ActionDelay(float delayTime, UnityAction action, Coroutine thisRoutine = null)
+        {
+            yield return new WaitForSeconds(delayTime);
+            action?.Invoke();
+            if (thisRoutine != null)
+                thisRoutine = null;
+        }
+
+        
+
+
 
 
     }

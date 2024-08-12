@@ -16,7 +16,11 @@ namespace JJH
             ObjectPool objectPool = gameObject.AddComponent<ObjectPool>();
             objectPool.CreatePool(prefab, size, capacity);
 
-            poolDic.Add(prefab.GetInstanceID(), objectPool);
+            // 추가 부분 If문으로 Key값 체크함. 
+            if (!poolDic.ContainsKey(prefab.GetInstanceID()))
+            {
+                poolDic.Add(prefab.GetInstanceID(), objectPool);
+            }
         }
 
         public void DestroyPool(PooledObject prefab)
