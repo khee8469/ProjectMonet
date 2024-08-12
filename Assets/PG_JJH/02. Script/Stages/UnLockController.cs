@@ -33,7 +33,15 @@ namespace JJH
                     Manager.PlayableData.CanvasData.stageUnlockStatus[i] = isUnlocked; // 일단 0 번은 무조건 켜주기는 하는데... --> 첫 스테이지 이므로                 
                 }
                 // -1 --> everything .. 0 --> notthing 
-                doors[i].interactionLayers = isUnlocked ? -1 : 0; // true면 만질 수 있도록 아니면 unlock 상태 . 
+                doors[i].interactionLayers = isUnlocked ? -1 : 0; // true면 만질 수 있도록 아니면 unlock 상태 . -1 이 everything임 
+
+                if (doors[i].interactionLayers == -1)
+                {
+                    doors[i].UnLockRotation(); // 개방 시 회전 
+                }
+
+
+
             }
 
             // 씬 start 에서 이젤 커버 벗겨줄지 말지를 결정함. 
