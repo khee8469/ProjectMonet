@@ -63,7 +63,15 @@ namespace JJH
             gameObject.transform.localRotation = Quaternion.Euler(90, 180, 0);
             gameObject.transform.SetParent(null);
 
-            StartCoroutine(StartDelayRoutine());
+            //엔딩씬이면 
+            if(videoPlayer.clip.name == "Ending_1.0.4")
+            {
+                StartCoroutine(StartDelayRoutine());
+            }
+            else // 오프닝 씬이면 루틴 없이 진행함. 
+            {
+                videoPlayer.Play();
+            }
             // 비디오가 끝났을 때 진행될 이벤트 
             videoPlayer.loopPointReached += VideoEnd;
         }
@@ -102,7 +110,7 @@ namespace JJH
 
         private IEnumerator StartDelayRoutine()
         {
-            yield return new WaitForSecondsRealtime(6f);
+            yield return new WaitForSecondsRealtime(5f);
             Debug.Log("비디오 플레이 시작");
             videoPlayer.Play();
         }
