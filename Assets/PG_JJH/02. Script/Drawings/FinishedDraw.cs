@@ -110,6 +110,7 @@ public class FinishedDraw : MonoBehaviour
 
         if (cinematicScene != null)
         {
+            Manager.Sound.StopBGM(); 
             PlayerMovement.instance.IsPlayerEnable = false;
             Manager.Scene.LoadScene(cinematicScene);
         }
