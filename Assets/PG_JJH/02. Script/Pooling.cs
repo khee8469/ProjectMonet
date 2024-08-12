@@ -3,26 +3,30 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Pooling : MonoBehaviour
+namespace JJH
 {
-    [Tooltip("풀링 할 라인렌더러 프리팹")]
-    [SerializeField]
-    private PooledObject lineRenderer;
-
-    [Tooltip("진짜 pooledObject")]
-    private PooledObject pooledObject;
-
-    //  pen에서 가져다 쓸 프로퍼티 
-    public PooledObject LineRenderer {  get { return lineRenderer; } }
-
-    [Tooltip("생성 갯수 size , capacity")]
-    [SerializeField] private int count = 30;
-
-    private void Start()
+    public class Pooling : MonoBehaviour
     {
-        if(lineRenderer!=null)
+        [Tooltip("풀링 할 라인렌더러 프리팹")]
+        [SerializeField]
+        private PooledObject lineRenderer;
+
+        [Tooltip("진짜 pooledObject")]
+        private PooledObject pooledObject;
+
+        //  pen에서 가져다 쓸 프로퍼티 
+        public PooledObject LineRenderer { get { return lineRenderer; } }
+
+        [Tooltip("생성 갯수 size , capacity")]
+        [SerializeField] private int count = 30;
+
+        private void Start()
         {
-            Manager.Pool.CreatePool(lineRenderer, count, count);
+            if (lineRenderer != null)
+            {
+                Manager.Pool.CreatePool(lineRenderer, count, count);
+            }
         }
     }
+
 }
