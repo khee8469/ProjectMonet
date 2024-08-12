@@ -60,6 +60,10 @@ namespace Jc
             // 지급할 아이템이 존재할 경우
             if (questData.rewardItemID == -1) return;
 
+            //보상아이템이있으면 토스트 텍스트 출력
+            string itemName = Manager.Item.ItemDataDic[QuestData.rewardItemID].itemName;
+            Manager.UI.OpenToast(itemName);
+            
             Manager.Item.GetItem(questData.rewardItemID, true);
         }
 
