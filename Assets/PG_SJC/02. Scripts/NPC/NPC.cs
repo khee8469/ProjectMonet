@@ -73,10 +73,10 @@ namespace Jc
         [Header("사운드")]
         [Tooltip("퀘스트 수주 사운드")]
         [SerializeField]
-        int systemSound_8 = 5100008;
+        protected int systemSound_8 = 5100008;
         [Tooltip("퀘스트 완료 사운드")]
         [SerializeField]
-        int systemSound_9 = 5100009;
+        protected int systemSound_9 = 5100009;
 
 
         protected virtual void Start()
