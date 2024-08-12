@@ -106,7 +106,7 @@ namespace JJH
                 Draw();
             }
 
-            // 임시 컬러 변경
+            // 임시 컬러 변경 ->주석 처리 할 것. 
             if(Input.GetKeyDown(KeyCode.Alpha5))
             {
                 SwitchColor();
@@ -186,8 +186,6 @@ namespace JJH
             }
             else  // RayCast가 닿지 않을 때도 stop 이후에 다시 그리게 되면 너무 line Renderer가 많이 생성되는 문제가 발생한다. 
             {
-             
-
                 DrawingStop();             
             }
         }
@@ -275,7 +273,6 @@ namespace JJH
                 drawManager?.RemoveLineRenderer(lineObj);
 
                 Destroy(lineObj.gameObject);  // 이 Remove All 도 Destroy 대신에 pooling 적용하기. 
-                //lineList.RemoveAt(i);
             }
             lineList.Clear();
         }
