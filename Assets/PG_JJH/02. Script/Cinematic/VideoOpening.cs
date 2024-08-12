@@ -93,7 +93,6 @@ namespace JJH
             yield return new WaitForSecondsRealtime(2f);
             // 엔딩까지 보고 나면 다시 opening 나오도록 
 
-
             Manager.PlayableData.CinematicData.isEnding = true;
             Manager.PlayableData.SaveCineData();
             Application.Quit();

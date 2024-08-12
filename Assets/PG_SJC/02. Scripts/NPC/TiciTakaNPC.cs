@@ -75,6 +75,8 @@ namespace Jc
                         questController.ReceiveQuest(currentQuest);
                         // 퀘스트 진행중 상태로 변경
                         currentQuest.ChangeState(QuestState.Proceed);
+                        //사운드
+                        Manager.Sound.PlaySFX(systemSound_8);
                         return;
                     }
                     // 티키타카
