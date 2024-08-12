@@ -280,8 +280,9 @@ namespace Jc
             if (successItemIDList != null && successItemIDList.Count > 0)
                 Manager.Item.UseSuccessItem(successItemIDList);
 
-            if (clearQuestID == -1) return;
-                Quest clearQuest = Manager.Quest.QuestDic[clearQuestID];
+            if (clearQuestID == -1) 
+                return;
+            Quest clearQuest = Manager.Quest.QuestDic[clearQuestID];
 
             // 퀘스트 예외처리 (이미 수락대기인 퀘스트 or 완료한 퀘스트)
             if (clearQuest == null) 

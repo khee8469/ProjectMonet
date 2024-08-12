@@ -42,6 +42,7 @@ namespace Jc
                 yield return new WaitForSeconds(2.0f);
             }
 
+            Manager.Sound.StopBGM();
             Manager.Scene.LoadScene("Ending");
         }
 
