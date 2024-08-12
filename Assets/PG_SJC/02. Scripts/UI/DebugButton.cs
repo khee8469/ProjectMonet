@@ -130,6 +130,7 @@ namespace Jc
             CSVHelper.Remove(SystemPath.GetPath(DataPath.LocalItemInfoData));
             CSVHelper.Remove(SystemPath.GetPath(DataPath.LocalPuzzleData));
             CSVHelper.Remove(SystemPath.GetPath(DataPath.LocalQuestData));
+            CSVHelper.Remove(SystemPath.GetPath(DataPath.LocalCinematicData));
         }
     }
 }
