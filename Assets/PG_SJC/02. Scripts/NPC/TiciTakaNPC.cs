@@ -130,7 +130,6 @@ namespace Jc
                         return;
                     }
 
-                    // 대화 종료 체크
                     if (curQuestDialogIndex >= currentQuest.clearNarrations.Count)
                     {
                         Debug.Log(8);
@@ -139,6 +138,17 @@ namespace Jc
                         textBackImage.enabled = false;
                         // 퀘스트 완료 상태로 변경
                         currentQuest.ChangeState(QuestState.Complete);
+                        // 리워드 지급은 퀘스트 자체에서 진행
+                        // NPC 상태 변경
+                        return;
+                    }
+
+                    // 대화 종료 체크
+                    if (curQuestDialogIndex == currentQuest.clearNarrations.Count-1)
+                    {
+                        Debug.Log(8);
+                        floatingAnim.Play("OnFloating");
+                        dialogText.text = currentQuest.clearNarrations[curQuestDialogIndex++].text;
                         // 리워드 지급은 퀘스트 자체에서 진행
                         // NPC 상태 변경
                         return;

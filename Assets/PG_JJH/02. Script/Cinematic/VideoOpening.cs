@@ -28,13 +28,15 @@ namespace JJH
             {
                 if (Manager.PlayableData.CinematicData.isOpening == true)
                 {
+                    Debug.Log("오프닝을 스킵합니다.");
                     gameObject.SetActive(false); // 비디오 끝나면 꺼주기 
                     Manager.Scene.LoadScene("Lobby");
                     Debug.Log("이즈 트루로 씬 전환 시작함");
                 }
                 else
                 {
-                    // Json 저장               
+                    // Json 저장
+                    Debug.Log("오프닝을 진행합니다.");
                     PlayVideo();
                 }
             }
