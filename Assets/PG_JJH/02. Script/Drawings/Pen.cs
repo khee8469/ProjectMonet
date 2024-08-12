@@ -107,10 +107,10 @@ namespace JJH
             }
 
             // 임시 컬러 변경 ->주석 처리 할 것. 
-            if(Input.GetKeyDown(KeyCode.Alpha5))
+            /*if(Input.GetKeyDown(KeyCode.Alpha5))
             {
                 SwitchColor();
-            }
+            }*/
         }
         public void Draw()
         {
