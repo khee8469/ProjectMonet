@@ -51,7 +51,9 @@ namespace Jc
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
             base.OnSelectExited(args);
-            rigid.velocity = Vector3.zero;
+            
+            if(gameObject.activeSelf)
+                rigid.velocity = Vector3.zero;
         }
 
         protected override IEnumerator ResizeRoutine()
