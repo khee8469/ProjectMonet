@@ -78,8 +78,8 @@ namespace JJH
         [SerializeField] private int drawSound_6 = 5200051;
 
 
-        [Header("풀링 변경 위한 세팅")]
-        [SerializeField] private Pooling lineRenderer; //풀링하고 연결된 오브젝트 
+        /*[Header("풀링 변경 위한 세팅")]
+        [SerializeField] private Pooling lineRenderer; //풀링하고 연결된 오브젝트 */
 
 
 
@@ -161,13 +161,6 @@ namespace JJH
                     drawManager.AddLineRenderer(currentDrawing, penWidth);
 
                     lineList.Add(lineObj);
-
-
-                    // POOLING 으로 변경한다면 
-                    
-
-
-
 
                 }
                 else // 즉 이미 생성된 경우. 
