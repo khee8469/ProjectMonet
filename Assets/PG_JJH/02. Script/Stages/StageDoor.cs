@@ -67,6 +67,7 @@ namespace JJH
         {
 
             base.OnActivated(args);
+
         }
 
         protected override void OnSelectEntered(SelectEnterEventArgs args)

@@ -1,18 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PoolCube : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    // 풀링할 오브젝트인 큐브 프리팹에 달아줄 스크립트
+
+    private void OnEnable()
     {
-        
+        Debug.Log("Pool Cube OnEnable");
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
