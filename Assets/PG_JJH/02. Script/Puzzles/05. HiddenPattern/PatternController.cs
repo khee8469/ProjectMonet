@@ -29,6 +29,13 @@ public class HiddenPatternController : MonoBehaviour, IPuzzleable
 
     private bool isChangingValue = false;
 
+    [Tooltip("돌아가는 사운드")]
+    [SerializeField] private int puzzleSound_19 = 5200019;
+
+    [Tooltip("패턴 완성 사운드")]
+    [SerializeField] private int puzzleSound_20 = 5200020;
+
+
     // 여기서 각 원반 list의 rotation 값 체크하고 추가로 update 돌리고 
     // 완료되면 자기 자식들 콜라이더 꺼주고 상태 저장해주고 등등 필요함. 
 
@@ -45,6 +52,7 @@ public class HiddenPatternController : MonoBehaviour, IPuzzleable
 
     }
 
+    // 이 함수가 On Value Change에 이벤트로 붙어있음. 
     public void CheckRotation()
     {
         if (isChangingValue) return;
@@ -52,6 +60,10 @@ public class HiddenPatternController : MonoBehaviour, IPuzzleable
         isChangingValue = true;
 
         bool isAllTrue = true;
+
+        // 돌아가는 사운드 --> 중복방지 하려고 하는데 잘 되는지는 모르겠음. 
+
+        Manager.Sound.PlayContinousSFX(puzzleSound_19); 
 
         foreach (var pattern in patterns)  // xr knob의 handle의 transform을 가져와야 한다. 
         {
@@ -91,6 +103,8 @@ public class HiddenPatternController : MonoBehaviour, IPuzzleable
     float duration = 1f; 
     private IEnumerator IdentityRoutine(HiddenPatternObject pattern) // foreach 의 pattern을 받음. 
     {
+        // 완성 사운드 
+        Manager.Sound.PlaySFX(puzzleSound_20);
 
         Quaternion startRotation = pattern.handle.transform.localRotation;
         Quaternion endRotation = Quaternion.identity;
@@ -139,6 +153,6 @@ public class HiddenPatternController : MonoBehaviour, IPuzzleable
             pattern.interactionLayers = 0 ; //nothing 으로 못만지도록  
             pattern.handle.transform.localRotation = Quaternion.identity;   // 0 0 0 으로 초기화. 
         }
-        UpdatePuzzleManager(puzzle, puzzleIndex);
+        
     }
 }

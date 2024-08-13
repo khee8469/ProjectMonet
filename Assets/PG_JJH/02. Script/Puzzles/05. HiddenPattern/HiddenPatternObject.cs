@@ -9,7 +9,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 namespace JJH
 {
-    public class HiddenPatternObject : XRKnob, IInteractable
+    public class HiddenPatternObject : CustomKnob
     {
         // 회전 되어야 하는 오브젝트임. 
         // --> 1. 가장 내부에 있는 오브젝트는 움직이지 않음.
@@ -30,10 +30,7 @@ namespace JJH
         [Tooltip("자식으로 있는 Hnadle의 콜라이더 --> 인스펙터에서 직접 할당 ")]
         [SerializeField] public new Collider collider;
 
-        [Tooltip("딸려 오는 거리")]
-        [SerializeField] private float grabDistance = 3f;
-
-
+       
         [Tooltip("자신을 관리해 줄 컨트롤러")]
         [SerializeField] private HiddenPatternController controller;
 
@@ -54,25 +51,7 @@ namespace JJH
 
         }
 
-        public Transform GetTransform() // 자신의 트랜스폼 리턴. 
-        {
-            return transform;
-        }
-
-        public float GetInteractDistance()
-        {
-            return 0;
-        }
-
-        public float GetDistanceThreshold()
-        {
-            return grabDistance;
-        }
-
-        public bool GetSingleGrab()
-        {
-            return true;
-        }
+        
     }
 }
 

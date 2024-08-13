@@ -3,8 +3,6 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Unity.VisualScripting.Dependencies.NCalc;
-using UnityEditor;
 using UnityEngine;
 
 namespace Jc
@@ -55,9 +53,9 @@ namespace Jc
             if (slotDataDic == null)
                 slotDataDic = new Dictionary<int, SlotData>();
 
-            for(int i=1; i<=slotCount; i++)
+            for (int i = 1; i <= slotCount; i++)
             {
-                slotDataDic.Add(i,new SlotData(i, -1, 0));
+                slotDataDic.Add(i, new SlotData(i, -1, 0));
             }
         }
         // 로컬 폴더 초기세팅
@@ -77,7 +75,7 @@ namespace Jc
             // Dictionary to List
             foreach (int key in itemInfoDataDic.Keys)
             {
-                if(itemInfoDataDic[key].isInventoryItem)
+                if (itemInfoDataDic[key].isInventoryItem)
                     itemInfoDatas.Add(new ItemInfoData(key, Manager.Item.ItemDataDic[key].itemName, itemInfoDataDic[key].isAccepted, itemInfoDataDic[key].isClear, true));
                 else
                     itemInfoDatas.Add(new ItemInfoData(key, $"\"로비 : {key}\"", itemInfoDataDic[key].isAccepted, itemInfoDataDic[key].isClear, false));
@@ -115,15 +113,15 @@ namespace Jc
                 itemInfoDataDic.Add(data.itemID, data);
 
                 // 수령했지만 사용완료하지않은 아이템이라면 슬롯에 그대로 할당
-                if(data.isAccepted && !data.isClear && data.isInventoryItem)
+                if (data.isAccepted && !data.isClear && data.isInventoryItem)
                 {
                     int emptySlotID = -1;
                     // 빈 슬롯을 찾아 할당
-                    foreach(int key in slotDataDic.Keys)
+                    foreach (int key in slotDataDic.Keys)
                     {
                         if (emptySlotID == -1 && slotDataDic[key].slotItemID == -1)
                             emptySlotID = key;
-                            
+
                         if (slotDataDic[key].slotItemID == data.itemID)
                         {
                             emptySlotID = -1;
@@ -140,7 +138,7 @@ namespace Jc
         // 아이템이 슬롯에 존재하는지 확인
         public bool CheckItemInInventory(int itemID)
         {
-            foreach(SlotData slot in slotDataDic.Values)
+            foreach (SlotData slot in slotDataDic.Values)
             {
                 if (slot.slotItemID == itemID)
                     return true;
@@ -150,7 +148,7 @@ namespace Jc
         // 비어있는 슬롯 리턴
         public int FindEmptySlot()
         {
-            foreach(int key in slotDataDic.Keys)
+            foreach (int key in slotDataDic.Keys)
             {
                 if (slotDataDic[key].slotItemID == -1)
                     return key;
@@ -174,11 +172,11 @@ namespace Jc
             // 예외처리
             if (puzzleDatas == null || puzzleDatas.Count < 1)
                 return;
-            
+
             // 구조체 데이터 딕셔너리로 변환
-            foreach(PuzzleData data in puzzleDatas)
+            foreach (PuzzleData data in puzzleDatas)
             {
-                if(puzzleDataDic.ContainsKey(data.puzzleID))
+                if (puzzleDataDic.ContainsKey(data.puzzleID))
                 {
                     Debug.Log($"동일한 Key({data.puzzleID})값의 퍼즐 데이터가 이미 존재합니다.");
                     break;
@@ -196,10 +194,10 @@ namespace Jc
             }
 
             // 직렬화한 데이터 쓰기
-            string jsonData = JsonConvert.SerializeObject(puzzleData); 
+            string jsonData = JsonConvert.SerializeObject(puzzleData);
             File.WriteAllText(SystemPath.GetPath(DataPath.LocalPuzzleData), jsonData);
         }
-  
+
         public void LoadQuestData()
         {
             // 스테이지 데이터 정보가 존재하지 않을 경우
@@ -223,12 +221,12 @@ namespace Jc
             {
                 if (!Manager.Quest.QuestDic.ContainsKey(data.id_quest))
                 {
-                    Debug.LogError($"Key({data.id_quest})값의 퀘스트가 존재하지 않습니다.");
+                    //Debug.LogError($"Key({data.id_quest})값의 퀘스트가 존재하지 않습니다.");
                     break;
                 }
                 Manager.Quest.QuestDic[data.id_quest].State = (QuestState)data.progress;
                 if ((QuestState)data.progress == QuestState.Proceed || (QuestState)data.progress == QuestState.Clear)
-                    StartCoroutine(Extension.ActionDelay(0.5f,()=>Manager.UI.CreateEntry(Manager.Quest.QuestDic[data.id_quest])));
+                    StartCoroutine(Extension.ActionDelay(0.5f, () => Manager.UI.CreateEntry(Manager.Quest.QuestDic[data.id_quest])));
             }
 
         }
@@ -246,28 +244,25 @@ namespace Jc
             File.WriteAllText(SystemPath.GetPath(DataPath.LocalQuestData), jsonData);
         }
 
-
-
-
-
-
-
         // 채색 데이터 저장 
 
         private CanvasData canvasData; // 채색 관련 데이터가 저장된 data 스크립트 
-        public CanvasData CanvasData { get { return canvasData; } set{ canvasData = value; } }
+        public CanvasData CanvasData { get { return canvasData; } set { canvasData = value; } }
 
+        private CinematicData cinematicData;
+        public CinematicData CinematicData { get { return cinematicData; } set { cinematicData = value; } }
 
         public void SaveCanvasData()
         {
-            string json = JsonUtility.ToJson(canvasData , true);
+            string json = JsonUtility.ToJson(canvasData, true);
             File.WriteAllText(SystemPath.GetPath(DataPath.LocalCanvasData), json);
         }
+
         public void LoadCanvasData()
         {
-            if(!File.Exists(SystemPath.GetPath(DataPath.LocalCanvasData)))
-            {               
-                NewData();
+            if (!File.Exists(SystemPath.GetPath(DataPath.LocalCanvasData)))
+            {
+                NewDataCanvas();
                 return;
             }
 
@@ -279,12 +274,52 @@ namespace Jc
             catch (Exception ex)
             {
                 Debug.LogWarning($"Load data fail : {ex.Message}");
-                NewData(); 
+                NewDataCanvas();
             }
         }
+
+        public void SaveCineData()
+        {
+            string json = JsonUtility.ToJson(cinematicData, true);
+            File.WriteAllText(SystemPath.GetPath(DataPath.LocalCinematicData), json);
+        }
+
+        public void LoadCineData()
+        {
+            if (!File.Exists(SystemPath.GetPath(DataPath.LocalCinematicData)))
+            {
+                NewDataCine();
+                Debug.Log("로드 시네 데이터");
+                Debug.Log(cinematicData.isOpening + "오프닝 현재 값 상태");
+                return;
+            }
+            string json = File.ReadAllText(SystemPath.GetPath(DataPath.LocalCinematicData));
+            try
+            {
+                cinematicData = JsonUtility.FromJson<CinematicData>(json);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"Load data fail : {ex.Message}");
+                NewDataCine();
+            }
+        }
+
+        public void NewDataCanvas()
+        {
+            // 새로운 캔버스 데이터 생성
+            canvasData = new CanvasData();
+        }
+
+        public void NewDataCine()
+        {
+            cinematicData = new CinematicData();
+        }
+
         public void NewData()
         {
-            canvasData = new CanvasData(); // 새로운 데이터 생성. --> 데이터가 없을 시 . 
+            canvasData = new CanvasData();
+            cinematicData = new CinematicData();
         }
 
     }

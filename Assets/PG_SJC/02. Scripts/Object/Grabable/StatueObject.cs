@@ -2,12 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
+using UnityEngine.XR.Interaction.Toolkit;
 
 namespace Jc
 {
     // 스테이지 1-3 퍼즐 조각상 오브젝트
     public class StatueObject : InteractObject
     {
+        private const int FallSFX = DataID.PUZZLE_SFX + 8;
+        private const int CollisionSFX = DataID.PUZZLE_SFX + 9;
+
         [Header("활성화 이벤트")]
         [SerializeField]
         private Light spotLight;
@@ -20,12 +24,29 @@ namespace Jc
         [SerializeField]
         private float enableRoutineTime;
 
-        public bool isLoaded = false;
+        public bool isInit = true;
+        private bool playOnce = false;
 
         [SerializeField]
         private Transform startTransform;
 
+        [Header("밸런싱")]
+        [SerializeField]
+        private Vector3 originPos;
+        [SerializeField]
+        private Quaternion originRot;
+
         private Coroutine enableRoutine;
+        protected override void Awake()
+        {
+            base.Awake();
+            StartCoroutine(Extension.ActionDelay(1.5f, () => isInit = false));
+        }
+
+        protected void Start()
+        {
+            gameObject.SetActive(false);
+        }
 
         // 시작 루틴 종료
         public void StopRoutine()
@@ -64,6 +85,46 @@ namespace Jc
             rigid.useGravity = true;
             enableRoutine = null;
             yield return null;
+        }
+        protected override void OnSelectEntered(SelectEnterEventArgs args)
+        {
+            base.OnSelectEntered(args);
+            transform.rotation = originRot;
+        }
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (!isInit)
+            {
+                // 최초 사운드
+                if (!playOnce)
+                { 
+                    Manager.Sound.PlaySFX(FallSFX);
+                    playOnce = true;
+                }
+                // 이후 충돌 사운드
+                else
+                    Manager.Sound.PlaySFX(CollisionSFX);
+
+                originPos = transform.position;
+                originRot = transform.rotation;
+            }
+        }
+
+        protected override void ForceDettach()
+        {
+            base.ForceDettach();
+
+            rigid.velocity = Vector3.zero;
+            transform.position = originPos;
+            transform.rotation = originRot;
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            if (Manager.Layer.puzzleLM.Contain(other.gameObject.layer))
+            {
+                ForceDettach();
+            }
         }
     }
 }

@@ -24,6 +24,20 @@ public class WindMillPuzzle : InteractObject, IPuzzleable
     [SerializeField]
     Collider leverCollider;
 
+    [Header("사운드 클립")]
+    [Tooltip("풍차 감기 사운드")]
+    [SerializeField]
+    int tunnelSound = 5200035;
+    [Tooltip("자동 회전 사운드")]
+    [SerializeField]
+    int autoSound = 5200036;
+    [Tooltip("바람 사운드")]
+    [SerializeField]
+    int windSound = 5200037;
+    [Tooltip("바람 사운드")]
+    [SerializeField]
+    int clearWindSound = 5200038;
+
     //레버를잡앗는지
     bool leverSelect;
     //어느 방향으로 돌아갓는지
@@ -34,8 +48,6 @@ public class WindMillPuzzle : InteractObject, IPuzzleable
     private float totalRotation = 0f;
     //레버 돌리기 성공
     bool success;
-
-
 
 
     protected override void Awake()
@@ -69,6 +81,10 @@ public class WindMillPuzzle : InteractObject, IPuzzleable
 
         startRotation = transform.eulerAngles.z;
 
+        // 사운드
+        Manager.Sound.PlaySFX(tunnelSound);
+        Manager.Sound.PlaySFX(autoSound);
+        Manager.Sound.PlaySFX(windSound);
     }
 
     protected override void OnSelectExited(SelectExitEventArgs args)
@@ -113,6 +129,9 @@ public class WindMillPuzzle : InteractObject, IPuzzleable
             //더이상 조작 못하게
             if (leverCollider != null) leverCollider.enabled = false;
             rb.isKinematic = false;
+
+            // 사운드 출력
+            Manager.Sound.PlaySFX(clearWindSound);
         }
     }
 

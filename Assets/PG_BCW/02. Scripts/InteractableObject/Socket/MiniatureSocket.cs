@@ -28,6 +28,9 @@ public class MiniatureSocket : XRSocketInteractor
     [SerializeField]
     Transform exitPosition;
 
+    [Tooltip("사운드")]
+    [SerializeField]
+    int soundID = 5200031;
 
 
     //키를 꽃았을때
@@ -54,9 +57,12 @@ public class MiniatureSocket : XRSocketInteractor
             //지정된 아이템이면 레이어변환해서 핸드트래킹으로만 조작가능하게
             else
             {
-                args.interactableObject.transform.GetComponent<ItemObject>().interactionLayers = handTrackingMask;
+                //args.interactableObject.transform.GetComponent<ItemObject>().interactionLayers = handTrackingMask;
 
                 coroutine = StartCoroutine(SuccessRoutine(args));
+
+                // 사운드 출력
+                Manager.Sound.PlaySFX(soundID);
             }
         }
 

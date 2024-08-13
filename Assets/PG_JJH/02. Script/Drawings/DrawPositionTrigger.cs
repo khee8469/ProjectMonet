@@ -33,9 +33,13 @@ namespace JJH
         [Tooltip("플레이어 playerMovement on off ")]
         [SerializeField] private PlayerMovement playerMovement;
 
+        [Tooltip("이젤 하단부를 클릭 할 시 재생해 줄 사운드")]
+        [SerializeField] private int ModeSound_1 = 5100010;
 
         public void Activate()
         {
+            // 이젤 하단부 클릭 사운드
+            Manager.Sound.PlaySFX(ModeSound_1);
 
             if (player != null)
             {
@@ -64,11 +68,10 @@ namespace JJH
                         }
                         playerMovement.enabled = false;
 
-                        if (door!=null)
-                        {
-                            Debug.Log($"도어 TRIGGER -> 진입 Door.false");
+                        /*if (door!=null)
+                        {                           
                             door.stageOn(true); // 트리거 진입하면 activate 발동하지 않는다.
-                        }                   
+                        }                   */
                     }
                     else
                     {
@@ -76,11 +79,10 @@ namespace JJH
                         move.moveSpeed = originalSpeed;
                         player.transform.position = returnPos.position; // 정해진 위치로 플레이어 이동
                         //characterController.radius = 0.2f;
-                        if (door!=null)
+                       /* if (door!=null)
                         {
-                            Debug.Log($"도어 TRIGGER -> 진입 Door.true");
                             door.stageOn(false); // 트리거 벗어나면 다시 activate가 발동된다. 
-                        }
+                        }*/
 
                         if (characterController != null)
                         {

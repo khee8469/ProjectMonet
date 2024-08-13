@@ -8,6 +8,12 @@ namespace Jc
 {
     public class SunSocket : CustomSocket, IPuzzleable
     {
+        private const int DisableSFX = DataID.PUZZLE_SFX + 14;
+        private const int SpawnOSFX = DataID.PUZZLE_SFX + 15;
+        private const int AttachSFX = DataID.PUZZLE_SFX + 16;
+        private const int PeopleSFX = DataID.PUZZLE_SFX + 17;
+
+
         [Header("태양 오브젝트")]
         [SerializeField]
         private SunObject targetSun;
@@ -44,15 +50,21 @@ namespace Jc
             SunObject obj = args.interactableObject as SunObject;
             if (obj == null)
                 return;
+
+            Manager.Sound.PlaySFX(AttachSFX);
+
             if (obj.transform.localScale.x < targetScale - scaleThreshold
                 || obj.transform.localScale.x > targetScale + scaleThreshold)
                 return;
+            
 
             obj.transform.localScale = new Vector3(targetScale, targetScale, targetScale);
             obj.transform.position = attachTransform.position;
             obj.ActiveObject();
             clearRenderer.gameObject.SetActive(true);
             // 퍼즐 클리어
+
+            StartCoroutine(Extension.ActionDelay(1f, () => Manager.Sound.PlaySFX(DisableSFX)));
             puzzle.OnClearPuzzle();
             StartCoroutine(ImageFadeRoutine());
         }
@@ -96,15 +108,22 @@ namespace Jc
             Color endColor = new Color(1f, 1f, 1f, 1f);
             clearRenderer.sharedMaterial.color = startColor;
             clearRenderer.enabled = true;
-
+            yield return new WaitForSeconds(2f);
+            bool playOnce = false;
             while (rate < 1)
             {
-                rate += Time.deltaTime / 2f;
+                rate += Time.deltaTime / 3f;
                 proceedRenderer.sharedMaterial.color = Color.Lerp(endColor, startColor, rate);
                 clearRenderer.sharedMaterial.color = Color.Lerp(startColor, endColor, rate);
+                if(rate >= 0.5f && !playOnce)
+                { 
+                    Manager.Sound.PlaySFX(SpawnOSFX);
+                    playOnce = true;
+                }
                 yield return null;
             }
 
+            Manager.Sound.PlaySFX(PeopleSFX);
             proceedRenderer.gameObject.SetActive(false);
             proceedRenderer.sharedMaterial.color = endColor;
             yield return null;

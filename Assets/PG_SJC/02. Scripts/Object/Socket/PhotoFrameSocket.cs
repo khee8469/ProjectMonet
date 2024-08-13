@@ -2,6 +2,7 @@ using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.ProBuilder.MeshOperations;
 using UnityEngine.XR.Interaction.Toolkit;
 using static UnityEngine.SpatialTracking.TrackedPoseDriver;
 
@@ -9,6 +10,7 @@ namespace Jc
 {
     public class PhotoFrameSocket : CustomSocket, IPuzzleable
     {
+
         [Space(5)]
         [Header("---- 컴포넌트 커스텀 ----")]
         [Space(5)]
@@ -17,12 +19,16 @@ namespace Jc
         public CinemachineVirtualCamera actionVC;
 
         [SerializeField]
+        private Transform photoFrameTr;
+        [SerializeField]
         private PhotoFrame photoFrame;
         [SerializeField]
         private Collider col;
 
         [SerializeField]
         public PuzzleManager puzzle;
+
+        private bool isInitSetting = false;
 
         protected override void Awake()
         {
@@ -58,6 +64,7 @@ namespace Jc
             targetFrame.IsActive = true;
             StartCoroutine(CameraActionRoutine(targetFrame));
             // 퍼즐 클리어
+            
             puzzle.OnClearPuzzle();
         }
 
@@ -65,24 +72,37 @@ namespace Jc
         {
             // 페이드 인 / 아웃
             // 카메라 변경
-            Manager.Camera.TrackedPose.enabled = false;
-            yield return Manager.UI.FadeInRoutine(1.5f);
+            //Manager.Camera.TrackedPose.enabled = false;
             Manager.Camera.SetPriority(actionVC, -1, 1.5f);
+            yield return Manager.UI.FadeInRoutine(1.5f);
             yield return Manager.UI.FadeOutRoutine(1.5f);
 
             yield return photoFrame.ActivePhotoFrame();
-
             Destroy(photoFrame.gameObject);
-            Manager.Camera.SetPriority(null, -1, 1f);
+
+            Manager.Camera.SetPriority(null, -1, 0.5f);
         }
 
         public void ActiveSetting()
         {
-            if(col != null)
+            Debug.Log("스크린 액티브 세팅");
+            photoFrame.gameObject.SetActive(true);
+            if (isInitSetting)
+                photoFrame.ActiveEvent();
+            else
+            {
+                photoFrame.transform.position = photoFrameTr.position;
+                photoFrame.transform.rotation = photoFrameTr.rotation;
+            }
+
+            if (col != null)
                 col.enabled = true;
         }
         public void DisActiveSetting()
         {
+            Debug.Log("스크린 디스액티브 세팅");
+            photoFrame.gameObject.SetActive(false);
+            isInitSetting = true;
             if (col != null)
                 col.enabled = false;
         }

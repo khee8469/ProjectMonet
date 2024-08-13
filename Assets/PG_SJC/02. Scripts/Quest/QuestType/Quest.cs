@@ -98,6 +98,8 @@ namespace Jc
         // 다음 퀘스트 활성화
         protected virtual void ActiveNextQuest(int id)
         {
+            if (id == -1) return;
+
             // 다음 퀘스트 탐색
             Quest nextQuest = Manager.Quest.GetQuest(id);
             if (nextQuest == null)
@@ -146,11 +148,14 @@ namespace Jc
             if (questData.needItemID != -1)
                 Manager.Item.UseSuccessItem(questData.needItemID);
 
-            foreach(int unLockID in Manager.Quest.unLockTypeQuestID)
+            for(int i =0; i<Manager.Quest.unLockTypeQuestID.Count; i++)
             {
-                if(unLockID == this.questID)
+                if(Manager.Quest.unLockTypeQuestID[i] == this.questID)
                 {
+                    if (Manager.PlayableData.CanvasData.stageUnlockStatus[i + 1])
+                        continue;
 
+                    Manager.Chapter.UnlockStage(i + 1, true);
                 }
             }
 

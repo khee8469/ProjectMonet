@@ -12,6 +12,11 @@ public class WaterCan : ItemObject
     [SerializeField]
     int puzzleID;
 
+    [Tooltip("사운드")]
+    [SerializeField]
+    int soundID = 5200030;
+
+
     protected override void OnEnable()
     {
         base.OnEnable();
@@ -40,6 +45,9 @@ public class WaterCan : ItemObject
         base.OnSelectEntered(args);
 
         coroutine = StartCoroutine(PuzzleCheck());
+
+        // 잡는 소리
+        Manager.Sound.PlaySFX(5200030);
     }
 
     protected override void OnSelectExited(SelectExitEventArgs args)

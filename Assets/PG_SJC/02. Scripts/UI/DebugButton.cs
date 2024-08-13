@@ -79,6 +79,7 @@ namespace Jc
             Manager.PlayableData.SavePuzzleData();
 
             // 퀘스트 데이터 재할당
+            Manager.UI.InitQuestEntry();
             int clearCount = questClearCount[curStageIndex];
             for (int i = 1; i <= Manager.Quest.QuestDic.Count; i++)
             {
@@ -130,6 +131,7 @@ namespace Jc
             CSVHelper.Remove(SystemPath.GetPath(DataPath.LocalItemInfoData));
             CSVHelper.Remove(SystemPath.GetPath(DataPath.LocalPuzzleData));
             CSVHelper.Remove(SystemPath.GetPath(DataPath.LocalQuestData));
+            CSVHelper.Remove(SystemPath.GetPath(DataPath.LocalCinematicData));
         }
     }
 }

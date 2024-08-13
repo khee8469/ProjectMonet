@@ -57,6 +57,17 @@ namespace Jc
         [Header("퍼즐 클리어 시 사용완료 아이템 ID 리스트")]
         public List<int> successItemIDList = new List<int>();
 
+        [Header("초기 세팅 완료 확인")]
+        public bool initSetting;
+
+        [Tooltip("사운드")]
+        [SerializeField]
+        int soundID = 5200041;
+
+        [Tooltip("클리어 파티클")]
+        [SerializeField]
+        GameObject clearParticle;
+
         [Space(5)]
         [Header("밸런싱")]
         [SerializeField]
@@ -90,6 +101,7 @@ namespace Jc
                     ob.ActiveSetting();
 
                 this.state = PuzzleState.Proceed;
+                initSetting = true;
                 return;
             }
 
@@ -97,6 +109,7 @@ namespace Jc
             if (puzzleObjects == null || puzzleObjects.Count < 1)
             {
                 Debug.Log($"{puzzleID} 퍼즐 매니저에 속한 퍼즐 오브젝트가 존재하지 않습니다.");
+                initSetting = true;
                 return;
             }
 
@@ -109,6 +122,7 @@ namespace Jc
                     ob.DisActiveSetting();
 
                 this.state = PuzzleState.DisActive;
+                initSetting = true;
                 return;
             }
             
@@ -135,6 +149,8 @@ namespace Jc
                     this.state = PuzzleState.Clear;
                     break;
             }
+
+            initSetting = true;
         }
 
         // 퍼즐 세팅 (퀘스트 객체에서 호출)
@@ -245,14 +261,35 @@ namespace Jc
 
             // 아이템 보상 지급
             if (rewardItemIDList != null && rewardItemIDList.Count > 0)
-                Manager.Item.GetItem(rewardItemIDList,true);
+            {
+                Manager.Item.GetItem(rewardItemIDList, true);
+
+                if (initSetting)
+                {
+                    //보상아이템 토스트 텍스트 출력
+                    for (int i = 0; i < rewardItemIDList.Count; i++)
+                    {
+                        int itemID = Manager.Item.ItemDataDic[rewardItemIDList[i]].itemID;
+                        string itemName = Manager.Item.ItemDataDic[rewardItemIDList[i]].itemName;
+                        if (itemID == 1410003 || itemID == 1410004 || itemID == 1410005 || itemID == 1410006)
+                        {
+                            Manager.UI.OpenToast("톱니바퀴 X4");
+                            return;
+                        }
+                        
+                        Manager.UI.OpenToast(itemName);
+                    }
+                }
+            }
+                
 
             // 아이템 성공 처리
             if (successItemIDList != null && successItemIDList.Count > 0)
                 Manager.Item.UseSuccessItem(successItemIDList);
 
-            if (clearQuestID == -1) return;
-                Quest clearQuest = Manager.Quest.QuestDic[clearQuestID];
+            if (clearQuestID == -1) 
+                return;
+            Quest clearQuest = Manager.Quest.QuestDic[clearQuestID];
 
             // 퀘스트 예외처리 (이미 수락대기인 퀘스트 or 완료한 퀘스트)
             if (clearQuest == null) 
@@ -261,6 +298,18 @@ namespace Jc
                 return;
 
             clearQuest.ChangeState(QuestState.Clear);
+
+
+            //클리어 사운드, 파티클
+            if (initSetting)
+            {
+                Manager.Sound.PlaySFX(soundID);
+                if (clearParticle != null) 
+                {
+                    clearParticle.gameObject.SetActive(true);
+                    StartCoroutine(Extension.ActionDelay(1f, ()=>clearParticle.gameObject.SetActive(false)));
+                }
+            }
         }
     }
 }

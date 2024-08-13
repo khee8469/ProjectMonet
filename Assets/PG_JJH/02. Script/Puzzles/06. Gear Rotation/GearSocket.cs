@@ -5,7 +5,7 @@ using Jc;
 using JJH;
 using UnityEngine.XR.Interaction.Toolkit;
 using Unity.VisualScripting;
-using EPOOutline.Demo;
+//using EPOOutline.Demo;
 using System.Net.NetworkInformation;
 namespace JJH
 {
@@ -32,6 +32,9 @@ namespace JJH
 
         [Tooltip("나중에 완료되어 있을 때 생성해 줄 숨겨둔 기어")]
         [SerializeField] private GameObject gearGameObject;
+
+        [Tooltip("정답 판정 시의 사운드 재생 ")]
+        [SerializeField] private int puzzleSound22 = 5200022;
 
         protected override void Awake()
         {
@@ -66,25 +69,21 @@ namespace JJH
             if (TargetGear.gearID == obj.gearID) // 정답 기어 라면 
             {
                 gearPuzzle.UpdateCondition(puzzleIndex);
+                Manager.Sound.PlaySFX(puzzleSound22);
             }
         }
 
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
+            
             base.OnSelectExited(args);
 
             // 이거 exit 되면서 뭔가 List가 Clear 되는 거 같음. 
-            Debug.Log("기본 슬롯 엑시트");
             GearObject obj = args.interactableObject as GearObject;
 
             if(gearPuzzle.notExitBool!=true)
             {
                 gearPuzzle.gearList.Remove(obj);
-                Debug.Log("슬롯 Exit Remove List");
-            }
-            else
-            {
-                Debug.Log("현재 True 상태라 remove 되지 않음");
             }
            
             if (TargetGear.gearID == obj.gearID) // 정답 기어 라면 
@@ -92,6 +91,11 @@ namespace JJH
                 gearPuzzle.UpdateCondition(puzzleIndex, false); // bool 값을 false로 변경. 
             }
 
+        }
+
+        public void OnGear()
+        {
+            gearGameObject.gameObject.SetActive(true); // 미리 넣어두고 꺼놓은 기어 켜주기. 
         }
 
         // 활성화 상태면 콜라이더 켜주기.
@@ -104,8 +108,11 @@ namespace JJH
         // 각각의 소켓에 대해서 gearIDiTEM을 생성해놓는다. 
         public void CompleteSetting() // 다시 세팅 할 
         {
-            gearPuzzle.UpdateCondition(puzzleIndex);
-            gearPuzzle.OnClearPuzzle();
+            // updateCondition 및 OnClear 대신에 GearManager의 다른 함수를 부르자. 
+            /*gearPuzzle.UpdateCondition(puzzleIndex);
+            gearPuzzle.OnClearPuzzle();*/
+
+            gearPuzzle.GearClear();
             gearGameObject.gameObject.SetActive(true); // 미리 넣어두고 꺼놓은 기어 켜주기. 
             socketCollider.enabled = false;
 
@@ -117,7 +124,6 @@ namespace JJH
             socketCollider.enabled = false;
             
         }
-
         // 퍼즐 등록 
         public void RegistObject(PuzzleManager puzzle)
         {

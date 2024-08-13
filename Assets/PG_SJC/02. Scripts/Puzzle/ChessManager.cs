@@ -16,6 +16,8 @@ namespace Jc
         [SerializeField]
         private StatueObject statueOb;
 
+        private bool isInPlayer = false;
+
         public void ResetBoard()
         {
             foreach(ChessObject ob in chessObjects)
@@ -26,9 +28,11 @@ namespace Jc
 
         private void OnTriggerEnter(Collider other)
         {
-            if (!Manager.Layer.playerLM.Contain(other.gameObject.layer))
+            if (!Manager.Layer.playerObjectLM.Contain(other.gameObject.layer))
                 return;
-
+            if (isInPlayer) 
+                return;
+            isInPlayer = true;
             Debug.Log("오두막 진입");
 
             if (sunObject != null && !sunObject.activeSelf)
@@ -37,9 +41,11 @@ namespace Jc
         }
         private void OnTriggerExit(Collider other)
         {
-            if (!Manager.Layer.playerLM.Contain(other.gameObject.layer))
+            if (!Manager.Layer.playerObjectLM.Contain(other.gameObject.layer))
                 return;
-
+            if (!isInPlayer)
+                return;
+            isInPlayer = false;
             Debug.Log("오두막 탈출");
 
             if (sunObject != null && sunObject.activeSelf)

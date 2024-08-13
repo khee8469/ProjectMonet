@@ -5,10 +5,10 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class PaintBucket : InteractObject
 {
-    // 얘가 진짜 물감이고 paint는 생성되는 물감임. 
+    // 얘가 진짜 잡히는 물감이고 paint는 생성되는 물감임. 
 
     [Space(5)]
-    [Header("커스텀 컴포넌트")]    
+    [Header("커스텀 컴포넌트")]
     [Tooltip("생성 할 물감 색상")]
     [SerializeField]
     private PaintTypeEnum color;
@@ -32,12 +32,21 @@ public class PaintBucket : InteractObject
     [Tooltip("컬러 데이터 스크립터블 오브젝트")]
     public PaintTypeManager paintTypeManager;
 
+    [Header("컬러 관련 데이터")]
+    [Tooltip("컬러 열거형을 설정함.")]
+    public PaintTypeEnum paintType;
+
     [Tooltip("시작 포지션 저장")]
     public Vector3 startPosition;
 
     [Tooltip("시작 로테이션 저장")]
     public Quaternion startRotation;
 
+    [Tooltip("물감을 잡거나 놓쳤을 때의 사운드")]
+    [SerializeField] private int drawSound1 = 5200046;
+
+    [Tooltip("물감을 짤 때의 사운드 -> 물감 생성 // 일단 물감 생성을 안하니까 빼보자.")]
+    [SerializeField] private int drawSound2 = 5200047;
 
     protected override void OnEnable() // 자신이 켜 졌을 때 
     {
@@ -61,16 +70,19 @@ public class PaintBucket : InteractObject
             myColor = paintTypeManager.GetColorByType(color);
             //GetComponent<Renderer>().material.color = myColor;
         }
-
     }
 
-    //물감나오는거 구현
+    
+
+
+
+    //물감나오는거 구현 --> 어차피 무조건 제스처 에서만 생성되는 놈임.
     public void PaintPlay()
     {
         Paint paintPrefab = Instantiate(paint, SpawnPosition.position, Quaternion.identity);
         paintPrefab.paintType = color;
-
-        //Destroy(gameObject); 생성 성공하면 파괴되어야함. 
+        Manager.Sound.PlaySFX(drawSound2);
+        
     }
 
     public void PaintStop()
@@ -82,7 +94,7 @@ public class PaintBucket : InteractObject
     protected override void OnSelectEntering(SelectEnterEventArgs args)
     {
         base.OnSelectEntering(args);
-        Debug.Log("엔터드");
+        Manager.Sound.PlaySFX(drawSound1);
     }
 
 
@@ -92,6 +104,7 @@ public class PaintBucket : InteractObject
         transform.position = startPosition;
         transform.rotation = startRotation;
 
+        Manager.Sound.PlaySFX(drawSound1);
 
     }
 
