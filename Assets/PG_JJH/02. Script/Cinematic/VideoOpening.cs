@@ -26,7 +26,7 @@ namespace JJH
         {
             Manager.PlayableData.LoadCineData();
 
-            if (videoPlayer.clip.name == "Opening_1.0.4")
+            if (videoPlayer.clip.name == "Opening")
             {
                 if (Manager.PlayableData.CinematicData.isOpening == true)
                 {
@@ -43,7 +43,7 @@ namespace JJH
                 }
             }
 
-            if (videoPlayer.clip.name == "Ending_1.0.4")
+            if (videoPlayer.clip.name == "Ending")
             {
                 if (Manager.PlayableData.CinematicData.isEnding == true)
                 {
@@ -64,7 +64,7 @@ namespace JJH
             gameObject.transform.SetParent(null);
 
             //엔딩씬이면 
-            if(videoPlayer.clip.name == "Ending_1.0.4")
+            if(videoPlayer.clip.name == "Ending")
             {
                 StartCoroutine(StartDelayRoutine());
             }
@@ -121,11 +121,6 @@ namespace JJH
             if (thisRoutine != null)
                 thisRoutine = null;
         }
-
-        
-
-
-
 
     }
 }
