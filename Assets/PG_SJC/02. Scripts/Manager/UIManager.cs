@@ -76,6 +76,12 @@ namespace Jc
             toastPopUp.SetActive(false);
         }
 
+        private void OnDisable()
+        {
+            //신 전환하면 ui매니저로 다시 돌아가기
+            CloseToast();
+        }
+
         // 카메라 앞에 고정하는게 아닌 월드에 고정 하는 방식으로 변경 해보기 
 
         public void CameraInit()
@@ -244,6 +250,7 @@ namespace Jc
             StartCoroutine(ToastCorutine(newText));
         }
 
+        
 
         IEnumerator ToastCorutine(GameObject text)
         {
