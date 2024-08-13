@@ -92,7 +92,7 @@ namespace Jc
 
         public void DisActiveSetting()
         {
-            return;
+            statue.gameObject.SetActive(false);
         }
 
         public void CompleteSetting()
