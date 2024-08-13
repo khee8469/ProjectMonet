@@ -9,4 +9,8 @@ public class PoolCube : MonoBehaviour
         Debug.Log("Pool Cube OnEnable");
     }
 
+    private void OnDisable()
+    {
+        Debug.Log("Pool Cube Disable");
+    }
 }
