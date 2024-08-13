@@ -292,6 +292,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7308510907172428376, guid: 971892cfab0afaf4bb59b83d8d7c679c,
         type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7308510907172428376, guid: 971892cfab0afaf4bb59b83d8d7c679c,
+        type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -5156,7 +5161,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 225514683326185849, guid: 4115227f80636a74091aeccfcc1fc476, type: 3}
     - {fileID: 225514683326185848, guid: 4115227f80636a74091aeccfcc1fc476, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -6214,8 +6218,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 612313905}
-  - component: {fileID: 612313906}
-  - component: {fileID: 612313907}
   m_Layer: 0
   m_Name: StaueGroove
   m_TagString: Untagged
@@ -6232,8 +6234,8 @@ Transform:
   m_GameObject: {fileID: 612313904}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.034, y: -0.218, z: 3.021}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -3.019, y: -0.218, z: 2.988}
+  m_LocalScale: {x: 1.05, y: 1, z: 1.05}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 433805742}
@@ -6241,94 +6243,6 @@ Transform:
   - {fileID: 462665000}
   m_Father: {fileID: 803716762}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &612313906
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 612313904}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 076d4483c0ec73e4fa3e33967caeebab, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_InteractionManager: {fileID: 0}
-  m_InteractionLayerMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_InteractionLayers:
-    m_Bits: 4294967295
-  m_AttachTransform: {fileID: 462665000}
-  m_KeepSelectedTargetValid: 1
-  m_DisableVisualsWhenBlockedInGroup: 1
-  m_StartingSelectedInteractable: {fileID: 0}
-  m_StartingTargetFilter: {fileID: 0}
-  m_HoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_HoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_StartingHoverFilters: []
-  m_StartingSelectFilters: []
-  m_OnHoverEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_OnHoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_OnSelectEntered:
-    m_PersistentCalls:
-      m_Calls: []
-  m_OnSelectExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ShowInteractableHoverMeshes: 1
-  m_InteractableHoverMeshMaterial: {fileID: 0}
-  m_InteractableCantHoverMeshMaterial: {fileID: 0}
-  m_SocketActive: 1
-  m_InteractableHoverScale: 1
-  m_RecycleDelayTime: 1
-  m_HoverSocketSnapping: 0
-  m_SocketSnappingRadius: 0.1
-  m_SocketScaleMode: 0
-  m_FixedScale: {x: 1, y: 1, z: 1}
-  m_TargetBoundsSize: {x: 1, y: 1, z: 1}
-  puzzle: {fileID: 1632848543}
-  statue: {fileID: 1953720343}
-  roofObs:
-  - {fileID: 617805768}
-  - {fileID: 1298484901}
---- !u!136 &612313907
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 612313904}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.1
-  m_Height: 0.4
-  m_Direction: 1
-  m_Center: {x: 0.0056610107, y: 0.001280427, z: 0.12492752}
 --- !u!4 &615508331 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8411018103614481263, guid: f84dc141c2f413040bd54369d656339b,
@@ -9374,6 +9288,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7308510907172428376, guid: 971892cfab0afaf4bb59b83d8d7c679c,
         type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7308510907172428376, guid: 971892cfab0afaf4bb59b83d8d7c679c,
+        type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -9448,7 +9367,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 68a6ae7e7ed15d74cb04c600872e64b5, type: 2}
     m_RemovedComponents:
-    - {fileID: 1891698763744465852, guid: 971892cfab0afaf4bb59b83d8d7c679c, type: 3}
     - {fileID: 1891698763744465853, guid: 971892cfab0afaf4bb59b83d8d7c679c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9456,7 +9374,11 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7308510907172428376, guid: 971892cfab0afaf4bb59b83d8d7c679c,
         type: 3}
       insertIndex: -1
-      addedObject: {fileID: 944117918}
+      addedObject: {fileID: 944117921}
+    - targetCorrespondingSourceObject: {fileID: 7308510907172428376, guid: 971892cfab0afaf4bb59b83d8d7c679c,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 944117923}
   m_SourcePrefab: {fileID: 100100000, guid: 971892cfab0afaf4bb59b83d8d7c679c, type: 3}
 --- !u!1 &944117917 stripped
 GameObject:
@@ -9464,8 +9386,74 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 944117916}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &944117918
-MeshCollider:
+--- !u!114 &944117921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 944117917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 076d4483c0ec73e4fa3e33967caeebab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_InteractionManager: {fileID: 0}
+  m_InteractionLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_InteractionLayers:
+    m_Bits: 4294967295
+  m_AttachTransform: {fileID: 462665000}
+  m_KeepSelectedTargetValid: 1
+  m_DisableVisualsWhenBlockedInGroup: 1
+  m_StartingSelectedInteractable: {fileID: 0}
+  m_StartingTargetFilter: {fileID: 0}
+  m_HoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_HoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_SelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_StartingHoverFilters: []
+  m_StartingSelectFilters: []
+  m_OnHoverEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnHoverExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnSelectEntered:
+    m_PersistentCalls:
+      m_Calls: []
+  m_OnSelectExited:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ShowInteractableHoverMeshes: 1
+  m_InteractableHoverMeshMaterial: {fileID: 2100000, guid: af929ce582c833c4aa6945da7e6df38a,
+    type: 2}
+  m_InteractableCantHoverMeshMaterial: {fileID: 0}
+  m_SocketActive: 1
+  m_InteractableHoverScale: 1
+  m_RecycleDelayTime: 1
+  m_HoverSocketSnapping: 0
+  m_SocketSnappingRadius: 0.1
+  m_SocketScaleMode: 0
+  m_FixedScale: {x: 1, y: 1, z: 1}
+  m_TargetBoundsSize: {x: 1, y: 1, z: 1}
+  puzzle: {fileID: 1632848543}
+  statue: {fileID: 1953720343}
+  roofObs:
+  - {fileID: 617805768}
+  - {fileID: 1298484901}
+--- !u!136 &944117923
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9479,13 +9467,14 @@ MeshCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -4891524235082050076, guid: c289a94b305e8bd4eb44e5d735963b63, type: 3}
+  serializedVersion: 2
+  m_Radius: 0.017017651
+  m_Height: 0.22690204
+  m_Direction: 1
+  m_Center: {x: -0.0018637523, y: 0.12126272, z: -0.016747393}
 --- !u!4 &944515042 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4455995954799552, guid: 639d8009f73c0c0479e83997d1fc2ec2,
@@ -13532,6 +13521,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 034bc47afcbf5e141a58d5c20b7808e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!64 &1497617312 stripped
+MeshCollider:
+  m_CorrespondingSourceObject: {fileID: 225514683326185849, guid: 4115227f80636a74091aeccfcc1fc476,
+    type: 3}
+  m_PrefabInstance: {fileID: 511292301}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1497964001 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -4216859302048453862, guid: 50d31de7174e1994fae4a37dc92c9815,
@@ -19035,7 +19030,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1953720342}
   - component: {fileID: 1953720345}
-  - component: {fileID: 1953720344}
   - component: {fileID: 1953720343}
   - component: {fileID: 1953720347}
   m_Layer: 0
@@ -19075,7 +19069,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_InteractionManager: {fileID: 0}
   m_Colliders:
-  - {fileID: 1953720344}
+  - {fileID: 1497617312}
   m_InteractionLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -19217,42 +19211,21 @@ MonoBehaviour:
   grabType: 2
   isSingleGrab: 1
   isTwoHanded: 0
-  grabDistanceThreshold: 3
-  grabDistance: 1.2
+  grabDistanceThreshold: 4
+  grabDistance: 0.6
   interactors: []
   hoverList: []
   myOutline: {fileID: 1953720347}
   outlineType: 0
   spotLight: {fileID: 0}
   rigid: {fileID: 1953720345}
-  col: {fileID: 1953720344}
+  col: {fileID: 1497617312}
   maxIntensity: 20
   enableRoutineTime: 5
   isInit: 1
   startTransform: {fileID: 226815089}
   originPos: {x: 0, y: 0, z: 0}
   originRot: {x: 0, y: 0, z: 0, w: 0}
---- !u!65 &1953720344
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1953720341}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.1, y: 0.15, z: 0.1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &1953720345
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -18,6 +18,13 @@ namespace Jc
 
         private bool isInPlayer = false;
 
+        private bool isLoadPuzzle = true;
+
+        private void Start()
+        {
+            StartCoroutine(Extension.ActionDelay(0.5f, () => isLoadPuzzle = false));
+        }
+
         public void ResetBoard()
         {
             foreach(ChessObject ob in chessObjects)
@@ -57,7 +64,9 @@ namespace Jc
         public override void OnClearPuzzle()
         {
             base.OnClearPuzzle();
-            statueOb.gameObject.SetActive(true);
+
+            if(!isLoadPuzzle)
+                StartCoroutine(Extension.ActionDelay(0.5f, () => Manager.Sound.PlaySFX(DataID.PUZZLE_SFX + 8)));
         }
     }
 }
