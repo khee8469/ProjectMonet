@@ -274,7 +274,7 @@ namespace Jc
                         if (itemID == 1410003 || itemID == 1410004 || itemID == 1410005 || itemID == 1410006)
                         {
                             Manager.UI.OpenToast("톱니바퀴 X4");
-                            return;
+                            break;
                         }
                         
                         Manager.UI.OpenToast(itemName);
