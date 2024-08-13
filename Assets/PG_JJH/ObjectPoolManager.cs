@@ -15,9 +15,30 @@ public class ObjectPoolManager : MonoBehaviour
     // 이거로 가져다가 쓰자.
     public static ObjectPoolManager Instance { get { return instance; } set { instance = value; } }
 
+    public IObjectPool<GameObject> Pool { get; private set; }
+
     public int Capacity = 20;
     public int maxPoolSize = 15;
     public GameObject cube; // 프리팹 
+
+    private void Awake()
+    {
+        if(instance ==null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(instance.gameObject);
+        }
+
+        Init();
+    }
+
+    private void Init()
+    {
+
+    }
 
     
 
