@@ -257,6 +257,20 @@ namespace Jc
         private IEnumerator ActiveRoutine()
         {
             Manager.Sound.PlaySFX(EnableSFX);
+            // 페이드인 진행
+
+            // 페이드인 용 머터리얼로 변경
+            meshRenderer.sharedMaterial = fadeOutMT;
+            float rate = 0f;
+            while (rate < 1f)
+            {
+                rate += Time.deltaTime / 0.9f;
+                fadeOutMT.color = Color.Lerp(fadeOutColor,originMTColor, rate);
+                screenImage.color = Color.Lerp(fadeOutIMGColor, originIMGColor, rate);
+                yield return null;
+            }
+            meshRenderer.sharedMaterial = originMT;
+
             particle.gameObject.SetActive(true);
             StartCoroutine(ParticleRoutine());
             col.enabled = false;
@@ -276,7 +290,7 @@ namespace Jc
 
             Manager.Sound.PlaySFX(CoroutineSFX);
 
-            float rate = 0f;
+            rate = 0f;
             while(rate < 1f)
             {
                 Vector3 pos1 = Vector3.Lerp(p0, p1, rate);
