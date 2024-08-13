@@ -21,8 +21,8 @@ namespace Jc
 
         public int entryID;
 
-        private string proceedText = "(진행중)";
-        private string clearText = "(완료)";
+        private string proceedText = "진행";
+        private string clearText = "완료";
 
         private void OnEnable()
         {
