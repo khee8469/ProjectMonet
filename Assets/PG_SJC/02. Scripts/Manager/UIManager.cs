@@ -40,7 +40,7 @@ namespace Jc
         [Header("팝업 그룹 (아이템 획득)")]
         [SerializeField]
         private Toast toastPopUp;
-
+        public Toast currentToast;
 
         [Header("ui 사운드")]
         [Tooltip("인벤토리 창 on 사운드")]
@@ -50,17 +50,17 @@ namespace Jc
 
 
         private bool onPopup = false;
-        public bool OnPopup 
+        public bool OnPopup
         {
-            get { return onPopup; } 
-            private set 
-            { 
+            get { return onPopup; }
+            private set
+            {
                 onPopup = value;
                 OnPopUpChange?.Invoke();
             }
         }
 
-        public UnityAction OnPopUpChange; 
+        public UnityAction OnPopUpChange;
 
         private void Start()
         {
@@ -88,7 +88,7 @@ namespace Jc
             float rate = 0f;
             Color fadeInColor = new Color(fadeImage.color.r, fadeImage.color.g, fadeImage.color.b, 1f);
             Color fadeOutColor = new Color(fadeImage.color.r, fadeImage.color.g, fadeImage.color.b, 0f);
-            
+
             while (rate < 1f)
             {
                 rate += Time.deltaTime / fadeTime;
@@ -114,9 +114,9 @@ namespace Jc
             }
         }
 
-        
+
         public Transform playerTr;
-        
+
         // 인벤토리/퀘스트 창 열기
         public void OpenInfoGroup()
         {
@@ -151,12 +151,12 @@ namespace Jc
         public void InitQuestEntry()
         {
             List<int> entryKeys = new List<int>();
-            foreach(int key in questEntryDic.Keys)
+            foreach (int key in questEntryDic.Keys)
             {
                 entryKeys.Add(key);
             }
-            
-            foreach(int key in entryKeys)
+
+            foreach (int key in entryKeys)
             {
                 Destroy(questEntryDic[key].gameObject);
                 questEntryDic.Remove(key);
@@ -187,21 +187,21 @@ namespace Jc
             questEntryDic.Remove(quest.QuestID);
         }
 
-
-
         //토스트 창 실행
         public void OpenToast(string itemName)
         {
-            Toast temp = Instantiate(toastPopUp);
-            //캔버스 위치 카메라 앞으로
-            temp.transform.parent = Camera.main.transform;
-            temp.transform.localPosition = new Vector3(0,-0.1f,0.4f);
-            temp.transform.localRotation = Quaternion.identity;
-
+            if (currentToast == null)
+            {
+                currentToast = Instantiate(toastPopUp);
+                //캔버스 위치 카메라 앞으로
+                currentToast.transform.parent = Camera.main.transform;
+                currentToast.transform.localPosition = new Vector3(0, -0.1f, 0.4f);
+                currentToast.transform.localRotation = Quaternion.identity;
+            }
             //활성화
             //toastPopUp.SetActive(true);
             //텍스트 생성 및 입력
-            temp.AddNotification(itemName);
+            currentToast.AddNotification(itemName);
 
             //toastPopUp.transform.parent = null;
 
@@ -211,7 +211,7 @@ namespace Jc
 
         private void Update()
         {
-            if(Input.GetKeyDown(KeyCode.J))
+            if (Input.GetKeyDown(KeyCode.J))
             {
                 OpenToast("테스트");
             }
