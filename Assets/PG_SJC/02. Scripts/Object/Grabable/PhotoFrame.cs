@@ -264,7 +264,7 @@ namespace Jc
             float rate = 0f;
             while (rate < 1f)
             {
-                rate += Time.deltaTime / 0.9f;
+                rate += Time.deltaTime * 3f;
                 fadeOutMT.color = Color.Lerp(fadeOutColor,originMTColor, rate);
                 screenImage.color = Color.Lerp(fadeOutIMGColor, originIMGColor, rate);
                 yield return null;

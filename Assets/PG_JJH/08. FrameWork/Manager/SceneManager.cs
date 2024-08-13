@@ -97,6 +97,9 @@ namespace JJH
                 fade.color = Color.Lerp(fadeInColor, fadeOutColor, rate);
                 yield return null;
             }
+
+            fade.color = fadeOutColor;
+            yield return null;
         }
         IEnumerator FadeIn()
         {           
@@ -110,6 +113,9 @@ namespace JJH
                 fade.color = Color.Lerp(fadeOutColor, fadeInColor, rate);
                 yield return null;
             }
+
+            fade.color = fadeInColor;
+            yield return null;
         }
         private void SetUpFadeUI()
         {

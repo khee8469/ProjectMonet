@@ -43,6 +43,7 @@ public class Toast : MonoBehaviour
     IEnumerator ToastCorutine(GameObject text)
     {
         yield return new WaitForSeconds(10);
-        Destroy(text.gameObject);
+        Manager.UI.currentToast = null;
+        Destroy(gameObject);
     }
 }
