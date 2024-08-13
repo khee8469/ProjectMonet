@@ -24,14 +24,26 @@ namespace JJH
             rigidbody.isKinematic = true;
             
         }
-        public void Activate()
+
+        protected override void OnActivated(ActivateEventArgs args)
         {
-            if(dup ==false)
+            base.OnActivated(args);
+            if (dup == false)
             {
                 PlayerMovement.instance.IsPlayerEnable = false;
                 Manager.Scene.LoadScene(sceneName);
                 dup = true;
             }
+        }
+
+        public void Activate()
+        {
+            /*if(dup ==false)
+            {
+                PlayerMovement.instance.IsPlayerEnable = false;
+                Manager.Scene.LoadScene(sceneName);
+                dup = true;
+            }*/
         }
 
         public float GetInteractDistance()
