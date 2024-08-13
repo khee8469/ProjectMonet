@@ -156,6 +156,20 @@ namespace Jc
             OnPopup = false;
         }
 
+        public void InitQuestEntry()
+        {
+            List<int> entryKeys = new List<int>();
+            foreach(int key in questEntryDic.Keys)
+            {
+                entryKeys.Add(key);
+            }
+            
+            foreach(int key in entryKeys)
+            {
+                Destroy(questEntryDic[key].gameObject);
+                questEntryDic.Remove(key);
+            }
+        }
         public void CreateEntry(Quest quest)
         {
             if (questEntryDic.ContainsKey(quest.QuestID))
@@ -180,10 +194,6 @@ namespace Jc
             Destroy(questEntryDic[quest.QuestID].gameObject);
             questEntryDic.Remove(quest.QuestID);
         }
-
-
-
-
 
         Queue toastQueue = new Queue();
 
