@@ -62,8 +62,8 @@ namespace Jc
 
             ob.transform.position = attachTransform.position;
             ob.transform.rotation = attachTransform.rotation;
+            ob.col.enabled = false;
             ob.GetComponent<Rigidbody>().isKinematic = true;
-            ob.GetComponent<Collider>().enabled = false;
 
 
             // 조각상이 끼워진 경우 이벤트 발생
@@ -86,7 +86,8 @@ namespace Jc
 
         public void ActiveSetting()
         {
-            return;
+            Debug.Log("조각상 액티브 세팅");
+            statue.gameObject.SetActive(true);
         }
 
         public void DisActiveSetting()
@@ -97,11 +98,12 @@ namespace Jc
         public void CompleteSetting()
         {
             statue.gameObject.SetActive(true);
+            if(statue.col != null)
+                statue.col.enabled = false;
             statue.StopRoutine();
             statue.transform.position = attachTransform.position;
             statue.transform.rotation = attachTransform.rotation;
             statue.GetComponent<Rigidbody>().isKinematic = true;
-            statue.GetComponent<Collider>().enabled = false;
 
             // 조각상이 끼워진 경우 이벤트 발생
             ActiveEvent();

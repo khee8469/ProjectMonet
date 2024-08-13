@@ -9,7 +9,6 @@ namespace Jc
     // 스테이지 1-3 퍼즐 조각상 오브젝트
     public class StatueObject : InteractObject
     {
-        private const int FallSFX = DataID.PUZZLE_SFX + 8;
         private const int CollisionSFX = DataID.PUZZLE_SFX + 9;
 
         [Header("활성화 이벤트")]
@@ -18,7 +17,7 @@ namespace Jc
         [SerializeField]
         private Rigidbody rigid;
         [SerializeField]
-        private BoxCollider col;
+        public Collider col;
         [SerializeField]
         private float maxIntensity;
         [SerializeField]
@@ -37,16 +36,6 @@ namespace Jc
         private Quaternion originRot;
 
         private Coroutine enableRoutine;
-        protected override void Awake()
-        {
-            base.Awake();
-            StartCoroutine(Extension.ActionDelay(1.5f, () => isInit = false));
-        }
-
-        protected void Start()
-        {
-            gameObject.SetActive(false);
-        }
 
         // 시작 루틴 종료
         public void StopRoutine()
@@ -93,21 +82,13 @@ namespace Jc
         }
         private void OnCollisionEnter(Collision collision)
         {
-            if (!isInit)
+            if (collision.transform.GetComponent<StatueSocket>() != null)
             {
-                // 최초 사운드
-                if (!playOnce)
-                { 
-                    Manager.Sound.PlaySFX(FallSFX);
-                    playOnce = true;
-                }
-                // 이후 충돌 사운드
-                else
-                    Manager.Sound.PlaySFX(CollisionSFX);
-
-                originPos = transform.position;
-                originRot = transform.rotation;
+                Manager.Sound.PlaySFX(CollisionSFX);
             }
+
+            originPos = transform.position;
+            originRot = transform.rotation;
         }
 
         protected override void ForceDettach()

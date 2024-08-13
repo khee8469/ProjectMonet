@@ -65,14 +65,13 @@ namespace JJH
 
         protected override void OnActivated(ActivateEventArgs args)
         {
-
             base.OnActivated(args);
 
         }
 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
-            base.OnSelectEntered(args);
+            //base.OnSelectEntered(args);
         }
 
         public int CompareTo(StageDoor other)
