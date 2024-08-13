@@ -21,8 +21,8 @@ namespace Jc
 
         public int entryID;
 
-        private string proceedText = "(진행중)";
-        private string clearText = "(완료)";
+        private string proceedText = "진행";
+        private string clearText = "완료";
 
         private void OnEnable()
         {
@@ -45,6 +45,13 @@ namespace Jc
 
         public void UpdateUI()
         {
+            if (ownerQuest == null)
+            {
+                // 추후 MVC 패턴 적용하기
+                Destroy(gameObject);
+                return;
+            }
+
             // 진행상태 텍스트 업데이트
             switch(ownerQuest.State)
             {
@@ -53,6 +60,9 @@ namespace Jc
                     break;
                 case QuestState.Clear:
                     stateText.text = clearText;
+                    break;
+                case QuestState.Complete:
+                    Manager.UI.RemoveEntry(OwnerQuest);
                     break;
                 default:
                     break;

@@ -8,14 +8,20 @@ using UnityEngine.XR.Interaction.Toolkit;
 public class PlayerMovement : MonoBehaviour
 { 
     public static PlayerMovement instance;
+    [SerializeField]
+    private GameObject leftController;
+    [SerializeField]
+    private GameObject rightController;
 
     [SerializeField]
-    private LocomotionSystem locomotion;
+    private GameObject locomotion;
     [SerializeField]
     private TrackedPoseDriver trackedPose;
     [SerializeField]
     private CharacterController controller;
 
+    [SerializeField]
+    private bool isDebugMode = false;
     [SerializeField]
     private bool isPlayerEnable = false;
     public bool IsPlayerEnable 
@@ -24,16 +30,35 @@ public class PlayerMovement : MonoBehaviour
         set 
         {
             isPlayerEnable = value;
-            locomotion.enabled = value;
-            trackedPose.enabled = value;
-            controller.enabled = value;
+            if(locomotion!=null)
+            {
+                locomotion.SetActive(value);
+            }
+            if(trackedPose!=null)
+            {
+                trackedPose.enabled = value;
+
+            }
+            if(controller!=null)
+            {
+                controller.enabled = value;
+            }
+
+            rightController.SetActive(value);
+            leftController.SetActive(value);
         }
     }
 
     private void Awake()
     {
         instance = this;
-        IsPlayerEnable = false;
+        IsPlayerEnable = isDebugMode;
+    }
+
+    private void OnEnable()
+    {
+        // 플레이어 등록
+        Manager.Camera.PlayerMovementSetup(this);
     }
 
     private void FixedUpdate()

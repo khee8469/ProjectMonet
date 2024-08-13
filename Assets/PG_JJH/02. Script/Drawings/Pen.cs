@@ -78,6 +78,11 @@ namespace JJH
         [SerializeField] private int drawSound_6 = 5200051;
 
 
+        /*[Header("풀링 변경 위한 세팅")]
+        [SerializeField] private Pooling lineRenderer; //풀링하고 연결된 오브젝트 */
+
+
+
         private void Start() // 시작 시에는 무조건 하얀색. 
         {
             currentPaintType = PaintTypeEnum.None; //기본 색상으로 지정해주기. 
@@ -105,13 +110,16 @@ namespace JJH
             {
                 Draw();
             }
+
+            // 임시 컬러 변경 ->주석 처리 할 것. 
+            /*if(Input.GetKeyDown(KeyCode.Alpha5))
+            {
+                SwitchColor();
+            }*/
         }
         public void Draw()
         {
             RaycastHit hit;
-
-            // 붓질하는 소리 연속재생 방지 
-            Manager.Sound.PlayContinousSFX(drawSound_6);
 
             if (Physics.Raycast(tip.position, tip.forward, out hit, distance, drawingLayer))
             {
@@ -128,6 +136,9 @@ namespace JJH
 
                 if (currentDrawing == null) //이 부분에서 현재 물감에 알맞는 색상으로 만들어줘야 할 것 같아. 
                 {
+                    // 붓 질 하는 소리가 연속적으로 나지 않도록 
+                    Manager.Sound.PlayContinousSFX(drawSound_6);
+
                     index = 0;
                     GameObject lineObj = new GameObject("Line");
 
@@ -159,6 +170,7 @@ namespace JJH
 
                     if (Vector3.Distance(currentPos, drawPosition) > 0.01f)
                     {
+                        Manager.Sound.PlayContinousSFX(drawSound_6);
                         index++;
                         currentDrawing.positionCount = index + 1;
 
@@ -179,8 +191,6 @@ namespace JJH
             }
             else  // RayCast가 닿지 않을 때도 stop 이후에 다시 그리게 되면 너무 line Renderer가 많이 생성되는 문제가 발생한다. 
             {
-             
-
                 DrawingStop();             
             }
         }
@@ -221,7 +231,7 @@ namespace JJH
             }
         }
         // 이 부분은 그냥 잘 바뀌나 확인용으로 둔 함수 --> 실제 사용 x 
-        /*public void SwitchColor()  // 색상 전환은 일단 나중에.
+        public void SwitchColor()  // 색상 전환은 일단 나중에.
         {
             // PaintTypeEnum의 모든 값을 배열로 가져옵니다.
             PaintTypeEnum[] paintTypes = (PaintTypeEnum[])System.Enum.GetValues(typeof(PaintTypeEnum));
@@ -240,7 +250,7 @@ namespace JJH
 
             DrawObjectManager.colorChangeEvent?.Invoke(currentPaintType);
 
-        }*/
+        }
 
         // 실제로 색깔 변경을 위해 사용 할 함수
         public void ChangeColor(PaintTypeEnum _paintTypeEnum)
@@ -268,7 +278,6 @@ namespace JJH
                 drawManager?.RemoveLineRenderer(lineObj);
 
                 Destroy(lineObj.gameObject);  // 이 Remove All 도 Destroy 대신에 pooling 적용하기. 
-                //lineList.RemoveAt(i);
             }
             lineList.Clear();
         }

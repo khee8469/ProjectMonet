@@ -21,6 +21,9 @@ namespace Jc
         [Header("Player")]
         public LayerMask playerLM;
 
+        [Header("PlayerObject Checker")]
+        public LayerMask playerObjectLM;
+
         [Header("PuzzleTrigger")]
         public LayerMask puzzleLM;
 

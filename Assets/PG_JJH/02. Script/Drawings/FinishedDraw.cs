@@ -21,12 +21,21 @@ public class FinishedDraw : MonoBehaviour
     [Tooltip("그림이 완성되었을 때 load 해 줄 씬")]
     [SerializeField] private string cinematicScene;
 
+    [Tooltip("그림 완성되었을 때 재생해 줄 파티클")]
+    [SerializeField] private Transform particlePos;
+
+
     // 챕터에 있는 완성 그림에 이거 있어야함. 
 
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         alphaValue = spriteRenderer.color.a;
+        if(particlePos != null)
+        {
+            particlePos.gameObject.SetActive(false);
+        }
+        
     }
     void Start()
     {
@@ -85,15 +94,27 @@ public class FinishedDraw : MonoBehaviour
 
     private IEnumerator startSound()
     {
+        Debug.Log("Finished 진입");
+        PlayerMovement.instance.IsPlayerEnable = false;
         yield return new WaitForSeconds(1f);
         Manager.Sound.PlaySFX(drawSound_8);
-        yield return new WaitForSecondsRealtime(2f);
+        if(particlePos!=null)
+        {
+            particlePos.gameObject.SetActive(true);
+        }    
+        yield return new WaitForSecondsRealtime(1.5f);
+        if (particlePos != null)
+        {
+            particlePos.gameObject.SetActive(false);
+        }    
+        yield return new WaitForSecondsRealtime(0.5f);
+
         if (cinematicScene != null)
         {
+            Manager.Sound.StopBGM(); 
+            
             Manager.Scene.LoadScene(cinematicScene);
         }
-
+        yield return null;
     }
-
-
 }

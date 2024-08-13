@@ -16,6 +16,15 @@ namespace Jc
         [SerializeField]
         private StatueObject statueOb;
 
+        private bool isInPlayer = false;
+
+        private bool isLoadPuzzle = true;
+
+        private void Start()
+        {
+            StartCoroutine(Extension.ActionDelay(0.5f, () => isLoadPuzzle = false));
+        }
+
         public void ResetBoard()
         {
             foreach(ChessObject ob in chessObjects)
@@ -26,9 +35,11 @@ namespace Jc
 
         private void OnTriggerEnter(Collider other)
         {
-            if (!Manager.Layer.playerLM.Contain(other.gameObject.layer))
+            if (!Manager.Layer.playerObjectLM.Contain(other.gameObject.layer))
                 return;
-
+            if (isInPlayer) 
+                return;
+            isInPlayer = true;
             Debug.Log("오두막 진입");
 
             if (sunObject != null && !sunObject.activeSelf)
@@ -37,9 +48,11 @@ namespace Jc
         }
         private void OnTriggerExit(Collider other)
         {
-            if (!Manager.Layer.playerLM.Contain(other.gameObject.layer))
+            if (!Manager.Layer.playerObjectLM.Contain(other.gameObject.layer))
                 return;
-
+            if (!isInPlayer)
+                return;
+            isInPlayer = false;
             Debug.Log("오두막 탈출");
 
             if (sunObject != null && sunObject.activeSelf)
@@ -51,7 +64,9 @@ namespace Jc
         public override void OnClearPuzzle()
         {
             base.OnClearPuzzle();
-            statueOb.gameObject.SetActive(true);
+
+            if(!isLoadPuzzle)
+                StartCoroutine(Extension.ActionDelay(0.5f, () => Manager.Sound.PlaySFX(DataID.PUZZLE_SFX + 8)));
         }
     }
 }

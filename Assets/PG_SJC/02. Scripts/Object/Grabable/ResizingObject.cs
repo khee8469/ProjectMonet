@@ -85,44 +85,43 @@ namespace Jc
 
         private void Update()
         {
-            if (!IsGrabbed) return;
-
-            //SetPosition();
-            //Resize();
+            if (!IsGrabbed) 
+                return;
         }
 
-        private void Resize()
-        {
-            //float scaleRatio = 0f;
+        //private void Resize()
+        //{
+        //    //float scaleRatio = 0f;
 
-            Vector3 rayDir = mainCamera.transform.forward;
-            Ray ray = new Ray(transform.position, rayDir);
-            if (Physics.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity, Manager.Layer.wallLM))
-            {
-                if (originDist < 0f) // 최초 거리가 할당되지 않은 경우
-                {
-                    originDist = (hitInfo.point - transform.position).sqrMagnitude;         // 벽과 거리계산
-                    originScaleX = transform.localScale.x;
-                    scaleRatio = originRatio; // 최초 비율 설정
-                }
-                else // 최초 거리와 비례해 크기 재설정
-                {
-                    float targetDist = (hitInfo.point - transform.position).sqrMagnitude;   // 벽과 거리계산
-                    scaleRatio = targetDist / originDist * originRatio;       // 비율 설정
-                    scaleRatio = Mathf.Clamp(scaleRatio, 0.01f, 1f);           // 최소 비율, 최대 비율 설정 
-                }
-            }
-            else // 레이가 닿지 않은 경우
-            {
-                originScaleX = transform.localScale.x;
-                scaleRatio = originRatio;   // 최초 비율 설정
-            }
+        //    Vector3 rayDir = mainCamera.transform.forward;
+        //    Ray ray = new Ray(transform.position, rayDir);
+        //    if (Physics.Raycast(ray, out RaycastHit hitInfo, Mathf.Infinity, Manager.Layer.wallLM))
+        //    {
+        //        if (originDist < 0f) // 최초 거리가 할당되지 않은 경우
+        //        {
+        //            originDist = (hitInfo.point - transform.position).sqrMagnitude;         // 벽과 거리계산
+        //            originScaleX = transform.localScale.x;
+        //            scaleRatio = originRatio; // 최초 비율 설정
+        //        }
+        //        else // 최초 거리와 비례해 크기 재설정
+        //        {
+        //            float targetDist = (hitInfo.point - transform.position).sqrMagnitude;   // 벽과 거리계산
+        //            scaleRatio = targetDist / originDist * originRatio;       // 비율 설정
+        //            scaleRatio = Mathf.Clamp(scaleRatio, 0.01f, 1f);           // 최소 비율, 최대 비율 설정 
+        //        }
+        //    }
+        //    else // 레이가 닿지 않은 경우
+        //    {
+        //        originScaleX = transform.localScale.x;
+        //        scaleRatio = originRatio;   // 최초 비율 설정
+        //    }
 
-            transform.localScale = Vector3.Lerp(minScale, maxScale, scaleRatio);
-        }
+        //    transform.localScale = Vector3.Lerp(minScale, maxScale, scaleRatio);
+        //}
 
         // 오브젝트의 위치값 고정 (메인 카메라 기준)
-        protected void SetPosition()
+        // 레이캐스트 거리비례 오브젝트 크기 계산
+        protected void Resize()
         {
             Vector3 rayDir = mainCamera.transform.forward;
             Ray ray = new Ray(mainCamera.transform.position, rayDir);
@@ -137,11 +136,18 @@ namespace Jc
 
                 Debug.DrawRay(mainCamera.transform.position, hitInfo.point, Color.yellow);
 
+                // 최초 거리 비례 오브젝트의 크기 계산
                 float curDist = Vector3.Distance(mainCamera.transform.position, transform.position);
                 float ratio = curDist / originDist;
                 targetScale.x = targetScale.y = targetScale.z = ratio;
 
-                transform.localScale = targetScale * originScaleX; 
+                //오브젝트 수정 전
+                //transform.localScale = targetScale * originScaleX;
+                
+                // 스케일 최소, 최대 임계치 설정
+                float resultScale = targetScale.x * originScaleX;
+                resultScale = Mathf.Clamp(resultScale, minScale.x, maxScale.x);
+                transform.localScale = new Vector3(resultScale, resultScale, resultScale);
             }
             else
             {
@@ -217,7 +223,7 @@ namespace Jc
             while(isGrabbed)
             {
                 yield return new WaitForSeconds(0.01f);
-                SetPosition();
+                Resize();
             }
         }
 

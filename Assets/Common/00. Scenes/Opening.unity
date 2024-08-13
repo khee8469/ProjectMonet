@@ -454,6 +454,50 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -700}
   m_SizeDelta: {x: 2500, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &355911935
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 355911936}
+  - component: {fileID: 355911937}
+  m_Layer: 0
+  m_Name: SceneController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &355911936
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 355911935}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 22.632088, y: 1.3229666, z: -13.632051}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &355911937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 355911935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2719d4447f7948e48a3be4fbe5223a00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &901830433
 GameObject:
   m_ObjectHideFlags: 0
@@ -1231,12 +1275,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!328 &1704376155 stripped
-VideoPlayer:
-  m_CorrespondingSourceObject: {fileID: 7454993887715743134, guid: 7ae283c4be68d4d4586c24bffab1b9e9,
-    type: 3}
-  m_PrefabInstance: {fileID: 1913633809}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1789520474
 GameObject:
   m_ObjectHideFlags: 0
@@ -1431,7 +1469,7 @@ PrefabInstance:
         type: 3}
       propertyPath: videoPlayer
       value: 
-      objectReference: {fileID: 1704376155}
+      objectReference: {fileID: 0}
     - target: {fileID: 1240551191236427641, guid: 7ae283c4be68d4d4586c24bffab1b9e9,
         type: 3}
       propertyPath: videoAssetName
@@ -1551,7 +1589,7 @@ PrefabInstance:
         type: 3}
       propertyPath: m_VideoClip
       value: 
-      objectReference: {fileID: 32900000, guid: eddc2977ef8746b428962f229bc87bea,
+      objectReference: {fileID: 32900000, guid: c052b9166cbf06949b58f3a56bf701cb,
         type: 3}
     - target: {fileID: 7454993887715743134, guid: 7ae283c4be68d4d4586c24bffab1b9e9,
         type: 3}
@@ -1561,7 +1599,7 @@ PrefabInstance:
     - target: {fileID: 7454993887715743134, guid: 7ae283c4be68d4d4586c24bffab1b9e9,
         type: 3}
       propertyPath: m_PlayOnAwake
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7454993887715743134, guid: 7ae283c4be68d4d4586c24bffab1b9e9,
         type: 3}
@@ -1613,6 +1651,11 @@ PrefabInstance:
       propertyPath: m_TargetAudioSources.Array.data[0]
       value: 
       objectReference: {fileID: 1913633811}
+    - target: {fileID: 8194469907439628121, guid: 7ae283c4be68d4d4586c24bffab1b9e9,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1731,3 +1774,4 @@ SceneRoots:
   - {fileID: 206279564}
   - {fileID: 1913633809}
   - {fileID: 1091018702}
+  - {fileID: 355911936}

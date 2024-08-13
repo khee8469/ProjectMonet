@@ -40,7 +40,7 @@ public class UmblleraPuzzle : InteractObject, IPuzzleable
     // 시작위치 저장용
     Vector3 startPosition;
     Quaternion startRotation;
-    
+
 
     protected override void Awake()
     {
@@ -66,7 +66,7 @@ public class UmblleraPuzzle : InteractObject, IPuzzleable
         base.OnEnable();
 
         //상태에 따른 세팅 
-        puzzleManager.PuzzleSetting(Manager.Quest.QuestDic[puzzleManager.activeQuestID].State);
+        //puzzleManager.PuzzleSetting(Manager.Quest.QuestDic[puzzleManager.activeQuestID].State);
 
         //스테이지3의 상태에 따라
         if (Manager.PlayableData.puzzleDataDic[puzzleManager.PuzzleID] == PuzzleState.Clear)

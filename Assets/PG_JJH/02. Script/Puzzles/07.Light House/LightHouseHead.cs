@@ -66,6 +66,7 @@ namespace JJH
         {
             RegistObject(sunHole);
         }
+
         private void PillarChange(bool boolean)
         {
             pillar_Of_Light.SetActive(boolean);
@@ -169,7 +170,6 @@ namespace JJH
             PillarChange(true);
             ActiveLight_Button();
             sunHole.MoonChange(true);
-            sunHole.SunChange(false);
             sunHole.DarkSkyBox();
 
             // 그냥 달 이랑 태양 이랑 밖에서도 보이게 하기

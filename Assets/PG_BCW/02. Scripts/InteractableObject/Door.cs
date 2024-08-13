@@ -37,15 +37,15 @@ public class Door : XRSocketInteractor
     protected override void OnEnable()
     {
         base.OnEnable();
-        StartCoroutine(OpenDoor());
+        
         if (!Manager.Quest.QuestDic.ContainsKey(questID))
             return;
         //열쇠를 이미 사용했으면
         if (Manager.PlayableData.itemInfoDataDic[openKeyID].isClear)
         {
             //이미 클리어했다면 문을 열기
-            if (rb != null) rb.isKinematic = false;
-            transform.parent.rotation = Quaternion.Euler(0, 200, 0);
+            //if (rb != null) rb.isKinematic = false;
+            transform.parent.localRotation = Quaternion.Euler(0, 200, 0);
         }
     }
 
@@ -64,7 +64,7 @@ public class Door : XRSocketInteractor
         else
         {
             //문열기
-            if (rb != null) rb.isKinematic = false;
+            //if (rb != null) rb.isKinematic = true;
 
             args.interactableObject.transform.GetComponent<Collider>().enabled = false;
 
@@ -92,7 +92,7 @@ public class Door : XRSocketInteractor
 
         while(rate < 1f)
         {
-            rate += Time.deltaTime / openSpeed;
+            rate += Time.deltaTime;
             transform.parent.localRotation = Quaternion.Lerp(startRot, endRot, rate);
             yield return null;
         }

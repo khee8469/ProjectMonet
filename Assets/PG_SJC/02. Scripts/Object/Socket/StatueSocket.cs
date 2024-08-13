@@ -8,6 +8,10 @@ namespace Jc
     // 스테이지 1-3 퍼즐 조각상 소켓
     public class StatueSocket : CustomSocket, IPuzzleable
     {
+        private const int SuccessSFX = DataID.PUZZLE_SFX + 10;
+        private const int OpenWindowSFX = DataID.PUZZLE_SFX + 11;
+        private const int OpenWindowLinkedSFX = DataID.PUZZLE_SFX + 12;
+
         [SerializeField]
         private PuzzleManager puzzle;
 
@@ -58,10 +62,16 @@ namespace Jc
 
             ob.transform.position = attachTransform.position;
             ob.transform.rotation = attachTransform.rotation;
+            ob.col.enabled = false;
             ob.GetComponent<Rigidbody>().isKinematic = true;
-            ob.GetComponent<Collider>().enabled = false;
+
+
             // 조각상이 끼워진 경우 이벤트 발생
             ActiveEvent();
+
+            Manager.Sound.PlaySFX(SuccessSFX);
+            StartCoroutine(Extension.ActionDelay(1f, () => Manager.Sound.PlaySFX(OpenWindowSFX)));
+            StartCoroutine(Extension.ActionDelay(1f, () => Manager.Sound.PlaySFX(OpenWindowLinkedSFX)));
         }
 
         public void RegistObject(PuzzleManager puzzle)
@@ -76,7 +86,8 @@ namespace Jc
 
         public void ActiveSetting()
         {
-            return;
+            Debug.Log("조각상 액티브 세팅");
+            statue.gameObject.SetActive(true);
         }
 
         public void DisActiveSetting()
@@ -87,11 +98,12 @@ namespace Jc
         public void CompleteSetting()
         {
             statue.gameObject.SetActive(true);
+            if(statue.col != null)
+                statue.col.enabled = false;
             statue.StopRoutine();
             statue.transform.position = attachTransform.position;
             statue.transform.rotation = attachTransform.rotation;
             statue.GetComponent<Rigidbody>().isKinematic = true;
-            statue.GetComponent<Collider>().enabled = false;
 
             // 조각상이 끼워진 경우 이벤트 발생
             ActiveEvent();

@@ -16,6 +16,7 @@ namespace JJH
 
         [SerializeField] private float distance = 5f;
 
+        [SerializeField] private bool dup = false;
 
         private void Start()
         {
@@ -23,9 +24,26 @@ namespace JJH
             rigidbody.isKinematic = true;
             
         }
+
+        protected override void OnActivated(ActivateEventArgs args)
+        {
+            base.OnActivated(args);
+            if (dup == false)
+            {
+                PlayerMovement.instance.IsPlayerEnable = false;
+                Manager.Scene.LoadScene(sceneName);
+                dup = true;
+            }
+        }
+
         public void Activate()
         {
-            Manager.Scene.LoadScene(sceneName);
+            /*if(dup ==false)
+            {
+                PlayerMovement.instance.IsPlayerEnable = false;
+                Manager.Scene.LoadScene(sceneName);
+                dup = true;
+            }*/
         }
 
         public float GetInteractDistance()

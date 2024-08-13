@@ -5,16 +5,12 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using JJH;
 using UnityEngine.UI;
+using UnityEngine.ProBuilder.MeshOperations;
 
 namespace Jc
 {
     public class PhotoFrame : InteractObject
     {
-        private const int EnableSFX = DataID.PUZZLE_SFX + 42;           // 생성
-        private const int EnableSettingSFX = DataID.PUZZLE_SFX + 43;    // 생성 및 잡기 활성화
-        private const int CoroutineSFX = DataID.PUZZLE_SFX + 45;        // 반짝이는 소리
-        private const int FailSFX = DataID.PUZZLE_SFX + 4;          
-        private const int SuccessSFX = DataID.PUZZLE_SFX + 44;
 
         [Header("에디터 세팅")]
         [SerializeField]
@@ -27,6 +23,21 @@ namespace Jc
         private Animator anim;
         [SerializeField]
         private Rigidbody rigid;
+        [SerializeField]
+        private Collider col;
+
+        [SerializeField]
+        private float bazierTime;
+        [SerializeField]
+        private float activeTime;
+        [SerializeField]
+        private Transform upPosTransform;
+        [SerializeField]
+        private Transform downPosTransform;
+        [SerializeField]
+        private Transform endPosTransform;
+        [SerializeField]
+        private GameObject particle;
 
         [SerializeField]
         private float selectedAlpha;        // 셀렉된 상태의 알파값
@@ -81,6 +92,13 @@ namespace Jc
 
         private Coroutine highligtingRoutine;
         private Transform mainCamTr;
+        [SerializeField]
+        private Transform originTr;
+
+
+        [Header("힌트 오브젝트")]
+        [SerializeField]
+        private GameObject socketFrame;
 
         [Header("밸런싱")]
         [SerializeField]
@@ -101,8 +119,8 @@ namespace Jc
             originIMGColor = screenImage.color;
 
             // 최초 위치 설정
-            originPos = transform.position;
-            originRot = transform.rotation;
+            originPos = originTr.position;
+            originRot = originTr.rotation;
         }
 
         private void Update()
@@ -115,11 +133,22 @@ namespace Jc
             }
         }
 
+        private const int EnableSFX = DataID.PUZZLE_SFX + 42;           // 생성
+        private const int EnableSettingSFX = DataID.PUZZLE_SFX + 43;    // 생성 및 잡기 활성화
+        private const int CoroutineSFX = DataID.PUZZLE_SFX + 45;        // 반짝이는 소리
+        private const int FailSFX = DataID.PUZZLE_SFX + 4;
+        private const int SuccessSFX = DataID.PUZZLE_SFX + 44;  // 소켓 성공 사운드
+
+        public void ActiveEvent()
+        {
+            StartCoroutine(ActiveRoutine());
+        }
+
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
             rigid.isKinematic = false;
             base.OnSelectEntered(args);
-
+            socketFrame.SetActive(true);
             // 프레임 오브젝트를 변경 (XR Visual Feedback을 사용하지 않는 오브젝트로 변경)
             grabbedFrame.SetActive(true);
             originFrame.SetActive(false);
@@ -134,6 +163,7 @@ namespace Jc
         protected override void OnSelectExited(SelectExitEventArgs args)
         {
             base.OnSelectExited(args);
+            socketFrame.SetActive(false);
 
             meshRenderer.sharedMaterial = originMT;
             highlightMT.color = originMTColor;    // 머터리얼 색상 원복
@@ -156,6 +186,7 @@ namespace Jc
             // 활성화되어있지 않고 공중에 떠 있는 경우
             if(!isActive && !isGrabbed)
             {
+                Manager.Sound.PlaySFX(FailSFX);
                 StartCoroutine(DisActivePhotoFrame());
             }
         }
@@ -195,6 +226,18 @@ namespace Jc
             // 이미지 애니메이션 출력
             anim.SetTrigger("FadeOut");
 
+            Manager.Sound.PlaySFX(SuccessSFX);
+            // 페이드아웃용 머터리얼로 변경
+            meshRenderer.sharedMaterial = fadeOutMT;
+            float rate = 0f;
+            while (rate < 1f)
+            {
+                rate += Time.deltaTime / 0.9f;
+                fadeOutMT.color = Color.Lerp(originMTColor, fadeOutColor, rate);
+                screenImage.color = Color.Lerp(originIMGColor, fadeOutIMGColor, rate);
+                yield return null;
+            }
+
             if (activableList != null && activableList.Count > 0)
             {
                 // 그림과 치환된 오브젝트 활성화
@@ -208,16 +251,73 @@ namespace Jc
                 foreach (GameObject go in disActivableList)
                     go.SetActive(false);
             }
+        }
 
-            // 페이드아웃용 머터리얼로 변경
-            meshRenderer.sharedMaterial = fadeOutMT;
+        // 액자 활성화 루틴 실행
+        private IEnumerator ActiveRoutine()
+        {
+            Manager.Sound.PlaySFX(EnableSFX);
+            particle.gameObject.SetActive(true);
+            StartCoroutine(ParticleRoutine());
+            col.enabled = false;
+            yield return new WaitForSeconds(1.5f);
+
+            // 베지어 곡선 응용
+            Vector3 p0 = transform.position;
+            Vector3 p1 = upPosTransform.position;
+            Vector3 p2 = Vector3.Lerp(upPosTransform.position, downPosTransform.position, 0.5f);
+            Vector3 p3 = downPosTransform.position;
+            Vector3 p4 = endPosTransform.position;
+            Quaternion r0 = transform.rotation;
+            Quaternion r1 = upPosTransform.rotation;
+            Quaternion r2 = Quaternion.Lerp(upPosTransform.rotation, downPosTransform.rotation, 0.5f);
+            Quaternion r3 = downPosTransform.rotation;
+            Quaternion r4 = endPosTransform.rotation;
+
+            Manager.Sound.PlaySFX(CoroutineSFX);
+
             float rate = 0f;
+            while(rate < 1f)
+            {
+                Vector3 pos1 = Vector3.Lerp(p0, p1, rate);
+                Vector3 pos2 = Vector3.Lerp(p1, p2, rate);
+                Quaternion rot1 = Quaternion.Lerp(r0, r1, rate);
+                Quaternion rot2 = Quaternion.Lerp(r1, r2, rate);
+                transform.position = Vector3.Lerp(pos1, pos2, rate);
+                transform.rotation = Quaternion.Lerp(rot1, rot2, rate);
+                rate += Time.deltaTime / bazierTime;
+                yield return null;
+            }
+            transform.position = p2;
+            transform.rotation = r2;
+
+            rate = 0f;
             while (rate < 1f)
             {
-                rate += Time.deltaTime / 0.9f;
-                fadeOutMT.color = Color.Lerp(originMTColor, fadeOutColor, rate);
-                screenImage.color = Color.Lerp(originIMGColor, fadeOutIMGColor, rate);
+                Vector3 pos1 = Vector3.Lerp(p2, p3, rate);
+                Vector3 pos2 = Vector3.Lerp(p3, p4, rate);
+                Quaternion rot1 = Quaternion.Lerp(r2, r3, rate);
+                Quaternion rot2 = Quaternion.Lerp(r3, r4, rate);
+                transform.position = Vector3.Lerp(pos1, pos2, rate);
+                transform.rotation = Quaternion.Lerp(rot1, rot2, rate);
+                rate += Time.deltaTime / activeTime;
                 yield return null;
+            }
+
+            transform.position = p4;
+            transform.rotation = r4;
+            rigid.velocity = Vector3.zero;
+            particle.gameObject.SetActive(false);
+            Manager.Sound.PlaySFX(EnableSettingSFX);
+            col.enabled = true;
+        }
+
+        private IEnumerator ParticleRoutine()
+        {
+            while(particle.gameObject.activeSelf)
+            {
+                particle.transform.position = transform.position;
+                yield return Time.deltaTime;
             }
         }
     }

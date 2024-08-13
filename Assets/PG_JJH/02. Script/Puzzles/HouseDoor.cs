@@ -1,13 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using JJH;
-using UnityEngine.XR.Interaction.Toolkit;
 using Jc;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 namespace JJH
 
 {
-    public class HouseDoor : XRSocketInteractor , IPuzzleable
+    public class HouseDoor : XRSocketInteractor, IPuzzleable
     {
         // 힌지 조인트 없이 그냥 콜라이더로 막고 있다가 열리면 쓰기
         // rotation 값 바꿔주기
@@ -21,8 +19,8 @@ namespace JJH
         [Tooltip("5번 퍼즐 퍼즐 매니저")]
         [SerializeField] private HiddenPatternPuzzle puzzle;
 
-        [Tooltip("문의 리지드 바디")]
-        [SerializeField] private Rigidbody rb;
+        /*[Tooltip("문의 리지드 바디")]
+        [SerializeField] private Rigidbody rb;*/
 
         [Tooltip("할당해 줄 문 오브젝트의 콜라이더")]
         [SerializeField] private Collider doorCollider;
@@ -40,7 +38,10 @@ namespace JJH
         [SerializeField] private int doorSound_3 = 5300003;
 
         [Tooltip("연속 사운드 재생 위한 배열")]
-        private int[] sounds = new int[2];    
+        private int[] sounds = new int[2];
+
+        [Tooltip("6번 퀘스트 번호 -> 진행 중 이상일때만 문을 열어줄 수 있다.")]
+        private int questID = 1510006;
 
 
         protected override void Awake()
@@ -56,30 +57,40 @@ namespace JJH
         // 문의 rotation 속도를 낮게 줘서 문 소리 들을 수 있도록 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
         {
+            // 퀘스트 진행 중인 상태에서만 열쇠 넣을 수 있도록 할 것. 
+
             base.OnSelectEntered(args);
             ItemObject item = args.interactableObject as ItemObject;
-
+            // 동시에 퀘스트 진행중 이어야함. 
             if (item != null)
             {
-                if (item.ItemID == keyID)
+                if (Manager.Quest.QuestDic[questID].State == QuestState.Clear ||
+                    Manager.Quest.QuestDic[questID].State == QuestState.Proceed ||
+                    Manager.Quest.QuestDic[questID].State == QuestState.Complete)
                 {
-                    Manager.Sound.PlaySerialSFX(sounds); // 2개 겹치지 않도록 연속 재생
+                    if (item.ItemID == keyID)
+                    {
 
-                    Rigidbody rb = item.GetComponent<Rigidbody>();
-                    Collider col = item.GetComponent<Collider>();
-                    DoorOpen();
+                        Manager.Sound.PlaySFX(doorSound_2);
 
-                    // 열쇠 고정 상태
-                    rb.isKinematic = true;
-                    rb.useGravity = false;
-                    col.enabled = false;
+                        Rigidbody rb = item.GetComponent<Rigidbody>();
+                        Collider col = item.GetComponent<Collider>();
+                        DoorOpen();
+                        Debug.Log("열쇠가 고정됨");
+
+                        // 열쇠 고정 상태
+                        rb.isKinematic = true;
+                        rb.useGravity = false;
+                        col.enabled = false;
+                    }
                 }
             }
+            
         }
         public void DoorOpen()
         {
-            rb.isKinematic = false; // 문의 키네마틱 꺼주기 
-            if(doorCollider!=null)
+            //rb.isKinematic = true; // 문의 키네마틱 꺼주기 
+            if (doorCollider != null)
             {
                 doorCollider.enabled = false;
             }
@@ -93,14 +104,15 @@ namespace JJH
 
         private IEnumerator RotateOverTime()
         {
-            
+
             float elapsedTime = 0.0f;
             Quaternion startingRotation = doorTr.localRotation;
             Quaternion targetRotation = Quaternion.Euler(0, 180, 0);
+            Manager.Sound.PlaySFX(doorSound_3);
 
-            while (elapsedTime < 2f)
+            while (elapsedTime < 2.5f)
             {
-                doorTr.localRotation = Quaternion.Lerp(startingRotation, targetRotation, elapsedTime / 2f);
+                doorTr.localRotation = Quaternion.Lerp(startingRotation, targetRotation, elapsedTime / 2.5f);
                 elapsedTime += Time.deltaTime;
                 yield return null;
             }
@@ -111,11 +123,13 @@ namespace JJH
 
         private void OnCollisionEnter(Collision collision)
         {
-            if(isOpend ==false) // 문이 닫혀 있는 상황에서 충돌하였을 때 사운드 재생
+            if (isOpend == false) // 문이 닫혀 있는 상황에서 충돌하였을 때 사운드 재생
             {
                 Manager.Sound.PlayContinousSFX(doorSound_1);
             }
         }
+
+        // 임시로 호버 위치를 찾기 위함
 
 
         #region 퍼즐 인터페이스 오버라이드
@@ -126,7 +140,7 @@ namespace JJH
 
         public void CompleteSetting()
         {
-            
+
             isOpend = true;
             DoorOpen();
         }
