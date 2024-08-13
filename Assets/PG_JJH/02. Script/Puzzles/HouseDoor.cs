@@ -76,6 +76,7 @@ namespace JJH
                         Rigidbody rb = item.GetComponent<Rigidbody>();
                         Collider col = item.GetComponent<Collider>();
                         DoorOpen();
+                        Debug.Log("열쇠가 고정됨");
 
                         // 열쇠 고정 상태
                         rb.isKinematic = true;

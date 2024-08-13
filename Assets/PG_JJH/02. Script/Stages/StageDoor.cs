@@ -66,6 +66,18 @@ namespace JJH
         protected override void OnActivated(ActivateEventArgs args)
         {
             base.OnActivated(args);
+            if (Manager.PlayableData.CanvasData.stageUnlockStatus[doorID])  // doorID가 true 라면 --> 해금되어 있는 상태 
+            {
+                if (dup == false)
+                {
+                    // 씬 로드를 한 번만 하도록 
+                    Manager.Scene.LoadScene(SceneName);
+                    Debug.Log("씬 로드");
+                    dup = true;
+                    PlayerMovement.instance.IsPlayerEnable = false;
+                }
+            }
+
         }
 
         protected override void OnSelectEntered(SelectEnterEventArgs args)
@@ -81,7 +93,7 @@ namespace JJH
 
         public void Activate() // 맵이 열려 있으면 TRUE 리턴 / 안 열려 있으면 FLASE 리턴. 
         {
-            if (Manager.PlayableData.CanvasData.stageUnlockStatus[doorID])  // doorID가 true 라면 --> 해금되어 있는 상태 
+            /*if (Manager.PlayableData.CanvasData.stageUnlockStatus[doorID])  // doorID가 true 라면 --> 해금되어 있는 상태 
             {
                 if(dup==false)
                 {
@@ -91,7 +103,7 @@ namespace JJH
                     dup = true;
                     PlayerMovement.instance.IsPlayerEnable = false;
                 }               
-            }
+            }*/
         }
 
         public float GetInteractDistance()
