@@ -1,7 +1,6 @@
 using EPOOutline;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit;
 
 // 상호작용할 오브젝트의 타입
@@ -16,7 +15,6 @@ public enum GrabType
 
 namespace Jc
 {
-    [RequireComponent(typeof(Outlinable))]  // RequireMent로 넣은 스크립트는 이거 꺼주면 알아서 나가는 듯?
     public class InteractObject : XRGrabInteractable, IInteractable
     {
         [Space(5)]
